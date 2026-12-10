@@ -331,7 +331,7 @@
       const status = await response.json();
       state.ready = { osor: Boolean(status.osor), sdxl: Boolean(status.sdxl) };
       const readyCount = Number(state.ready.osor) + Number(state.ready.sdxl);
-      liveBadge.textContent = readyCount === 2 ? "就绪" : `加载中 ${readyCount}/2`;
+      liveBadge.textContent = readyCount === 2 ? "Ready" : `Loading ${readyCount}/2`;
       liveBadge.classList.toggle("ready", readyCount === 2);
       if (!state.busy) {
         setStatus(readyCount === 2
@@ -339,7 +339,7 @@
           : "正在后台加载模型，首次约 2–3 分钟…");
       }
     } catch {
-      liveBadge.textContent = "未连接";
+      liveBadge.textContent = "Offline";
       liveBadge.classList.remove("ready");
       if (!state.busy) setStatus("Demo 后端未连接。", "error");
     }

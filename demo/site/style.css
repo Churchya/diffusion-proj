@@ -298,10 +298,10 @@ section[id] { scroll-margin-top: 70px; }
 }
 .section-head h2 {
   margin: 0;
-  font-family: var(--sans);
-  font-size: clamp(40px, 5vw, 60px);
-  font-weight: 500;
-  line-height: 1.05;
+  font-family: var(--serif);
+  font-size: clamp(44px, 5.4vw, 64px);
+  font-weight: 300;
+  line-height: 1;
   letter-spacing: -.04em;
 }
 .section-lead {
@@ -997,7 +997,7 @@ td.hi { color: var(--teal); font-weight: 500; }
   .hero-en { font-size: 22px; }
   .lede { font-size: 16px; }
   .section { padding: 48px 0; }
-  .section-head h2 { font-size: 28px; }
+  .section-head h2 { font-size: 36px; }
   .facts li { grid-template-columns: 88px 1fr; }
   .callout { display: none; }
   .samples { grid-template-columns: repeat(2, 1fr); }
