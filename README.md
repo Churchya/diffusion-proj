@@ -15,7 +15,7 @@ cd diffusion-proj
 
 - `code/`：评测脚本与 vendored 代码。`code/run.py` 负责三种后端的推理和指标记录，`code/report*.py` 负责汇总，`code/objectclear-code/` 是 ObjectClear 官方实现的快照。
 - `docs/`：课程要求、选题讨论等项目文档。
-- `demo/`：Gradio 交互 Demo，支持上传图片、画笔 mask，对比 OSOR 与 SDXL；详见 `demo/README.md`。
+- `demo/`：展示网页 + 实时 Demo（FastAPI + 静态前端），支持上传图片、画笔 mask，对比 OSOR 与 SDXL；详见 `demo/README.md`。
 - `upstream/`：[OSOR 官方仓库](https://github.com/Zhouqm-Git/osor)的检出。推理直接调用其 Phase II 实现。
 - `assets/`：CORNE-Val、SDXL 底模、OSOR 权重和下载清单；大文件不入库。
 - `runs/`：每次评测的输出目录，不入库。
@@ -44,13 +44,13 @@ CUDA_VISIBLE_DEVICES=1 python code/run.py --backend osor --limit 8
 
 ## 交互 Demo
 
-`demo/app.py` 提供 Gradio 前端：默认加载一张 CORNE-Val 示例，用画笔圈出物体后，可同时运行 OSOR 与 SDXL 并排查看结果和耗时。
+`demo/server.py` 提供展示网页和实时推理接口：页面包含问题、方法、结果和复现信息；demo 区默认加载一张 CORNE-Val 示例，用画笔圈出物体后，可同时运行 OSOR 与 SDXL 并排查看结果和耗时。
 
 ```sh
-CUDA_VISIBLE_DEVICES=3 .venv/bin/python demo/app.py
+CUDA_VISIBLE_DEVICES=3 DEMO_DEVICE=cuda:0 .venv/bin/python demo/server.py
 ```
 
-默认端口 7860；环境、模型路径和依赖见 `demo/README.md`。
+默认端口 7860；只看静态页面可加 `DEMO_PRELOAD=0`。环境、模型路径和依赖见 `demo/README.md`。
 
 ## 评测记录
 

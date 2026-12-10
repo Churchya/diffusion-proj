@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Out of the Mask — 物体与阴影擦除</title>
+  <meta name="description" content="用户只圈住物体时，影子会留在圈外。用同一张图、同一个 mask 对比 25 步 SDXL-Inpainting 与 1 步 OSOR-SDXL。">
+  <link rel="icon" href="data:,">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top"><span class="brand-mark"></span> OSOR <span class="slash">/</span> CORNE-VAL</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#problem">Problem</a>
+        <a href="#methods">Methods</a>
+        <a href="#results">Results</a>
+        <a href="#demo">Demo</a>
+        <a href="#repro">Reproduce</a>
+      </nav>
+      <a class="repo" href="https://github.com/Churchya/diffusion-proj" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy reveal">
+        <div class="kicker"><span class="kicker-mark"></span> Diffusion GenAI · Course Project · 2026</div>
+        <h1>Out of<br><em>the Mask</em></h1>
+        <p class="cn-title">影子不留在圈里</p>
+        <p class="lede">用户只圈住物体时，影子和反射常常留在圈外。我们用同一张图、同一个 mask，对比 25 步 SDXL-Inpainting 与 1 步 OSOR-SDXL。</p>
+        <div class="hero-meta">
+          <span>OSOR-SDXL · PHASE II</span>
+          <span>CORNE-VAL · 218 PAIRS</span>
+          <span>ECCV 2026</span>
+        </div>
+      </div>
+
+      <figure class="hero-plate reveal">
+        <div class="compare" data-compare>
+          <img src="/static/img/hero-before.jpg" alt="输入图片，船被红色 mask 覆盖">
+          <div class="compare-after"><img src="/static/img/hero-osor.jpg" alt="OSOR 擦除后的图片"></div>
+          <span class="compare-tag left">Input + mask</span>
+          <span class="compare-tag right">OSOR · 1 step</span>
+          <div class="compare-handle" aria-hidden="true"></div>
+          <input id="hero-compare" type="range" min="0" max="100" value="48" aria-label="对比输入与 OSOR 结果">
+        </div>
+        <figcaption>CORNE-Val / 000000 · 只圈住船。OSOR 恢复船和圈外的水面；SDXL 在圈内留下一个发光的残留物。</figcaption>
+      </figure>
+    </section>
+
+    <section id="problem" class="section wrap">
+      <div class="section-head reveal">
+        <span class="index">01</span>
+        <h2>The mask is not the effect.</h2>
+        <span class="section-kicker">Problem</span>
+      </div>
+      <div class="split">
+        <div class="prose reveal">
+          <p class="pull">用户画的是物体，不是影子。</p>
+          <p>交互式擦除通常让用户用画笔圈出目标。这个 mask 往往只覆盖物体本身；阴影、反射、烟尘和地面残留会延伸到圈外。</p>
+          <p>只修复圈内，就会得到一个“干净物体形状的脏背景”。这正是这个项目要测量的失败模式。</p>
+          <ul class="facts">
+            <li><span>Mask</span> 用户圈出的物体区域</li>
+            <li><span>Effect</span> 圈外的阴影、反射和残留</li>
+            <li><span>Question</span> 一步扩散能不能把两者一起擦掉？</li>
+          </ul>
+        </div>
+        <figure class="annotated reveal">
+          <img src="/static/img/hero-before.jpg" alt="船与红色 mask；烟和倒影在圈外">
+          <span class="callout c-mask">user mask</span>
+          <span class="callout c-effect">shadow / reflection</span>
+          <figcaption>红色区域是输入 mask；真正的效果在圈外。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="methods" class="section wrap">
+      <div class="section-head reveal">
+        <span class="index">02</span>
+        <h2>25 steps, or 1.</h2>
+        <span class="section-kicker">Methods</span>
+      </div>
+      <div class="methods">
+        <article class="method reveal">
+          <div class="method-head"><h3>SDXL-Inpainting</h3><span class="method-tag">Baseline</span></div>
+          <p>通用 inpainting 基线。25 步去噪补全 mask 内区域；mask 外像素不参与编辑。</p>
+          <div class="ticks-row"><div class="ticks ticks-25" aria-hidden="true"></div><span>25×</span></div>
+          <div class="spec"><span>Steps</span><b>25</b></div>
+          <div class="spec"><span>Conditioning</span><b>Object mask</b></div>
+          <div class="spec"><span>Precision</span><b>FP16</b></div>
+        </article>
+        <article class="method osor reveal">
+          <div class="method-head"><h3>OSOR-SDXL</h3><span class="method-tag">Phase II</span></div>
+          <p>一步扩散。alpha head 预测软编辑区域，允许把圈外的阴影和反射一起纳入；直接输出，不做回贴。</p>
+          <div class="ticks-row"><div class="ticks ticks-one" aria-hidden="true"></div><span>1×</span></div>
+          <div class="spec"><span>Steps</span><b>1</b></div>
+          <div class="spec"><span>Conditioning</span><b>Alpha / incomplete mask</b></div>
+          <div class="spec"><span>Precision</span><b>BF16</b></div>
+        </article>
+      </div>
+      <p class="method-note reveal">OSOR 使用官方 Phase II 权重与上游推理代码；本项目没有重新训练。</p>
+    </section>
+
+    <section id="results" class="section wrap">
+      <div class="section-head reveal">
+        <span class="index">03</span>
+        <h2>What changes.</h2>
+        <span class="section-kicker">Results / CORNE-Val</span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric reveal">
+          <span>Full-image PSNR</span>
+          <strong>28.22<small> dB</small></strong>
+          <em>+12.09 vs SDXL</em>
+        </div>
+        <div class="metric reveal">
+          <span>Effect-region PSNR</span>
+          <strong>23.58<small> dB</small></strong>
+          <em>+10.78 vs SDXL</em>
+        </div>
+        <div class="metric reveal">
+          <span>Latency · RTX 5090</span>
+          <strong>0.17<small> s</small></strong>
+          <em>6.6× faster than 25-step SDXL</em>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <figure class="plate reveal">
+          <span class="plate-tag osor">OSOR · 1 step</span>
+          <img src="/static/img/hero-osor.jpg" alt="OSOR 结果">
+          <figcaption>船和圈外水面被恢复；没有回贴。</figcaption>
+        </figure>
+        <figure class="plate reveal">
+          <span class="plate-tag sdxl">SDXL · 25 steps</span>
+          <img src="/static/img/hero-sdxl.jpg" alt="SDXL 结果">
+          <figcaption>圈内出现发光残留，背景被整体提亮。</figcaption>
+        </figure>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr><th>Metric</th><th>SDXL</th><th>OSOR</th><th>Δ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Full-image PSNR ↑</td><td>16.13</td><td class="hi">28.22</td><td>+12.09</td></tr>
+            <tr><td>Effect-region PSNR ↑</td><td>12.80</td><td class="hi">23.58</td><td>+10.78</td></tr>
+            <tr><td>Latency ↓ (RTX 5090)</td><td>1.13 s</td><td class="hi">0.17 s</td><td>6.6×</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notes reveal">
+        <p><b>Paste-back control.</b> 把 SDXL 的 mask 外像素恢复成原图后，effect PSNR 为 15.57 dB；OSOR 仍高 8.00 dB，在 198/218 张上更高。</p>
+        <p><b>Paper alignment.</b> 我们的 SDXL 全图 PSNR 16.13，与论文 16.203 基本一致；OSOR-SDXL 28.22，高于论文 27.262。完整论文表格（LPIPS / FID / SSIM / CFD、ObjectClear / FLUX、其他 benchmark）尚未复现。</p>
+        <p><b>Scope.</b> 218 对完整 CORNE-Val 样本（000111 缺输入图）；只对比 SDXL 与 OSOR-SDXL；ObjectClear 全量对比未完成。当前数据不支持“OSOR 对 mask 变差更鲁棒”的说法：从 effect mask 改为 object-only，OSOR −0.50 dB，SDXL −0.24 dB。</p>
+      </div>
+    </section>
+
+    <section id="demo" class="demo">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="index">04</span>
+          <h2>Draw the object.<br>See what stays outside.</h2>
+          <span class="section-kicker">Live demo · <span id="live-badge" class="badge">加载中</span></span>
+        </div>
+
+        <div class="demo-grid">
+          <div class="editor-panel reveal">
+            <div class="editor-top">
+              <span class="mono-label">Input / mask</span>
+              <span class="mono-label" id="image-label">CORNE 000000</span>
+            </div>
+            <div class="canvas-stage">
+              <div class="canvas-shell" id="canvas-shell">
+                <img id="editor-image" alt="待编辑图片">
+                <canvas id="mask-display" aria-label="画笔 mask"></canvas>
+              </div>
+            </div>
+            <div class="editor-tools">
+              <div class="tool-group">
+                <label for="brush">画笔 <output id="brush-value">32</output></label>
+                <input id="brush" type="range" min="8" max="80" value="32">
+              </div>
+              <button id="clear-mask" class="ghost" type="button">清除 mask</button>
+              <label class="upload"><input id="upload" type="file" accept="image/*">上传图片</label>
+            </div>
+            <div class="samples" id="samples" aria-label="CORNE-Val samples"></div>
+            <p class="editor-hint">红色 = 你要擦除的物体。尝试只圈住船，把烟和倒影留给模型。</p>
+          </div>
+
+          <aside class="demo-panel reveal">
+            <div class="segmented" role="group" aria-label="Run mode">
+              <button type="button" data-method="compare" class="active">对比</button>
+              <button type="button" data-method="osor">OSOR</button>
+              <button type="button" data-method="sdxl">SDXL</button>
+            </div>
+            <button id="run" class="run" type="button" disabled>运行对比</button>
+            <p id="demo-status" class="demo-status" aria-live="polite">正在加载模型…</p>
+            <p class="demo-note">V100 32GB 本地推理；首次加载约 2–3 分钟，之后 OSOR 约 3–5 秒、SDXL 约 6–11 秒。下方初始为示例结果，运行后用当前 mask 重新生成；上方离线指标来自 RTX 5090。</p>
+          </aside>
+        </div>
+
+        <div class="demo-results reveal">
+          <figure class="result" id="result-osor">
+            <div class="result-frame"><img alt="OSOR 结果"><span>未运行</span></div>
+            <figcaption><b>OSOR · 1 step</b><span id="time-osor">—</span></figcaption>
+          </figure>
+          <figure class="result" id="result-sdxl">
+            <div class="result-frame"><img alt="SDXL 结果"><span>未运行</span></div>
+            <figcaption><b>SDXL · 25 steps</b><span id="time-sdxl">—</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="repro" class="section wrap">
+      <div class="section-head reveal">
+        <span class="index">05</span>
+        <h2>What we actually ran.</h2>
+        <span class="section-kicker">Reproduce</span>
+      </div>
+      <div class="repro-grid">
+        <div class="repro-item reveal">
+          <h3>Checkpoint</h3>
+          <p>OSOR-SDXL Phase II</p>
+          <a href="https://huggingface.co/QinmingZhou/OSOR" target="_blank" rel="noreferrer">QinmingZhou/OSOR ↗</a>
+        </div>
+        <div class="repro-item reveal">
+          <h3>Benchmark</h3>
+          <p>CORNE-Val · 218 complete pairs</p>
+          <a href="https://huggingface.co/datasets/QinmingZhou/CORNE-Val" target="_blank" rel="noreferrer">CORNE-Val ↗</a>
+        </div>
+        <div class="repro-item reveal">
+          <h3>Code</h3>
+          <p>Evaluation harness + this demo</p>
+          <a href="https://github.com/Churchya/diffusion-proj" target="_blank" rel="noreferrer">diffusion-proj ↗</a>
+        </div>
+      </div>
+      <p class="scope reveal">No training in this project: we run the released Phase II checkpoint and compare it against SDXL-Inpainting on the same inputs and masks. Full paper table and ObjectClear comparison are not reproduced here.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Diffusion GenAI · Course Project · 2026</span>
+      <span>OSOR-SDXL Phase II · CORNE-Val · 218 pairs</span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""FastAPI web showcase and live inference server.
+
+Run from the repository root:
+    DEMO_DEVICE=cuda:0 DEMO_PORT=7860 .venv/bin/python demo/server.py
+Set DEMO_PRELOAD=0 to serve the page without loading checkpoints.
+"""
+
+import io
+import math
+import os
+import re
+import sys
+import threading
+import time
+from pathlib import Path
+from types import SimpleNamespace
+
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse, Response
+from fastapi.staticfiles import StaticFiles
+from PIL import Image
+import uvicorn
+
+ROOT = Path(__file__).resolve().parent.parent
+CODE = ROOT / "code"
+ASSETS = ROOT / "assets"
+SITE = Path(__file__).resolve().parent / "site"
+sys.path.insert(0, str(CODE))
+
+import run  # noqa: E402
+
+DEVICE = os.environ.get("DEMO_DEVICE", "cuda:0")
+RESOLUTION = int(os.environ.get("DEMO_RESOLUTION", "512"))
+PREDICTORS = {}
+LOADING = set()
+LOCK = threading.Lock()
+INFERENCE_LOCK = threading.Lock()
+
+app = FastAPI(title="Out of the Mask — OSOR demo")
+app.mount("/static", StaticFiles(directory=str(SITE)), name="static")
+
+
+def prepare(image, mask):
+    image = image.convert("RGB")
+    mask = mask.convert("L")
+    if mask.size != image.size:
+        mask = mask.resize(image.size, Image.Resampling.NEAREST)
+    scale = min(1.0, RESOLUTION / min(image.size))
+    size = tuple(max(16, math.ceil(length * scale / 16) * 16) for length in image.size)
+    image = image.resize(size, Image.Resampling.LANCZOS)
+    mask = mask.resize(size, Image.Resampling.NEAREST).point(lambda value: 255 if value >= 128 else 0)
+    return image, mask
+
+
+def get_predictor(method):
+    backend = "osor" if method == "osor" else "sdxl"
+    if backend in PREDICTORS:
+        return PREDICTORS[backend]
+    with LOCK:
+        if backend not in PREDICTORS:
+            LOADING.add(backend)
+            try:
+                args = SimpleNamespace(
+                    backend=backend,
+                    device=DEVICE,
+                    steps=25,
+                    objectclear_steps=20,
+                    objectclear_guidance=1.0,
+                )
+                PREDICTORS[backend] = run.make_backend(args)
+            finally:
+                LOADING.discard(backend)
+    return PREDICTORS[backend]
+
+
+def preload():
+    for method in ("osor", "sdxl"):
+        try:
+            get_predictor(method)
+            print(f"[demo] loaded {method}", flush=True)
+        except Exception as error:
+            print(f"[demo] preload {method} failed: {error!r}", flush=True)
+
+
+def sample_path(sample, kind):
+    if not re.fullmatch(r"\d{6}", sample or ""):
+        raise HTTPException(status_code=404, detail="unknown sample")
+    folders = {"shot": "shot", "mask": "mask_sam", "bg": "bg"}
+    folder = folders.get(kind)
+    if not folder:
+        raise HTTPException(status_code=404, detail="unknown asset")
+    path = ASSETS / "corne" / folder / f"{sample}.png"
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="missing asset")
+    return path
+
+
+@app.get("/")
+def index():
+    return FileResponse(SITE / "index.html", media_type="text/html")
+
+
+@app.get("/api/status")
+def status():
+    return {
+        "osor": "osor" in PREDICTORS,
+        "sdxl": "sdxl" in PREDICTORS,
+        "loading": sorted(LOADING),
+        "device": DEVICE,
+    }
+
+
+@app.get("/samples/{sample}/{kind}")
+def sample(sample: str, kind: str):
+    return FileResponse(sample_path(sample, kind), media_type="image/png")
+
+
+@app.post("/api/remove")
+def remove(
+    image: UploadFile = File(...),
+    mask: UploadFile = File(...),
+    method: str = Form(...),
+    seed: int = Form(42),
+):
+    if method not in ("osor", "sdxl"):
+        raise HTTPException(status_code=400, detail="method must be osor or sdxl")
+    try:
+        source = Image.open(io.BytesIO(image.file.read())).convert("RGB")
+        target_mask = Image.open(io.BytesIO(mask.file.read())).convert("L")
+    except Exception as error:
+        raise HTTPException(status_code=400, detail=f"invalid image: {error}") from error
+
+    source, target_mask = prepare(source, target_mask)
+    predictor = get_predictor(method)
+    start = time.perf_counter()
+    try:
+        with INFERENCE_LOCK:
+            output = predictor(source, target_mask, int(seed))
+    except Exception as error:
+        raise HTTPException(status_code=500, detail=f"inference failed: {error}") from error
+    seconds = time.perf_counter() - start
+
+    buffer = io.BytesIO()
+    output.save(buffer, format="PNG")
+    return Response(
+        buffer.getvalue(),
+        media_type="image/png",
+        headers={"X-Seconds": f"{seconds:.2f}", "Cache-Control": "no-store"},
+    )
+
+
+if __name__ == "__main__":
+    if os.environ.get("DEMO_PRELOAD", "1") != "0":
+        threading.Thread(target=preload, daemon=True).start()
+    uvicorn.run(
+        app,
+        host=os.environ.get("DEMO_HOST", "0.0.0.0"),
+        port=int(os.environ.get("DEMO_PORT", "7860")),
+        log_level="warning",
+    )
