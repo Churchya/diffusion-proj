@@ -29,7 +29,8 @@
 ```text
 Top bar
 Hero
-  物体与阴影擦除 / Out of the Mask
+  Out of the Mask（英文衬线主标题）
+  物体与阴影擦除（中文副标题）
   任务 / 对比 / 结论 三栏
   三图对照：输入 + mask / OSOR / SDXL（全部按原始比例）
 01 Problem
@@ -44,7 +45,6 @@ Hero
   三步说明 + 画笔 mask + 运行 + 两张完整实时结果
 05 Reproduce
   checkpoint / benchmark / code
-Footer
 ```
 
 - Hero 用三图对照，第一眼就能看到“输入是什么、两种方法各输出什么”；不再用会裁切的 slider。

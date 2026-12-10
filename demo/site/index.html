@@ -30,19 +30,13 @@
   <main id="top">
     <section class="hero wrap">
       <div class="hero-copy reveal">
-        <div class="kicker"><span class="kicker-mark"></span> Diffusion GenAI · Course Project · 2026</div>
-        <h1>物体与<span class="accent">阴影</span>擦除</h1>
-        <p class="hero-en">Out of the Mask</p>
+        <h1>Out of<br><em>the Mask</em></h1>
+        <p class="hero-cn">物体与阴影擦除</p>
         <p class="lede">给一张照片，用画笔圈出物体。我们比较两种擦除方式：普通 SDXL-Inpainting 只修复圈内；OSOR-SDXL 会尝试把圈外的影子、反射和残留一起擦掉。</p>
         <div class="glance">
           <div><span>任务</span><p>给一张照片和物体 mask，擦掉物体和圈外的<b>阴影 / 反射</b>。</p></div>
           <div><span>对比</span><p>同一张图、同一个 mask：<b>SDXL 25 步</b> vs <b>OSOR 1 步</b>。</p></div>
           <div><span>结论</span><p>全图 PSNR <b>28.22 vs 16.13</b>；圈外效果区 <b>23.58 vs 12.80</b>；快 6.6×。</p></div>
-        </div>
-        <div class="hero-meta">
-          <span>OSOR-SDXL · PHASE II</span>
-          <span>CORNE-VAL · 218 PAIRS</span>
-          <span>ECCV 2026</span>
         </div>
       </div>
 
@@ -280,16 +274,8 @@
           <a href="https://github.com/Churchya/diffusion-proj" target="_blank" rel="noreferrer">diffusion-proj ↗</a>
         </div>
       </div>
-      <p class="scope reveal">本页只做推理评测，不训练模型。我们运行作者发布的 Phase II 权重，在同一批输入和 mask 上与 SDXL-Inpainting 对比；完整论文表格和 ObjectClear 全量对比尚未复现。</p>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <span>Diffusion GenAI · Course Project · 2026</span>
-      <span>OSOR-SDXL Phase II · CORNE-Val · 218 pairs</span>
-    </div>
-  </footer>
 
   <script src="/static/app.js"></script>
 </body>
