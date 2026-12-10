@@ -29,31 +29,34 @@
 ```text
 Top bar
 Hero
-  Out of the Mask / 影子不留在圈里
-  before / after slider
+  物体与阴影擦除 / Out of the Mask
+  任务 / 对比 / 结论 三栏
+  三图对照：输入 + mask / OSOR / SDXL（全部按原始比例）
 01 Problem
   mask 圈住的是物体，不是效果
 02 Methods
   25 steps SDXL-Inpainting  vs  1 step OSOR-SDXL
 03 Results
-  三个指标 + 两张结果图 + 表格 + 边界说明
+  实验设置（数据 / mask / 指标）
+  三个指标 + 两张完整结果图 + 表格
+  结论 + 边界
 04 Demo（深色）
-  画笔 mask + 运行 + 两张实时结果
+  三步说明 + 画笔 mask + 运行 + 两张完整实时结果
 05 Reproduce
   checkpoint / benchmark / code
 Footer
 ```
 
-- Hero 用 before/after slider，第一眼就看到“mask 内被擦掉，圈外也变了”。
+- Hero 用三图对照，第一眼就能看到“输入是什么、两种方法各输出什么”；不再用会裁切的 slider。
 - 方法区用 25 个小刻度 vs 一根长条，直接表达计算代价。
-- 结果区先给三个大数字，再给并排图，最后才放表格和 caveat。
+- 结果区先解释实验设置和指标，再给数字、完整图片、结论和边界，避免把“结果”和“caveat”混在一起。
 - demo 区单独翻成深色，观众从“读”切换到“试”。
 
 ## 交互
 
-- Hero slider 支持鼠标和键盘（原生 range）。
+- Hero 三图都按原始比例 `object-fit: contain`，不裁切；移动端横向滑动查看。
 - Demo 默认加载 CORNE-Val `000078`，mask 已经画在吹叶机上；观众可以直接点“运行对比”，也可以重画。
-- 结果按方法渐进返回：OSOR 先出，SDXL 后出，不需要等两个都完成。
+- 结果按方法渐进返回：OSOR 先出，SDXL 后出，不需要等两个都完成；结果图也按原始比例完整显示。
 - 页面启动时先展示示例结果，运行后用当前 mask 重新生成；示例和实时结果在文案上区分。
 - 模型在后台预加载；页面先可读，加载完成后按钮才可用。
 
@@ -68,6 +71,6 @@ Footer
 ## 可访问性与适配
 
 - 正文与背景保持足够对比度；红色只用于大字号、mask 和主按钮。
-- 保留原生控件的键盘焦点；slider 有 `aria-label`，状态区有 `aria-live`。
+- 保留原生控件的键盘焦点；状态区有 `aria-live`，画布有 `aria-label`。
 - 窄屏下 hero、方法、指标、结果和 demo 全部堆叠；已检查 390px 无横向溢出。
 - 动画只用于滚动进入和结果出现；`prefers-reduced-motion` 下关闭。

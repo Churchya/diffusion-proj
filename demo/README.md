@@ -2,7 +2,7 @@
 
 课程项目的展示网页 + 实时交互 demo：
 
-- **静态叙事**：问题、两种方法、CORNE-Val 结果、复现信息
+- **静态叙事**：任务、问题、两种方法、实验设置、结果、结论与边界、复现信息
 - **实时 demo**：上传图片、画笔 mask，运行 OSOR-SDXL 与 SDXL-Inpainting，并排查看结果和耗时
 
 ![Demo screenshot](screenshot.jpg)

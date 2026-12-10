@@ -1,14 +1,6 @@
 (() => {
   "use strict";
 
-  /* Hero before/after slider */
-  document.querySelectorAll("[data-compare]").forEach((root) => {
-    const range = root.querySelector("input[type=range]");
-    const update = () => root.style.setProperty("--pos", `${range.value}%`);
-    range.addEventListener("input", update);
-    update();
-  });
-
   /* Reveal on scroll */
   const reveals = [...document.querySelectorAll(".reveal")];
   if ("IntersectionObserver" in window) {
@@ -106,30 +98,52 @@
 
   const drawDot = (p) => {
     const radius = brushRadius();
-    for (const [context, color] of [[displayContext, "rgba(195, 59, 43, .68)"], [dataContext, "#ffffff"]]) {
-      context.save();
-      context.fillStyle = color;
-      context.beginPath();
-      context.arc(p.x, p.y, radius, 0, Math.PI * 2);
-      context.fill();
-      context.restore();
-    }
+    displayContext.save();
+    displayContext.fillStyle = "rgba(243, 239, 229, .9)";
+    displayContext.beginPath();
+    displayContext.arc(p.x, p.y, radius + 2, 0, Math.PI * 2);
+    displayContext.fill();
+    displayContext.fillStyle = "rgba(195, 59, 43, .68)";
+    displayContext.beginPath();
+    displayContext.arc(p.x, p.y, radius, 0, Math.PI * 2);
+    displayContext.fill();
+    displayContext.restore();
+    dataContext.save();
+    dataContext.fillStyle = "#ffffff";
+    dataContext.beginPath();
+    dataContext.arc(p.x, p.y, radius, 0, Math.PI * 2);
+    dataContext.fill();
+    dataContext.restore();
   };
 
   const drawLine = (a, b) => {
     const width = brushRadius() * 2;
-    for (const [context, color] of [[displayContext, "rgba(195, 59, 43, .68)"], [dataContext, "#ffffff"]]) {
-      context.save();
-      context.strokeStyle = color;
-      context.lineWidth = width;
-      context.lineCap = "round";
-      context.lineJoin = "round";
-      context.beginPath();
-      context.moveTo(a.x, a.y);
-      context.lineTo(b.x, b.y);
-      context.stroke();
-      context.restore();
-    }
+    displayContext.save();
+    displayContext.strokeStyle = "rgba(243, 239, 229, .9)";
+    displayContext.lineWidth = width + 4;
+    displayContext.lineCap = "round";
+    displayContext.lineJoin = "round";
+    displayContext.beginPath();
+    displayContext.moveTo(a.x, a.y);
+    displayContext.lineTo(b.x, b.y);
+    displayContext.stroke();
+    displayContext.strokeStyle = "rgba(195, 59, 43, .68)";
+    displayContext.lineWidth = width;
+    displayContext.beginPath();
+    displayContext.moveTo(a.x, a.y);
+    displayContext.lineTo(b.x, b.y);
+    displayContext.stroke();
+    displayContext.restore();
+    dataContext.save();
+    dataContext.strokeStyle = "#ffffff";
+    dataContext.lineWidth = width;
+    dataContext.lineCap = "round";
+    dataContext.lineJoin = "round";
+    dataContext.beginPath();
+    dataContext.moveTo(a.x, a.y);
+    dataContext.lineTo(b.x, b.y);
+    dataContext.stroke();
+    dataContext.restore();
   };
 
   const paintMaskOverlay = () => {
@@ -138,12 +152,25 @@
     if (!width || !height) return;
     const source = dataContext.getImageData(0, 0, width, height);
     const output = displayContext.createImageData(width, height);
-    for (let index = 0; index < source.data.length; index += 4) {
-      const value = source.data[index];
-      output.data[index] = 195;
-      output.data[index + 1] = 59;
-      output.data[index + 2] = 43;
-      output.data[index + 3] = Math.round(value * 0.62);
+    const inside = (x, y) => x >= 0 && y >= 0 && x < width && y < height && source.data[(y * width + x) * 4] > 8;
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 0; x < width; x += 1) {
+        const index = (y * width + x) * 4;
+        const value = source.data[index];
+        if (value <= 8) continue;
+        const edge = !inside(x - 2, y) || !inside(x + 2, y) || !inside(x, y - 2) || !inside(x, y + 2);
+        if (edge) {
+          output.data[index] = 243;
+          output.data[index + 1] = 239;
+          output.data[index + 2] = 229;
+          output.data[index + 3] = 235;
+        } else {
+          output.data[index] = 195;
+          output.data[index + 1] = 59;
+          output.data[index + 2] = 43;
+          output.data[index + 3] = Math.round(value * 0.55);
+        }
+      }
     }
     displayContext.putImageData(output, 0, 0);
   };
@@ -325,7 +352,7 @@
     const button = document.createElement("button");
     button.type = "button";
     button.className = `sample${index === 0 ? " active" : ""}`;
-    button.innerHTML = `<img src="/samples/${sample}/shot" alt="CORNE ${sample}" loading="lazy"><span>${sample}</span>`;
+    button.innerHTML = `<img src="/samples/${sample}/shot" alt="CORNE ${sample}"><span>${sample}</span>`;
     button.addEventListener("click", () => {
       document.querySelectorAll(".sample").forEach((item) => item.classList.remove("active"));
       button.classList.add("active");
