@@ -11,7 +11,7 @@
   --teal: #2c6a5a;
   --mono: "IBM Plex Mono", "DejaVu Sans Mono", "SFMono-Regular", Consolas, monospace;
   --sans: "IBM Plex Sans", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --serif: "Fraunces", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+  --serif: "Fraunces", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
   --cn-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
 }
 
