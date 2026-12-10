@@ -622,8 +622,7 @@ td.hi { color: var(--teal); font-weight: 500; }
   border-bottom: 1px solid var(--line);
   border-left: 2px solid var(--teal);
 }
-.conclusion span,
-.caveats span {
+.conclusion span {
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: .12em;
@@ -637,21 +636,7 @@ td.hi { color: var(--teal); font-weight: 500; }
   line-height: 1.8;
   color: var(--ink);
 }
-.caveats {
-  max-width: 900px;
-  margin-top: 16px;
-  padding-left: 18px;
-  border-left: 2px solid var(--red);
-}
-.caveats span { color: var(--red); }
-.caveats p {
-  margin: 6px 0 0;
-  font-family: var(--cn-serif);
-  font-size: 15px;
-  line-height: 1.8;
-  color: var(--muted);
-}
-.caveats b { color: var(--ink); font-weight: 500; }
+
 
 /* dark demo */
 .demo {

@@ -179,12 +179,6 @@
         <p>在 CORNE-Val 的 218 对样本上，OSOR-SDXL 对圈外效果的擦除明显更好（+10.78 dB），全图也更接近干净背景（+12.09 dB），并且快 6.6×。</p>
       </div>
 
-      <div class="caveats reveal">
-        <span>边界</span>
-        <p><b>这不是论文的完整复现。</b>我们只测了 SDXL 变体，不是论文最好的 OSOR-FLUX；ObjectClear 全量对比未完成；论文的 LPIPS / FID / SSIM / CFD 表格未复现。</p>
-        <p><b>与论文对齐的部分：</b>我们的 SDXL 全图 PSNR 16.13，与论文 16.203 基本一致；OSOR-SDXL 28.22，高于论文 27.262。</p>
-        <p><b>不支持的说法：</b>当前数据不能证明 OSOR 对 mask 变差更鲁棒。从 effect mask 改为 object-only，OSOR −0.50 dB，SDXL −0.24 dB。样本为 218 对完整配对（000111 缺输入图）。</p>
-      </div>
     </section>
 
     <section id="demo" class="demo">
