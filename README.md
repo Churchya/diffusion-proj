@@ -4,34 +4,38 @@
 
 ## 克隆项目
 
-获得私有仓库访问权限后，在新的 AutoDL 实例上执行：
-
 ```sh
-mkdir -p /root/autodl-tmp/clh/code
-cd /root/autodl-tmp/clh/code
-git clone --recurse-submodules https://github.com/Churchya/diffusion-proj.git osor
+git clone --recurse-submodules https://github.com/Churchya/diffusion-proj.git
+cd diffusion-proj
 ```
 
-`upstream/` 子模块固定了实验所用的 OSOR 版本。权重和测试图像按 `assets/` 下的公开下载清单获取。运行脚本使用下文所列的 AutoDL 路径。
+`upstream/` 子模块固定了实验所用的 OSOR 版本。权重和测试图像按 `assets/` 下的公开下载清单获取。下文命令均在仓库根目录执行。
+
+## 目录结构
+
+- `code/`：评测脚本与 vendored 代码。`code/run.py` 负责三种后端的推理和指标记录，`code/report*.py` 负责汇总，`code/objectclear-code/` 是 ObjectClear 官方实现的快照。
+- `docs/`：课程要求、选题讨论等项目文档。
+- `demo/`：课程 Demo 相关材料。
+- `upstream/`：[OSOR 官方仓库](https://github.com/Zhouqm-Git/osor)的检出。推理直接调用其 Phase II 实现。
+- `assets/`：CORNE-Val、SDXL 底模、OSOR 权重和下载清单；大文件不入库。
+- `runs/`：每次评测的输出目录，不入库。
 
 ## 路径与文件
 
-- 项目根目录为 `/root/autodl-tmp/clh/code/osor`。
-- `upstream/` 是 [OSOR 官方仓库](https://github.com/Zhouqm-Git/osor)的检出。推理直接调用其 Phase II 实现。
+- 项目根目录为仓库根目录，下文命令均在此执行。
 - `assets/corne/` 包含 [CORNE-Val](https://huggingface.co/datasets/QinmingZhou/CORNE-Val) 的输入、参考背景和两种 mask。
 - `assets/sdxl/` 是 [SDXL Inpainting 0.1](https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1) 的本地底模。权重按 Diffusers 默认文件名存放。SDXL 基线采用 FP16，OSOR 使用上游推理代码的 BF16。延迟体现各自的运行配置，包含精度差异的影响。
 - `assets/osor-phase2.pth` 是作者发布的 [OSOR-SDXL Phase II 权重](https://huggingface.co/QinmingZhou/OSOR)。
 
 ## 试跑
 
-使用支持 RTX 5090 的 CUDA 12.8 PyTorch 构建。建议 Python 3.10、torch 2.7.1、torchvision 0.22.1 和 `requirements.txt` 中列出的推理依赖。
+使用支持 RTX 5090 的 CUDA 12.8 PyTorch 构建。建议 Python 3.10、torch 2.7.1、torchvision 0.22.1 和 `code/requirements.txt` 中列出的推理依赖。
 
 ```sh
-cd /root/autodl-tmp/clh/code/osor
-python run.py --inspect
+python code/run.py --inspect
 
-CUDA_VISIBLE_DEVICES=1 python run.py --backend sdxl --limit 8
-CUDA_VISIBLE_DEVICES=1 python run.py --backend osor --limit 8
+CUDA_VISIBLE_DEVICES=1 python code/run.py --backend sdxl --limit 8
+CUDA_VISIBLE_DEVICES=1 python code/run.py --backend osor --limit 8
 ```
 
 先用同一张空闲卡依次运行两组，避免占用差异影响计时。两组使用同样的默认种子和样本顺序，输入短边上限为 512，普通 SDXL 默认走 25 次去噪。OSOR 固定提示词沿用上游配置，两组都用 `Remove the instance of object`。位置为 `upstream/osor-sdxlinpainting/configs/phase2.yaml` 的 `model.fixed_prompt`。首次运行 OSOR 时会把对应文本嵌入缓存在 `assets/prompt-embeds.pt`。
@@ -49,11 +53,10 @@ CUDA_VISIBLE_DEVICES=1 python run.py --backend osor --limit 8
 
 ## ObjectClear 专用基线
 
-[ObjectClear（CVPR 2026）官方实现](https://github.com/zjx0101/ObjectClear)固定在 `objectclear-code/UPSTREAM_REVISION` 记录的提交。使用[作者公开的 FP16 权重](https://huggingface.co/jixin0101/ObjectClear)，设置 20 次去噪、guidance 1.0，并保留官方的 attention guided fusion。提示词 `remove the instance of object` 来自官方推理脚本，调用位置在 `run.py` 的 ObjectClear 分支。OpenCV 4.11 只从 `.objectclear-deps/` 加载。
+[ObjectClear（CVPR 2026）官方实现](https://github.com/zjx0101/ObjectClear)固定在 `code/objectclear-code/UPSTREAM_REVISION` 记录的提交。使用[作者公开的 FP16 权重](https://huggingface.co/jixin0101/ObjectClear)，设置 20 次去噪、guidance 1.0，并保留官方的 attention guided fusion。提示词 `remove the instance of object` 来自官方推理脚本，调用位置在 `code/run.py` 的 ObjectClear 分支。OpenCV 4.11 只从 `.objectclear-deps/` 加载。
 
 ```sh
-cd /root/autodl-tmp/clh/code/osor
-bash objectclear.sh runs/objectclear-new runs/full-20261209-225331
+bash code/objectclear.sh runs/objectclear-new runs/full-20261209-225331
 ```
 
 脚本等待权重和 GPU 就绪，先保存 8 张输入的试跑，再运行同一份 218 张图及三种 mask。结果目录中的 `full/comparison3.json` 汇总三个方法，`full/three-methods.csv` 可以按样本配对复查，`full/comparison3.jpg` 展示典型案例。

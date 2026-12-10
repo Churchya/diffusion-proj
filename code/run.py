@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-# 进入 /root/autodl-tmp/clh/code/osor
-# 运行：python run.py --backend osor --limit 8
+# 运行：python code/run.py --backend osor --limit 8
 # 用同一批 CORNE-Val 图片比较一步扩散与普通扩散，测量物体和阴影擦除效果。
 
 import argparse
@@ -13,7 +12,8 @@ import time
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parent
+CODE = Path(__file__).resolve().parent
+ROOT = CODE.parent
 ASSETS = ROOT / "assets"
 UPSTREAM = ROOT / "upstream" / "osor-sdxlinpainting"
 MASK_GROUPS = ("object", "effect", "eroded")
@@ -82,7 +82,7 @@ def make_backend(args):
         import sys
 
         sys.path.insert(0, str(ROOT / ".objectclear-deps"))
-        sys.path.insert(0, str(ROOT / "objectclear-code"))
+        sys.path.insert(0, str(CODE / "objectclear-code"))
         from objectclear import ObjectClearPipeline
 
         pipe = ObjectClearPipeline.from_pretrained_with_custom_modules(

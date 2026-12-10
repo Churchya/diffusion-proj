@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-# 进入 /root/autodl-tmp/clh/code/osor
-# 运行：.conda/bin/python report.py runs/full-20261209-225331
+# 运行：.conda/bin/python code/report.py runs/full-20261209-225331
 # 对齐三种 mask 的逐图数据，计算配对差异并生成可视化检查图。
 
 import argparse

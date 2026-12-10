@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-# 进入 /root/autodl-tmp/clh/code/osor
-# 运行：bash objectclear.sh runs/objectclear-当前时间 runs/full-20261209-225331
+# 在仓库根目录运行：bash code/objectclear.sh runs/objectclear-当前时间 runs/full-20261209-225331
 # 等权重和一张 GPU 就绪，先跑 8 张试验，再跑三种 mask 的完整对照。
 
 set -euo pipefail
-cd /root/autodl-tmp/clh/code/osor
+cd "$(dirname "$0")/.."
 # 输出目录必须由调用者选择新的路径。
 output="$1"
 # 之前的 SDXL 和 OSOR 全量评测目录。
@@ -26,7 +25,7 @@ gpu="$(timeout 12h bash -c '
     done
 ')"
 printf 'Smoke test on GPU %s\n' "$gpu"
-CUDA_VISIBLE_DEVICES="$gpu" .conda/bin/python -u run.py --backend objectclear --limit 8 --output "$output/smoke"
+CUDA_VISIBLE_DEVICES="$gpu" .conda/bin/python -u code/run.py --backend objectclear --limit 8 --output "$output/smoke"
 
 # 试跑成功后重查可用卡，尽量用两张卡各跑 109 个样本。
 cards="$(nvidia-smi --query-gpu=index,memory.free,utilization.gpu --format=csv,noheader,nounits |
@@ -36,19 +35,19 @@ case "$(printf '%s\\n' "$cards" | grep -c '^[0-9]' || true)" in
         # 两张卡各自的 GPU 编号，分片位置与前次 SDXL 全量实验相同。
         first="$(printf '%s\n' "$cards" | head -n 1)"
         second="$(printf '%s\n' "$cards" | tail -n 1)"
-        CUDA_VISIBLE_DEVICES="$first" .conda/bin/python -u run.py --backend objectclear --limit 109 --output "$output/full-a" > "$output/gpu-a.log" 2>&1 &
+        CUDA_VISIBLE_DEVICES="$first" .conda/bin/python -u code/run.py --backend objectclear --limit 109 --output "$output/full-a" > "$output/gpu-a.log" 2>&1 &
         # 记录首个分片进程，确保汇总前已经完成。
         first_job=$!
-        CUDA_VISIBLE_DEVICES="$second" .conda/bin/python -u run.py --backend objectclear --offset 109 --output "$output/full-b" > "$output/gpu-b.log" 2>&1 &
+        CUDA_VISIBLE_DEVICES="$second" .conda/bin/python -u code/run.py --backend objectclear --offset 109 --output "$output/full-b" > "$output/gpu-b.log" 2>&1 &
         # 记录后半分片进程。
         second_job=$!
         wait "$first_job"
         wait "$second_job"
         mkdir "$output/full"
-        .conda/bin/python -u report-objectclear.py "$previous" "$output/full" --shards "$output/full-a" "$output/full-b"
+        .conda/bin/python -u code/report-objectclear.py "$previous" "$output/full" --shards "$output/full-a" "$output/full-b"
         ;;
     *)
-        CUDA_VISIBLE_DEVICES="$gpu" .conda/bin/python -u run.py --backend objectclear --output "$output/full"
-        .conda/bin/python -u report-objectclear.py "$previous" "$output/full"
+        CUDA_VISIBLE_DEVICES="$gpu" .conda/bin/python -u code/run.py --backend objectclear --output "$output/full"
+        .conda/bin/python -u code/report-objectclear.py "$previous" "$output/full"
         ;;
 esac

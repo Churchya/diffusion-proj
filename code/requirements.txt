@@ -1,4 +1,4 @@
-# 在 /root/autodl-tmp/clh/code/osor 中用于独立推理环境。
+# 在仓库根目录的独立推理环境中使用。
 # torch 与 torchvision 从 cu128 索引安装，版本见 README.md。
 accelerate==1.4.0
 diffusers==0.32.2

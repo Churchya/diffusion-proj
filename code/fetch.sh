@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-# 进入 /root/autodl-tmp/clh/code/osor
-# 运行：bash fetch.sh model 或 bash fetch.sh corne
+# 在仓库根目录运行：bash code/fetch.sh model 或 bash code/fetch.sh corne
 # 下载公开基准与预训练权重，核对大小后将临时文件发布到 assets。
 
 set -euo pipefail
-cd /root/autodl-tmp/clh/code/osor
+cd "$(dirname "$0")/.."
 # 下载清单的类别，用于选择模型文件或评测数据。
 bundle="$1"
 # 并行的独立文件数量。

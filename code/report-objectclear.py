@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-# 进入 /root/autodl-tmp/clh/code/osor
-# 运行：.conda/bin/python report-objectclear.py runs/full-20261209-225331 runs/objectclear-当前时间/full
+# 运行：.conda/bin/python code/report-objectclear.py runs/full-20261209-225331 runs/objectclear-当前时间/full
 # 对照普通 SDXL、ObjectClear 和 OSOR，生成配对指标、逐图表和可视化例子。
 
 import argparse

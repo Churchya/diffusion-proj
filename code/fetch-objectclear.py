@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-# 进入 /root/autodl-tmp/clh/code/osor
-# 运行：.conda/bin/python fetch-objectclear.py
+# 运行：.conda/bin/python code/fetch-objectclear.py
 # 用多个可恢复的 HTTP 分段下载 ObjectClear 的 UNet 权重。
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -12,7 +11,7 @@ from pathlib import Path
 import time
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 WEIGHTS = ROOT / "assets/objectclear/unet/diffusion_pytorch_model.fp16.safetensors"
 STAGING = WEIGHTS.with_suffix(".curl-ranges")
 MARKERS = WEIGHTS.parent / "curl-segments"

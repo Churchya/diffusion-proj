@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-# 进入 /root/autodl-tmp/clh/code/osor
-# 运行：.conda/bin/python objectclear-cpu-smoke.py
+# 运行：.conda/bin/python code/objectclear-cpu-smoke.py
 # GPU 忙时用官方权重在 CPU 上生成一组检查图片，单独保存结果。
 
 import json
@@ -13,8 +12,9 @@ import torch
 from run import load_manifest, load_sample, scores
 
 
-ROOT = Path(__file__).resolve().parent
-sys.path[:0] = [str(ROOT / "objectclear-code"), str(ROOT / ".objectclear-deps")]
+CODE = Path(__file__).resolve().parent
+ROOT = CODE.parent
+sys.path[:0] = [str(CODE / "objectclear-code"), str(ROOT / ".objectclear-deps")]
 from objectclear import ObjectClearPipeline
 
 
