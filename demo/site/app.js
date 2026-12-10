@@ -43,7 +43,7 @@
   }
 
   /* Demo */
-  const SAMPLE_IDS = ["000000", "000032", "000078", "000100"];
+  const SAMPLE_IDS = ["000078", "000000", "000032", "000100"];
   const image = document.getElementById("editor-image");
   const display = document.getElementById("mask-display");
   const shell = document.getElementById("canvas-shell");

@@ -152,7 +152,7 @@ section[id] { scroll-margin-top: 70px; }
 
 /* compare slider */
 .compare {
-  --pos: 48%;
+  --pos: 35%;
   position: relative;
   overflow: hidden;
   border: 1px solid var(--ink);
@@ -163,7 +163,7 @@ section[id] { scroll-margin-top: 70px; }
   position: absolute;
   inset: 0;
   overflow: hidden;
-  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  clip-path: inset(0 0 0 var(--pos));
 }
 .compare-tag {
   position: absolute;
@@ -330,8 +330,9 @@ section[id] { scroll-margin-top: 70px; }
   transform: translateY(-50%);
   background: var(--red);
 }
-.c-mask { left: 63%; top: 53%; }
-.c-effect { right: 4%; top: 22%; }
+.c-mask { left: 28%; top: 60%; }
+.c-effect { left: 5%; top: 82%; }
+.c-effect::before { top: -10px; left: 4px; }
 
 /* methods */
 .methods {

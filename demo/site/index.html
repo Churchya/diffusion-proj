@@ -48,9 +48,9 @@
           <span class="compare-tag left">Input + mask</span>
           <span class="compare-tag right">OSOR · 1 step</span>
           <div class="compare-handle" aria-hidden="true"></div>
-          <input id="hero-compare" type="range" min="0" max="100" value="48" aria-label="对比输入与 OSOR 结果">
+          <input id="hero-compare" type="range" min="0" max="100" value="35" aria-label="对比输入与 OSOR 结果">
         </div>
-        <figcaption>CORNE-Val / 000000 · 只圈住船。OSOR 恢复船和圈外的水面；SDXL 在圈内留下一个发光的残留物。</figcaption>
+        <figcaption>CORNE-Val / 000078 · 只圈住吹叶机。OSOR 把机器和左侧的阴影一起擦掉；SDXL 在圈内留下一个发白的残留物。</figcaption>
       </figure>
     </section>
 
@@ -72,7 +72,7 @@
           </ul>
         </div>
         <figure class="annotated reveal">
-          <img src="/static/img/hero-before.jpg" alt="船与红色 mask；烟和倒影在圈外">
+          <img src="/static/img/hero-before.jpg" alt="吹叶机与红色 mask；左侧阴影在圈外">
           <span class="callout c-mask">user mask</span>
           <span class="callout c-effect">shadow / reflection</span>
           <figcaption>红色区域是输入 mask；真正的效果在圈外。</figcaption>
@@ -136,12 +136,12 @@
         <figure class="plate reveal">
           <span class="plate-tag osor">OSOR · 1 step</span>
           <img src="/static/img/hero-osor.jpg" alt="OSOR 结果">
-          <figcaption>船和圈外水面被恢复；没有回贴。</figcaption>
+          <figcaption>吹叶机和左侧阴影被一起擦掉；没有回贴。</figcaption>
         </figure>
         <figure class="plate reveal">
           <span class="plate-tag sdxl">SDXL · 25 steps</span>
           <img src="/static/img/hero-sdxl.jpg" alt="SDXL 结果">
-          <figcaption>圈内出现发光残留，背景被整体提亮。</figcaption>
+          <figcaption>圈内出现发白残留，左侧阴影也还在。</figcaption>
         </figure>
       </div>
 
@@ -177,7 +177,7 @@
           <div class="editor-panel reveal">
             <div class="editor-top">
               <span class="mono-label">Input / mask</span>
-              <span class="mono-label" id="image-label">CORNE 000000</span>
+              <span class="mono-label" id="image-label">CORNE 000078</span>
             </div>
             <div class="canvas-stage">
               <div class="canvas-shell" id="canvas-shell">
@@ -205,7 +205,7 @@
             </div>
             <button id="run" class="run" type="button" disabled>运行对比</button>
             <p id="demo-status" class="demo-status" aria-live="polite">正在加载模型…</p>
-            <p class="demo-note">V100 32GB 本地推理；首次加载约 2–3 分钟，之后 OSOR 约 3–5 秒、SDXL 约 6–11 秒。下方初始为示例结果，运行后用当前 mask 重新生成；上方离线指标来自 RTX 5090。</p>
+            <p class="demo-note">V100 32GB 本地推理；首次加载约 2–3 分钟，之后 OSOR 约 2–5 秒、SDXL 约 3–11 秒（取决于输入尺寸）。下方初始为示例结果，运行后用当前 mask 重新生成；上方离线指标来自 RTX 5090。</p>
           </aside>
         </div>
 
