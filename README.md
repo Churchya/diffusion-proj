@@ -15,7 +15,7 @@ cd diffusion-proj
 
 - `code/`：评测脚本与 vendored 代码。`code/run.py` 负责三种后端的推理和指标记录，`code/report*.py` 负责汇总，`code/objectclear-code/` 是 ObjectClear 官方实现的快照。
 - `docs/`：课程要求、选题讨论等项目文档。
-- `demo/`：课程 Demo 相关材料。
+- `demo/`：Gradio 交互 Demo，支持上传图片、画笔 mask，对比 OSOR 与 SDXL；详见 `demo/README.md`。
 - `upstream/`：[OSOR 官方仓库](https://github.com/Zhouqm-Git/osor)的检出。推理直接调用其 Phase II 实现。
 - `assets/`：CORNE-Val、SDXL 底模、OSOR 权重和下载清单；大文件不入库。
 - `runs/`：每次评测的输出目录，不入库。
@@ -41,6 +41,16 @@ CUDA_VISIBLE_DEVICES=1 python code/run.py --backend osor --limit 8
 先用同一张空闲卡依次运行两组，避免占用差异影响计时。两组使用同样的默认种子和样本顺序，输入短边上限为 512，普通 SDXL 默认走 25 次去噪。OSOR 固定提示词沿用上游配置，两组都用 `Remove the instance of object`。位置为 `upstream/osor-sdxlinpainting/configs/phase2.yaml` 的 `model.fixed_prompt`。首次运行 OSOR 时会把对应文本嵌入缓存在 `assets/prompt-embeds.pt`。
 
 改成 `--limit 0` 可评测全部完整配对。指定 `--masks object effect eroded` 可选择 mask 条件，`--erosion 4` 是在推理分辨率上向内收缩的初始半径，单位为像素。使用 `--lpips` 可额外评估全图 AlexNet LPIPS，首次启用需要对应的预训练权重。
+
+## 交互 Demo
+
+`demo/app.py` 提供 Gradio 前端：默认加载一张 CORNE-Val 示例，用画笔圈出物体后，可同时运行 OSOR 与 SDXL 并排查看结果和耗时。
+
+```sh
+CUDA_VISIBLE_DEVICES=3 .venv/bin/python demo/app.py
+```
+
+默认端口 7860；环境、模型路径和依赖见 `demo/README.md`。
 
 ## 评测记录
 
