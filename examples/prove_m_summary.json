@@ -1,0 +1,356 @@
+{
+  "vanilla": {
+    "videos": 80,
+    "psnr_full": {
+      "mean": 25.561479900852227,
+      "median": 24.7414700601286,
+      "count": 80
+    },
+    "psnr_mask": {
+      "mean": 22.031116745878244,
+      "median": 21.43674467524077,
+      "count": 80
+    },
+    "psnr_halo": {
+      "mean": 25.017711952714205,
+      "median": 24.420209588353423,
+      "count": 80
+    },
+    "outside_mae": {
+      "mean": 0.02661503249546513,
+      "median": 0.013055682182312012,
+      "count": 80
+    },
+    "lpips_full": {
+      "mean": 0.13026491604676402,
+      "median": 0.10808208704362682,
+      "count": 80
+    },
+    "warp_err_full": {
+      "mean": 0.012291826564727529,
+      "median": 0.01042686264880869,
+      "count": 80
+    },
+    "warp_err_edit": {
+      "mean": 0.019907929016713115,
+      "median": 0.016196926663405768,
+      "count": 80
+    },
+    "tlpips": {
+      "mean": 0.05291277284086391,
+      "median": 0.04499718170263804,
+      "count": 80
+    },
+    "sec_per_frame": {
+      "mean": 0.22693693433905504,
+      "median": 0.22846959294452343,
+      "count": 80
+    },
+    "fps": {
+      "mean": 4.430259452527347,
+      "median": 4.377048247006023,
+      "count": 80
+    }
+  },
+  "pixel_flow": {
+    "videos": 80,
+    "psnr_full": {
+      "mean": 25.917262505655145,
+      "median": 25.029644341163596,
+      "count": 80
+    },
+    "psnr_mask": {
+      "mean": 22.459097260424976,
+      "median": 21.770350549946976,
+      "count": 80
+    },
+    "psnr_halo": {
+      "mean": 25.361068502110875,
+      "median": 24.83554611185804,
+      "count": 80
+    },
+    "outside_mae": {
+      "mean": 0.026487484021345153,
+      "median": 0.013046587817370892,
+      "count": 80
+    },
+    "lpips_full": {
+      "mean": 0.13891051898589704,
+      "median": 0.1178554434467245,
+      "count": 80
+    },
+    "warp_err_full": {
+      "mean": 0.007642493470739949,
+      "median": 0.006269649518709329,
+      "count": 80
+    },
+    "warp_err_edit": {
+      "mean": 0.011766818118621212,
+      "median": 0.009728810611025662,
+      "count": 80
+    },
+    "tlpips": {
+      "mean": 0.03034119493870094,
+      "median": 0.022974182025063784,
+      "count": 80
+    },
+    "sec_per_frame": {
+      "mean": 0.29642013780266785,
+      "median": 0.29349718311870543,
+      "count": 80
+    },
+    "fps": {
+      "mean": 3.388730875025865,
+      "median": 3.407187848746527,
+      "count": 80
+    }
+  },
+  "mod1_alpha": {
+    "videos": 80,
+    "psnr_full": {
+      "mean": 26.170460563835498,
+      "median": 24.778246936160684,
+      "count": 80
+    },
+    "psnr_mask": {
+      "mean": 22.08978842937346,
+      "median": 21.31425972622361,
+      "count": 80
+    },
+    "psnr_halo": {
+      "mean": 25.269311293105975,
+      "median": 24.542742109565328,
+      "count": 80
+    },
+    "outside_mae": {
+      "mean": 0.01800919756032281,
+      "median": 0.003840518300421536,
+      "count": 80
+    },
+    "lpips_full": {
+      "mean": 0.1233512927928974,
+      "median": 0.10307144534624653,
+      "count": 80
+    },
+    "warp_err_full": {
+      "mean": 0.010297290729404102,
+      "median": 0.008417333946142736,
+      "count": 80
+    },
+    "warp_err_edit": {
+      "mean": 0.019078646059988647,
+      "median": 0.015609118230077918,
+      "count": 80
+    },
+    "tlpips": {
+      "mean": 0.04708866507215134,
+      "median": 0.04026686131837778,
+      "count": 80
+    },
+    "sec_per_frame": {
+      "mean": 0.22477289260261588,
+      "median": 0.22441130197020592,
+      "count": 80
+    },
+    "fps": {
+      "mean": 4.482132230397319,
+      "median": 4.456104981221417,
+      "count": 80
+    }
+  },
+  "ours": {
+    "videos": 80,
+    "psnr_full": {
+      "mean": 26.374738783635912,
+      "median": 25.27117365175699,
+      "count": 80
+    },
+    "psnr_mask": {
+      "mean": 22.25249349336381,
+      "median": 21.778596228634264,
+      "count": 80
+    },
+    "psnr_halo": {
+      "mean": 25.403603945245646,
+      "median": 24.71759745834408,
+      "count": 80
+    },
+    "outside_mae": {
+      "mean": 0.01745800352653646,
+      "median": 0.003756668302230537,
+      "count": 80
+    },
+    "lpips_full": {
+      "mean": 0.1303482241392492,
+      "median": 0.10792313936959813,
+      "count": 80
+    },
+    "warp_err_full": {
+      "mean": 0.007691081127562838,
+      "median": 0.006175465970485567,
+      "count": 80
+    },
+    "warp_err_edit": {
+      "mean": 0.011722501654619268,
+      "median": 0.009276847894423162,
+      "count": 80
+    },
+    "tlpips": {
+      "mean": 0.039221584830092984,
+      "median": 0.035407297296478644,
+      "count": 80
+    },
+    "sec_per_frame": {
+      "mean": 0.2854201980550302,
+      "median": 0.2785382544690812,
+      "count": 80
+    },
+    "fps": {
+      "mean": 3.5293129292436,
+      "median": 3.5901717150678447,
+      "count": 80
+    }
+  },
+  "paired_deltas": {
+    "ours_minus_vanilla": {
+      "videos": 80,
+      "psnr_full": {
+        "mean": 0.8132588827836853,
+        "better_fraction": 0.825
+      },
+      "psnr_mask": {
+        "mean": 0.2213767474855702,
+        "better_fraction": 0.825
+      },
+      "psnr_halo": {
+        "mean": 0.3858919925314388,
+        "better_fraction": 0.7375
+      },
+      "outside_mae": {
+        "mean": -0.009157028968928671,
+        "better_fraction": 1.0
+      },
+      "lpips_full": {
+        "mean": 8.330809248519185e-05,
+        "better_fraction": 0.6125
+      },
+      "warp_err_full": {
+        "mean": -0.0046007454371646914,
+        "better_fraction": 1.0
+      },
+      "warp_err_edit": {
+        "mean": -0.008185427362093847,
+        "better_fraction": 1.0
+      },
+      "tlpips": {
+        "mean": -0.01369118801077093,
+        "better_fraction": 0.875
+      }
+    },
+    "ours_minus_pixel_flow": {
+      "videos": 80,
+      "psnr_full": {
+        "mean": 0.45747627798076795,
+        "better_fraction": 0.6625
+      },
+      "psnr_mask": {
+        "mean": -0.20660376706116407,
+        "better_fraction": 0.6375
+      },
+      "psnr_halo": {
+        "mean": 0.0425354431347712,
+        "better_fraction": 0.6125
+      },
+      "outside_mae": {
+        "mean": -0.009029480494808695,
+        "better_fraction": 1.0
+      },
+      "lpips_full": {
+        "mean": -0.008562294846647823,
+        "better_fraction": 0.8
+      },
+      "warp_err_full": {
+        "mean": 4.8587656822889305e-05,
+        "better_fraction": 0.475
+      },
+      "warp_err_edit": {
+        "mean": -4.431646400194131e-05,
+        "better_fraction": 0.5625
+      },
+      "tlpips": {
+        "mean": 0.008880389891392042,
+        "better_fraction": 0.0125
+      }
+    },
+    "ours_minus_mod1_alpha": {
+      "videos": 80,
+      "psnr_full": {
+        "mean": 0.2042782198004139,
+        "better_fraction": 0.775
+      },
+      "psnr_mask": {
+        "mean": 0.16270506399035387,
+        "better_fraction": 0.8
+      },
+      "psnr_halo": {
+        "mean": 0.13429265213967007,
+        "better_fraction": 0.7625
+      },
+      "outside_mae": {
+        "mean": -0.0005511940337863507,
+        "better_fraction": 0.775
+      },
+      "lpips_full": {
+        "mean": 0.006996931346351811,
+        "better_fraction": 0.0375
+      },
+      "warp_err_full": {
+        "mean": -0.002606209601841264,
+        "better_fraction": 0.9875
+      },
+      "warp_err_edit": {
+        "mean": -0.007356144405369376,
+        "better_fraction": 1.0
+      },
+      "tlpips": {
+        "mean": -0.007867080242058363,
+        "better_fraction": 0.8375
+      }
+    },
+    "mod1_alpha_minus_vanilla": {
+      "videos": 80,
+      "psnr_full": {
+        "mean": 0.6089806629832715,
+        "better_fraction": 0.725
+      },
+      "psnr_mask": {
+        "mean": 0.05867168349521632,
+        "better_fraction": 0.7625
+      },
+      "psnr_halo": {
+        "mean": 0.2515993403917688,
+        "better_fraction": 0.65
+      },
+      "outside_mae": {
+        "mean": -0.008605834935142321,
+        "better_fraction": 1.0
+      },
+      "lpips_full": {
+        "mean": -0.006913623253866618,
+        "better_fraction": 0.875
+      },
+      "warp_err_full": {
+        "mean": -0.001994535835323428,
+        "better_fraction": 0.975
+      },
+      "warp_err_edit": {
+        "mean": -0.0008292829567244694,
+        "better_fraction": 0.875
+      },
+      "tlpips": {
+        "mean": -0.005824107768712565,
+        "better_fraction": 0.925
+      }
+    }
+  }
+}

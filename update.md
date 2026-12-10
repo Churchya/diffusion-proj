@@ -125,6 +125,8 @@ vid_engine = VideoOSORPipeline(device="cuda:0")
 stats = vid_engine.remove_video_file("input.mp4", "mask.mp4", "out.mp4", mode="ours")
 ```
 
-### 结果与可视化文件位置（服务器上）
-- 图片端 4 方法完整数据与对比图：`runs/osor-alpha-full/comparison4.json`、`runs/osor-alpha-full/comparison4.jpg`
-- 视频端全量评测与展示素材：`runs/prove-m-full/summary.json`、`runs/prove-m-full/merged-per-video.csv`、`runs/prove-m-full/visuals/`（含 8 段 2×3 对比视频 `*_compare.mp4` 和报告用的帧条图 `*_filmstrip.png`）
+### 结果与可视化例子（已同步提交到仓库 `examples/`）
+- 图片端 4 方法完整数据与对比图：[examples/corne_comparison4.json](examples/corne_comparison4.json)、[examples/corne_comparison4.jpg](examples/corne_comparison4.jpg)
+- 视频端全量 80 段汇总数据：[examples/prove_m_summary.json](examples/prove_m_summary.json)
+- 视频端 8 段展示对比（`M_0001`–`M_0008`，含 2×3 对比视频 `*_compare.mp4` 与 5 帧条图 `*_filmstrip.png`）：`examples/prove_m/`
+- 服务器完整原始输出目录（未进 git）：`runs/osor-alpha-full/`、`runs/prove-m-full/`
