@@ -96,7 +96,7 @@ section[id] { scroll-margin-top: 70px; }
 .hero h1 {
   margin: 18px 0 0;
   font-family: var(--serif);
-  font-size: clamp(64px, 16.8vw, 240px);
+  font-size: clamp(64px, 8vw, 118px);
   font-weight: 300;
   line-height: .9;
   letter-spacing: -.045em;
@@ -955,8 +955,9 @@ td.hi { color: var(--teal); font-weight: 500; }
 @media (max-width: 720px) {
   .wrap { padding-right: 20px; padding-left: 20px; }
   .topbar-inner { height: 52px; }
-  .hero h1 { font-size: clamp(44px, 15vw, 96px); white-space: nowrap; }
+  .hero h1 { font-size: clamp(48px, 12vw, 96px); white-space: nowrap; }
   .hero-cn { font-size: 15px; }
+  .lede { max-width: none; }
   .lede { font-size: 16px; }
   .section { padding-top: 48px; padding-bottom: 48px; }
   .section-head h2 { font-size: 36px; }
