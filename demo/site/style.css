@@ -56,8 +56,9 @@ section[id] { scroll-margin-top: 70px; }
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--serif);
+  font-family: var(--cn-serif);
   font-size: 16px;
+  font-weight: 500;
   letter-spacing: .01em;
   text-decoration: none;
   white-space: nowrap;
