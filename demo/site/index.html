@@ -66,8 +66,7 @@
     <section id="problem" class="section wrap">
       <div class="section-head reveal">
         <span class="index">01</span>
-        <h2>问题：圈住的是物体，不是影子</h2>
-        <span class="section-kicker">Problem</span>
+        <h2>问题</h2>
       </div>
       <div class="split">
         <div class="prose reveal">
@@ -81,10 +80,10 @@
           </ul>
         </div>
         <figure class="annotated reveal">
-          <img src="/static/img/hero-before.jpg" alt="吹叶机与红色 mask；左侧阴影在圈外">
+          <img src="/static/img/problem-detail.jpg" alt="吹叶机与左侧阴影的局部放大">
           <span class="callout c-mask">user mask</span>
           <span class="callout c-effect">shadow / reflection</span>
-          <figcaption>红色区域是输入 mask；真正的效果在圈外。</figcaption>
+          <figcaption>局部放大：红色 mask 只圈住吹叶机，左侧阴影在圈外。</figcaption>
         </figure>
       </div>
     </section>
@@ -92,9 +91,9 @@
     <section id="methods" class="section wrap">
       <div class="section-head reveal">
         <span class="index">02</span>
-        <h2>方法：25 步 SDXL vs 1 步 OSOR</h2>
-        <span class="section-kicker">Methods</span>
+        <h2>方法</h2>
       </div>
+      <p class="section-lead reveal">25 步 SDXL vs 1 步 OSOR，同一张图、同一个 mask。</p>
       <div class="methods">
         <article class="method reveal">
           <div class="method-head"><h3>SDXL-Inpainting</h3><span class="method-tag">Baseline</span></div>
@@ -119,9 +118,9 @@
     <section id="results" class="section wrap">
       <div class="section-head reveal">
         <span class="index">03</span>
-        <h2>结果：同一张图，差在哪</h2>
-        <span class="section-kicker">Results / CORNE-Val</span>
+        <h2>结果</h2>
       </div>
+      <p class="section-lead reveal">同一张图、同一个 mask，差在圈外。</p>
 
       <p class="result-lead reveal">在这个例子里，OSOR 把吹叶机和左侧阴影一起擦掉；SDXL 只在圈内补全，留下白色残留，阴影也还在。</p>
 
@@ -198,9 +197,10 @@
       <div class="wrap">
         <div class="section-head reveal">
           <span class="index">04</span>
-          <h2>自己画一个 mask 试试</h2>
-          <span class="section-kicker">Live demo · <span id="live-badge" class="badge">加载中</span></span>
+          <h2>试用</h2>
+          <span class="section-status">Live · <span id="live-badge" class="badge">加载中</span></span>
         </div>
+        <p class="section-lead reveal">画一个 mask，现场跑两种方法。</p>
 
         <ol class="demo-steps reveal">
           <li><b>01</b> 在左图用红色画笔圈出物体</li>
@@ -260,9 +260,9 @@
     <section id="repro" class="section wrap">
       <div class="section-head reveal">
         <span class="index">05</span>
-        <h2>我们实际跑了什么</h2>
-        <span class="section-kicker">Reproduce</span>
+        <h2>复现</h2>
       </div>
+      <p class="section-lead reveal">权重、数据和代码。</p>
       <div class="repro-grid">
         <div class="repro-item reveal">
           <h3>Checkpoint</h3>

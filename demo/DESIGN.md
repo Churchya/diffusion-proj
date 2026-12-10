@@ -32,17 +32,17 @@ Hero
   物体与阴影擦除 / Out of the Mask
   任务 / 对比 / 结论 三栏
   三图对照：输入 + mask / OSOR / SDXL（全部按原始比例）
-01 Problem
+01 问题
   mask 圈住的是物体，不是效果
-02 Methods
+02 方法
   25 steps SDXL-Inpainting  vs  1 step OSOR-SDXL
-03 Results
+03 结果
   实验设置（数据 / mask / 指标）
   三个指标 + 两张完整结果图 + 表格
   结论 + 边界
-04 Demo（深色）
+04 试用（深色）
   三步说明 + 画笔 mask + 运行 + 两张完整实时结果
-05 Reproduce
+05 复现
   checkpoint / benchmark / code
 Footer
 ```
