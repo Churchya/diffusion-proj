@@ -1,0 +1,12 @@
+# 在 /root/autodl-tmp/clh/code/osor 中用于独立推理环境。
+# torch 与 torchvision 从 cu128 索引安装，版本见 README.md。
+accelerate==1.4.0
+diffusers==0.32.2
+huggingface-hub>=0.28,<1
+lpips==0.1.4
+numpy==1.26.4
+omegaconf==2.3.0
+peft==0.14.0
+Pillow==11.1.0
+safetensors==0.5.3
+transformers==4.49.0

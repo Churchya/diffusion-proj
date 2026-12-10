@@ -1,0 +1,16 @@
+accelerate
+torch
+torchvision
+numpy
+opencv-python
+pillow
+transformers
+scipy
+diffusers
+safetensors
+huggingface_hub
+pyarrow
+pyyaml
+tensorboard
+tqdm
+packaging
