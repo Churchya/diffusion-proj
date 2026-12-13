@@ -38,6 +38,17 @@ CUDA_VISIBLE_DEVICES=1 python run.py --backend osor --limit 8
 
 改成 `--limit 0` 可评测全部完整配对。指定 `--masks object effect eroded` 可选择 mask 条件，`--erosion 4` 是在推理分辨率上向内收缩的初始半径，单位为像素。使用 `--lpips` 可额外评估全图 AlexNet LPIPS，首次启用需要对应的预训练权重。
 
+## 展示网页
+
+**Out of the Mask** 展示普通 SDXL Inpainting 与 OSOR-SDXL 的圈外擦除对比。网页支持上传照片、绘制 mask 和并排查看两种方法的输出；需要本地权重才能运行现场推理。只看预生成示例，无需 GPU 或下载数据集：
+
+```sh
+python -m pip install fastapi uvicorn python-multipart Pillow
+DEMO_PRELOAD=0 python demo/server.py
+```
+
+打开 [本地展示页](http://127.0.0.1:7860)。现场推理与端口转发见 [展示说明](demo/README.md)；主分支的扩展结果见 [四种图像方法对照](examples/corne_comparison4.json) 和 [视频评测](examples/prove_m_summary.json)。
+
 ## 评测记录
 
 - 图片按相对路径和文件名配对，只处理输入、目标与两种 mask 都存在的样本。发布目录中若缺文件，`--inspect` 会列出不完整的样本 ID。
