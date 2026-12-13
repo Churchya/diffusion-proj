@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+
+  <style>
+    :root {
+      --background: #ffffff;
+      --foreground: #18181b;
+      --muted-foreground: #52525b;
+      --card: #f8fafc;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --warning: #d97706;
+      --success: #16a34a;
+      --error: #dc2626;
+      --accent: #7c3aed;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --card: #1e293b;
+        --card-border: #334155;
+        --border: #475569;
+        --primary: #60a5fa;
+        --primary-foreground: #0f172a;
+        --warning: #fbbf24;
+        --success: #4ade80;
+        --error: #f87171;
+        --accent: #a78bfa;
+      }
+    }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+  </style>
+
+</head>
+<body class="antialiased">
+  <div class="w-full min-w-0 py-1">
+    <div class="w-full overflow-x-auto">
+      <svg viewBox="0 0 880 392" class="w-full h-auto min-w-[680px]" role="img" aria-label="原版 OSOR 与我们改进版的三大核心区别对比图">
+        <defs>
+          <marker id="arr-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--warning)" />
+          </marker>
+        </defs>
+
+        <!-- 顶栏标题：左原版 vs 右改后 -->
+        <rect x="16" y="8" width="404" height="32" rx="7" fill="var(--error)" fill-opacity="0.12" stroke="var(--error)" stroke-width="1.3" />
+        <text x="218" y="29" text-anchor="middle" font-size="14.5" font-weight="bold" fill="var(--error)">原版 OSOR（单图模型直接逐帧跑）</text>
+
+        <rect x="460" y="8" width="404" height="32" rx="7" fill="var(--success)" fill-opacity="0.14" stroke="var(--success)" stroke-width="1.5" />
+        <text x="662" y="29" text-anchor="middle" font-size="14.5" font-weight="bold" fill="var(--success)">我们改后（Video-OSOR，零训练、不改权重）</text>
+
+        <!-- ==================== 区别 1：背景怎么处理 ==================== -->
+        <!-- 左：原版 -->
+        <rect x="16" y="50" width="404" height="104" rx="8" fill="var(--card)" stroke="var(--card-border)" stroke-width="1.4" />
+        <text x="30" y="72" font-size="13.5" font-weight="bold" fill="var(--foreground)">① 背景处理：只在潜空间混合，整张图过 VAE 解码</text>
+        <text x="30" y="95" font-size="12.5" fill="var(--muted-foreground)">编码带随机采样，连没被遮挡的干净背景也被</text>
+        <text x="30" y="114" font-size="12.5" fill="var(--muted-foreground)">有损重画一遍；图片全图 PSNR 反而低 3.45 dB。</text>
+        <rect x="30" y="124" width="236" height="22" rx="5" fill="var(--error)" fill-opacity="0.12" />
+        <text x="38" y="139" font-size="12" font-weight="bold" fill="var(--error)">后果：放到视频里，整片干净背景不停闪烁</text>
+
+        <!-- 中间箭头 -->
+        <line x1="424" y1="102" x2="454" y2="102" stroke="var(--warning)" stroke-width="2.2" marker-end="url(#arr-w)" />
+
+        <!-- 右：改后 -->
+        <rect x="460" y="50" width="404" height="104" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.6" />
+        <text x="474" y="72" font-size="13.5" font-weight="bold" fill="var(--success)">① 改法：确定性编码 + 像素域 Alpha 锁死背景</text>
+        <text x="474" y="95" font-size="12.5" fill="var(--foreground)">去掉编码随机性，把 OSOR 自己算出的 <tspan font-weight="bold">软效应图 (Alpha)</tspan></text>
+        <text x="474" y="114" font-size="12.5" fill="var(--foreground)">拿到像素域当开关：效应区用生成的，背景直接贴回原图。</text>
+        <rect x="474" y="124" width="374" height="22" rx="5" fill="var(--success)" fill-opacity="0.14" />
+        <text x="482" y="139" font-size="12" font-weight="bold" fill="var(--success)">效果：图片暴涨 +4.95 dB、背景误差降 43 倍；视频背景 0 闪烁</text>
+
+        <!-- ==================== 区别 2：帧与帧怎么联系 ==================== -->
+        <!-- 左：原版 -->
+        <rect x="16" y="166" width="404" height="104" rx="8" fill="var(--card)" stroke="var(--card-border)" stroke-width="1.4" />
+        <text x="30" y="188" font-size="13.5" font-weight="bold" fill="var(--foreground)">② 帧间联系：各跑各的，每一帧都失忆</text>
+        <text x="30" y="211" font-size="12.5" fill="var(--muted-foreground)">每帧重新抽一份独立随机的 <tspan font-weight="bold" fill="var(--foreground)">初始噪声</tspan>，</text>
+        <text x="30" y="230" font-size="12.5" fill="var(--muted-foreground)">也各自独立预测 <tspan font-weight="bold" fill="var(--foreground)">Alpha</tspan>，完全不看上一帧长什么样。</text>
+        <rect x="30" y="240" width="290" height="22" rx="5" fill="var(--error)" fill-opacity="0.12" />
+        <text x="38" y="255" font-size="12" font-weight="bold" fill="var(--error)">后果：擦除区纹理乱跳，阴影一帧有、一帧漏</text>
+
+        <!-- 中间箭头 -->
+        <line x1="424" y1="218" x2="454" y2="218" stroke="var(--warning)" stroke-width="2.2" marker-end="url(#arr-w)" />
+
+        <!-- 右：改后 -->
+        <rect x="460" y="166" width="404" height="104" rx="8" fill="var(--card)" stroke="var(--primary)" stroke-width="1.6" />
+        <text x="474" y="188" font-size="13.5" font-weight="bold" fill="var(--primary)">② 改法：背景光流补全 + 噪声对齐 + Alpha 双向平滑</text>
+        <text x="474" y="211" font-size="12.5" fill="var(--foreground)">先用背景拟合镜头运动替换物体内光流（防纹理跟着人漂），</text>
+        <text x="474" y="230" font-size="12.5" fill="var(--foreground)">再沿它对齐上一帧 <tspan font-weight="bold">初始噪声</tspan>，并平滑前后帧的 <tspan font-weight="bold">Alpha</tspan>。</text>
+        <rect x="474" y="240" width="374" height="22" rx="5" fill="var(--primary)" fill-opacity="0.14" />
+        <text x="482" y="255" font-size="12" font-weight="bold" fill="var(--primary)">效果：单步去噪纹理连贯，阴影与反光边缘稳住且不糊图</text>
+
+        <!-- ==================== 区别 3：如何压低擦除区闪烁 ==================== -->
+        <!-- 左：原版 / 传统后处理 -->
+        <rect x="16" y="282" width="404" height="100" rx="8" fill="var(--card)" stroke="var(--card-border)" stroke-width="1.4" />
+        <text x="30" y="304" font-size="13.5" font-weight="bold" fill="var(--foreground)">③ 擦除区稳定：无复用（或全图硬糊）</text>
+        <text x="30" y="327" font-size="12.5" fill="var(--muted-foreground)">原版不做跨帧融合，擦除区闪烁严重；若套用传统</text>
+        <text x="30" y="346" font-size="12.5" fill="var(--muted-foreground)"><tspan font-weight="bold" fill="var(--foreground)">全图光流融合</tspan>，虽然不闪了，但会把整片背景融糊。</text>
+        <rect x="30" y="354" width="280" height="22" rx="5" fill="var(--error)" fill-opacity="0.12" />
+        <text x="38" y="369" font-size="12" font-weight="bold" fill="var(--error)">两难：要么闪烁重，要么整张画面糊掉</text>
+
+        <!-- 中间箭头 -->
+        <line x1="424" y1="332" x2="454" y2="332" stroke="var(--warning)" stroke-width="2.2" marker-end="url(#arr-w)" />
+
+        <!-- 右：改后 -->
+        <rect x="460" y="282" width="404" height="100" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="1.6" />
+        <text x="474" y="304" font-size="13.5" font-weight="bold" fill="var(--warning)">③ 改法：仅在 Alpha 效应区内做光流融合</text>
+        <text x="474" y="327" font-size="12.5" fill="var(--foreground)">把稳定后的 <tspan font-weight="bold">Alpha</tspan> 当门控开关：背景处开关为 0 绝不碰，</text>
+        <text x="474" y="346" font-size="12.5" fill="var(--foreground)">只在擦除区里面把上一帧干净背景按背景光流融进来。</text>
+        <rect x="474" y="354" width="374" height="22" rx="5" fill="var(--warning)" fill-opacity="0.16" />
+        <text x="482" y="369" font-size="12" font-weight="bold" fill="var(--warning)">效果：擦除区闪烁降 41%，背景误差比全图融合低 3.5 倍</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
