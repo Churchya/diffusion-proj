@@ -98,23 +98,26 @@
 
 ## 五、汇报 / Poster / Demo 推荐展示案例
 
-### 1. 主打视频例子：`M_0007`（走廊雨伞 + 地面阴影与瓷砖反光，81 帧推进）
-- 动态对比视频（2×3 拼接，适合 PPT 现场播放）：[examples/prove_m/M_0007_compare.mp4](examples/prove_m/M_0007_compare.mp4)
-- 5 帧静态条图（适合报告与 Poster）：
+### 1. 强推主打（运动多人 + 圈外巨型动态影子）：`M_0038` & `M_0013`
+- **`M_0038`（地下车库强光下走动/下蹲的双人 + 墙上巨大动态黑影）**：[对比视频 M_0038_compare.mp4](examples/prove_m/M_0038_compare.mp4) | [5 帧条图 M_0038_filmstrip.png](examples/prove_m/M_0038_filmstrip.png)
+- **`M_0013`（车库强光下踱步双人 + 巨型长影）**：[对比视频 M_0013_compare.mp4](examples/prove_m/M_0013_compare.mp4) | [5 帧条图 M_0013_filmstrip.png](examples/prove_m/M_0013_filmstrip.png)
 
-![M_0007 走廊雨伞视频 5 帧对比](examples/prove_m/M_0007_filmstrip.png)
+![M_0038 运动双人与巨型动态阴影擦除对比](examples/prove_m/M_0038_filmstrip.png)
 
-- **展示讲解要点**：
-  - 画面里一把大雨伞放在反光地砖上，挡住了后排连排椅，并同时在地面投出**阴影和倒影**，镜头缓慢推近；
-  - **原版逐帧 OSOR**：虽然伞擦掉了，但背景墙上的公告牌、绿色安全出口和地砖细节每帧轻微抖动（`PSNR 32.02 dB`，擦除区闪烁 `Ee = 10.35`）；
-  - **传统全图光流融合 `PixelFlow`**：闪烁降低，但背景公告牌和瓷砖纹路会被融糊（`PSNR 32.56 dB`）；
-  - **我们的 `Ours`**：伞、阴影和地面反光全部擦净并补全椅子腿，背景细节 **100% 保持原图锐利**，全图 PSNR 升至 **`34.45 dB`（+2.43 dB）**，阴影/反光环区升至 **`30.93 dB`（+1.53 dB）**，擦除区闪烁从 `10.35` 降到 **`4.49`（降 57%）**。
+- **最炸裂的展示卖点**：红框掩码**只标了两个来回移动的人，完全没圈墙上和地上那两个巨大漆黑的动态影子**；我们的方法把人和跟着人动的巨型影子一并擦得干干净净，同时把擦除区闪烁直接砍半（`M_0038`：`Ee 10.16 → 5.04`，降 **50%**，全图 PSNR `31.69 dB`；`M_0013`：`Ee 11.38 → 5.90`，降 **48%**，阴影环区 **+1.26 dB**）。
 
-### 2. 备选视频例子：`M_0002`（走廊移动小球，81 帧）
-- 对比视频：[examples/prove_m/M_0002_compare.mp4](examples/prove_m/M_0002_compare.mp4) | 5 帧条图：[examples/prove_m/M_0002_filmstrip.png](examples/prove_m/M_0002_filmstrip.png)
-- 全图 PSNR 从 `34.83 → 41.02 dB`（**+6.19 dB**），擦除区闪烁从 `6.48 → 2.73`（**降 58%**），整体观感几乎与真值重合。
+### 2. 日常走廊运动行人 + 瓷砖倒影：`M_0017`
+- 对比视频：[examples/prove_m/M_0017_compare.mp4](examples/prove_m/M_0017_compare.mp4) | 5 帧条图：[examples/prove_m/M_0017_filmstrip.png](examples/prove_m/M_0017_filmstrip.png)
 
-### 3. 开场图片例子：`corne_comparison4.jpg`（4 方法横向对比）
+![M_0017 走廊行走人物与地砖倒影擦除对比](examples/prove_m/M_0017_filmstrip.png)
+
+- 抱着箱子的行人从走廊左侧一路走到右侧，在反光地砖上留下倒影；`Ours` 将行人与倒影彻底擦除的同时完美保住玻璃窗、展示柜和安全出口牌，全图 PSNR 从 `32.48 → 35.92 dB`（**+3.44 dB**），擦除区闪烁从 `11.47 → 6.46`（**降 44%**）。
+
+### 3. 静止大物体 + 复杂高反光场景：`M_0007`（走廊雨伞） & `M_0002`（小球）
+- **`M_0007`（走廊地砖大雨伞 + 倒影阴影）**：[M_0007_compare.mp4](examples/prove_m/M_0007_compare.mp4) | [M_0007_filmstrip.png](examples/prove_m/M_0007_filmstrip.png) — 全图 PSNR `32.02 → 34.45 dB`（**+2.43 dB**），阴影环区 **+1.53 dB**，擦除区闪烁降 **57%**。
+- **`M_0002`（走廊小球）**：[M_0002_compare.mp4](examples/prove_m/M_0002_compare.mp4) | [M_0002_filmstrip.png](examples/prove_m/M_0002_filmstrip.png) — 全图 PSNR `34.83 → 41.02 dB`（**+6.19 dB**），擦除区闪烁降 **58%**。
+
+### 4. 开场图片例子：`corne_comparison4.jpg`（4 方法横向对比）
 
 ![CORNE-Val 图片端 4 方法对比](examples/corne_comparison4.jpg)
 
