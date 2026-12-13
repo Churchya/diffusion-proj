@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .step-el { transition: opacity 0.28s ease; }
+    .say-el { transition: opacity 0.28s ease; }
+  </style>
+
+  <style>
+    :root {
+      --background: #ffffff;
+      --foreground: #18181b;
+      --muted-foreground: #52525b;
+      --card: #f8fafc;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --warning: #d97706;
+      --success: #16a34a;
+      --error: #dc2626;
+      --accent: #7c3aed;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --card: #1e293b;
+        --card-border: #334155;
+        --border: #475569;
+        --primary: #60a5fa;
+        --primary-foreground: #0f172a;
+        --warning: #fbbf24;
+        --success: #4ade80;
+        --error: #f87171;
+        --accent: #a78bfa;
+      }
+    }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+  </style>
+
+</head>
+<body class="antialiased">
+  <div class="w-full min-w-0 py-1 space-y-2">
+    <!-- 顶部极简翻页控制栏 -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)]">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-sm font-semibold text-[var(--foreground)] truncate">Video-OSOR 思维模型：把背景锁死，只在效应区稳时序</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 text-xs">
+        <button id="btn-prev" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-80 disabled:opacity-35 cursor-pointer">
+          上一步
+        </button>
+        <span id="step-indicator" class="font-mono tabular-nums text-[var(--muted-foreground)] px-1">1 / 5</span>
+        <button id="btn-next" type="button" class="px-2.5 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-35 cursor-pointer">
+          下一步
+        </button>
+      </div>
+    </div>
+
+    <!-- 交互式分步 SVG 白板 -->
+    <div class="w-full overflow-x-auto">
+      <svg viewBox="0 0 880 364" class="w-full h-auto min-w-[680px]" role="img" aria-label="Video-OSOR 五步原理模型图">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--muted-foreground)" />
+          </marker>
+          <marker id="arr-pri" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--primary)" />
+          </marker>
+          <marker id="arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--warning)" />
+          </marker>
+          <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--success)" />
+          </marker>
+        </defs>
+
+        <!-- ==================== STEP 1: 输入画面 + 原版 OSOR 潜空间主路 + 问题 ==================== -->
+        <!-- 左侧输入帧场景 -->
+        <g class="step-el" data-step="1">
+          <!-- Step 3 出现的相邻帧叠影，提前放底层 -->
+          <g class="step-el" data-step="3">
+            <rect x="28" y="64" width="174" height="148" rx="8" fill="var(--card)" stroke="var(--border)" stroke-dasharray="4 3" opacity="0.7" />
+            <text x="115" y="79" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">上一帧 t-1 与下一帧 t+1</text>
+          </g>
+
+          <rect x="16" y="84" width="176" height="148" rx="8" fill="var(--card)" stroke="var(--card-border)" stroke-width="1.5" />
+          <text x="104" y="104" text-anchor="middle" font-size="13.5" font-weight="bold" fill="var(--foreground)">当前输入帧</text>
+
+          <!-- 简单场景示意图：背景纹理 + 红色待擦物体 + 灰色阴影 -->
+          <rect x="30" y="114" width="148" height="90" rx="5" fill="var(--background)" stroke="var(--border)" />
+          <!-- 背景小房子/树线 -->
+          <path d="M 38 158 L 54 140 L 70 158 M 42 158 L 42 178 L 66 178 L 66 158" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" />
+          <text x="54" y="194" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">干净背景</text>
+          <!-- 待擦物体 -->
+          <ellipse cx="122" cy="146" rx="18" ry="22" fill="var(--error)" fill-opacity="0.22" stroke="var(--error)" stroke-width="1.5" />
+          <text x="122" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--error)">物体</text>
+          <!-- 圈外阴影 -->
+          <ellipse cx="148" cy="176" rx="22" ry="8" fill="var(--warning)" fill-opacity="0.3" stroke="var(--warning)" stroke-width="1.2" stroke-dasharray="3 2" />
+          <text x="148" y="195" text-anchor="middle" font-size="12" fill="var(--warning)">阴影</text>
+          <text x="104" y="223" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">用户只圈了物体</text>
+        </g>
+
+        <!-- 中上：OSOR 一步扩散主路 -->
+        <g class="step-el" data-step="1">
+          <line x1="194" y1="126" x2="240" y2="126" stroke="var(--muted-foreground)" stroke-width="1.8" marker-end="url(#arr)" />
+
+          <!-- VAE 编码 -->
+          <rect x="246" y="88" width="90" height="76" rx="8" fill="var(--card)" stroke="var(--card-border)" stroke-width="1.5" />
+          <text x="291" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="var(--foreground)">VAE 编码</text>
+          <text x="291" y="133" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">压缩进潜空间</text>
+          <text class="step-el" data-step="1-1" x="291" y="152" text-anchor="middle" font-size="12" fill="var(--error)">带随机采样</text>
+          <text class="step-el" data-step="2" x="291" y="152" text-anchor="middle" font-size="12" fill="var(--success)">改确定输出</text>
+
+          <line x1="336" y1="126" x2="362" y2="126" stroke="var(--muted-foreground)" stroke-width="1.8" marker-end="url(#arr)" />
+
+          <!-- OSOR 一步去噪 -->
+          <rect x="368" y="88" width="102" height="76" rx="8" fill="var(--card)" stroke="var(--primary)" stroke-width="1.8" />
+          <text x="419" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--primary)">OSOR 去噪</text>
+          <text x="419" y="133" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">1 步擦物体阴影</text>
+          <text x="419" y="151" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">快 8 倍</text>
+
+          <line x1="470" y1="126" x2="496" y2="126" stroke="var(--muted-foreground)" stroke-width="1.8" marker-end="url(#arr)" />
+
+          <!-- VAE 解码 -->
+          <rect x="502" y="88" width="82" height="76" rx="8" fill="var(--card)" stroke="var(--card-border)" stroke-width="1.5" />
+          <text x="543" y="116" text-anchor="middle" font-size="13.5" font-weight="bold" fill="var(--foreground)">VAE 解码</text>
+          <text x="543" y="136" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">还原整张图</text>
+          <text x="543" y="153" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">(有损漂移)</text>
+        </g>
+
+        <!-- Step 1 聚焦圈 + 原版输出问题 -->
+        <g class="step-el" data-step="1-1">
+          <rect x="242" y="84" width="346" height="84" rx="10" fill="none" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 3" />
+          <line x1="584" y1="126" x2="616" y2="126" stroke="var(--error)" stroke-width="2" marker-end="url(#arr)" />
+          <rect x="622" y="76" width="240" height="104" rx="8" fill="var(--card)" stroke="var(--error)" stroke-width="1.8" />
+          <text x="742" y="102" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--error)">原版直接输出整张解码图</text>
+          <text x="742" y="126" text-anchor="middle" font-size="12.5" fill="var(--foreground)">没被遮挡的干净背景也被</text>
+          <text x="742" y="146" text-anchor="middle" font-size="12.5" fill="var(--foreground)">有损重编码，单图掉 3.45 dB</text>
+          <text x="742" y="168" text-anchor="middle" font-size="12.5" font-weight="bold" fill="var(--error)">放到视频里就是全屏闪烁</text>
+        </g>
+
+        <!-- Step 1 解说气泡 -->
+        <g class="say-el" data-say="1">
+          <rect x="244" y="8" width="344" height="66" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="1.5" />
+          <text x="256" y="29" font-size="13" fill="var(--foreground)">
+            <tspan font-weight="bold" fill="var(--warning)">问题根源：</tspan>原版 OSOR 把整张图过
+            <tspan font-weight="bold">VAE 编解码</tspan>
+          </text>
+          <text x="256" y="49" font-size="12.5" fill="var(--muted-foreground)">并带随机采样，连不该动的干净背景也每帧漂移。</text>
+          <text x="256" y="66" font-size="12" fill="var(--muted-foreground)">先解决这一步，背景才不会抖。</text>
+        </g>
+
+        <!-- ==================== STEP 2: 软效应图 Alpha + 像素域锁背景 ==================== -->
+        <g class="step-el" data-step="2">
+          <!-- OSOR 输出软效应图 Alpha -->
+          <line x1="419" y1="164" x2="419" y2="190" stroke="var(--warning)" stroke-width="2" marker-end="url(#arr-warn)" />
+          <rect x="330" y="196" width="178" height="64" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="1.8" />
+          <text x="419" y="218" text-anchor="middle" font-size="13.5" font-weight="bold" fill="var(--warning)">软效应图 (Alpha)</text>
+          <text x="419" y="237" text-anchor="middle" font-size="12" fill="var(--foreground)">物体与阴影处接近 1</text>
+          <text x="419" y="253" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">干净背景处几乎等于 0</text>
+
+          <!-- 像素域混合开关 -->
+          <line x1="584" y1="126" x2="616" y2="126" stroke="var(--muted-foreground)" stroke-width="1.8" marker-end="url(#arr)" />
+          <!-- Alpha 连到右侧输出开关 -->
+          <path d="M 508 228 L 596 228 L 596 154 L 616 154" fill="none" stroke="var(--warning)" stroke-width="2" marker-end="url(#arr-warn)" />
+          <!-- 原图像素直通绕过 VAE -->
+          <path d="M 104 84 L 104 52 L 222 52 L 222 68" fill="none" stroke="var(--success)" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.7" />
+          <path d="M 594 52 L 742 52 L 742 70" fill="none" stroke="var(--success)" stroke-width="1.8" marker-end="url(#arr-ok)" />
+          <text x="668" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--success)">原图背景像素直通</text>
+
+          <!-- 右侧输出框（Step 2 起保留） -->
+          <rect x="622" y="76" width="240" height="106" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.8" />
+          <text x="742" y="99" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--foreground)">像素域 Alpha 保真输出</text>
+          <!-- 左半背景保留，右半效应区生成 -->
+          <rect x="636" y="110" width="100" height="58" rx="5" fill="var(--success)" fill-opacity="0.14" stroke="var(--success)" stroke-width="1.2" />
+          <text x="686" y="134" text-anchor="middle" font-size="12.5" font-weight="bold" fill="var(--success)">背景区</text>
+          <text x="686" y="153" text-anchor="middle" font-size="12" fill="var(--foreground)">贴回原图 0 闪烁</text>
+
+          <rect x="746" y="110" width="102" height="58" rx="5" fill="var(--primary)" fill-opacity="0.14" stroke="var(--primary)" stroke-width="1.2" />
+          <text x="797" y="134" text-anchor="middle" font-size="12.5" font-weight="bold" fill="var(--primary)">效应区</text>
+          <text class="step-el" data-step="2-4" x="797" y="153" text-anchor="middle" font-size="12" fill="var(--foreground)">用 OSOR 擦除图</text>
+          <text class="step-el" data-step="5" x="797" y="153" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--primary)">再做光流稳时序</text>
+        </g>
+
+        <!-- Step 2 聚焦圈 -->
+        <g class="step-el" data-step="2-2">
+          <rect x="326" y="192" width="186" height="72" rx="10" fill="none" stroke="var(--warning)" stroke-width="2" stroke-dasharray="5 3" />
+          <rect x="618" y="72" width="248" height="114" rx="10" fill="none" stroke="var(--success)" stroke-width="2" stroke-dasharray="5 3" />
+        </g>
+
+        <!-- Step 2 解说气泡 -->
+        <g class="say-el" data-say="2">
+          <rect x="594" y="194" width="270" height="68" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" />
+          <text x="606" y="215" font-size="13" fill="var(--foreground)">
+            <tspan font-weight="bold" fill="var(--success)">改动一：</tspan>用
+            <tspan font-weight="bold">Alpha</tspan> 在像素域锁死背景
+          </text>
+          <text x="606" y="235" font-size="12.5" fill="var(--muted-foreground)">背景直通原图不进 VAE，图片暴涨 +4.95 dB，</text>
+          <text x="606" y="253" font-size="12.5" fill="var(--muted-foreground)">视频背景闪烁立刻消失，几乎零耗时增加。</text>
+        </g>
+
+        <!-- ==================== STEP 3: 背景光流补全 ==================== -->
+        <g class="step-el" data-step="3">
+          <!-- 在输入帧上画出背景光流箭头 -->
+          <line x1="48" y1="130" x2="72" y2="130" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-pri)" />
+          <line x1="110" y1="146" x2="134" y2="146" stroke="var(--primary)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arr-pri)" />
+        </g>
+
+        <g class="step-el" data-step="3-3">
+          <rect x="12" y="60" width="194" height="176" rx="10" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 3" />
+        </g>
+
+        <g class="say-el" data-say="3">
+          <rect x="14" y="246" width="242" height="106" rx="8" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5" />
+          <text x="26" y="268" font-size="13" fill="var(--foreground)">
+            <tspan font-weight="bold" fill="var(--primary)">背景光流补全：</tspan>先算镜头怎么动
+          </text>
+          <text x="26" y="288" font-size="12.5" fill="var(--muted-foreground)">物体内部的光流记录的是人在走，</text>
+          <text x="26" y="307" font-size="12.5" fill="var(--muted-foreground)">不是背后墙怎么动。我们用外面背景</text>
+          <text x="26" y="326" font-size="12.5" fill="var(--muted-foreground)">拟合出镜头运动，替换物体内光流，</text>
+          <text x="26" y="344" font-size="12.5" fill="var(--muted-foreground)">防止擦出的背景跟着移动物体一起漂。</text>
+        </g>
+
+        <!-- ==================== STEP 4: 噪声对齐 + 效应图时序平滑 ==================== -->
+        <g class="step-el" data-step="4">
+          <!-- 噪声对齐进 OSOR -->
+          <path d="M 192 178 L 288 178 L 385 166" fill="none" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-pri)" />
+          <rect x="210" y="168" width="106" height="24" rx="5" fill="var(--card)" stroke="var(--primary)" stroke-width="1.2" />
+          <text x="263" y="184" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--primary)">光流对齐噪声</text>
+
+          <!-- 双向时序 Alpha 箭头 -->
+          <path d="M 274 228 L 324 228" fill="none" stroke="var(--warning)" stroke-width="2" marker-end="url(#arr-warn)" />
+          <rect x="268" y="206" width="52" height="44" rx="6" fill="var(--card)" stroke="var(--warning)" stroke-width="1.2" />
+          <text x="294" y="224" text-anchor="middle" font-size="12" fill="var(--warning)">前后帧</text>
+          <text x="294" y="241" text-anchor="middle" font-size="12" fill="var(--warning)">Alpha</text>
+        </g>
+
+        <g class="step-el" data-step="4-4">
+          <rect x="264" y="192" width="248" height="72" rx="10" fill="none" stroke="var(--warning)" stroke-width="2" stroke-dasharray="5 3" />
+        </g>
+
+        <g class="say-el" data-say="4">
+          <rect x="268" y="274" width="310" height="78" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="1.5" />
+          <text x="280" y="295" font-size="13" fill="var(--foreground)">
+            <tspan font-weight="bold" fill="var(--warning)">扩散层对齐：</tspan>
+            <tspan font-weight="bold">噪声对齐</tspan> + <tspan font-weight="bold">Alpha 平滑</tspan>
+          </text>
+          <text x="280" y="315" font-size="12.5" fill="var(--muted-foreground)">上一帧初始噪声按背景光流对齐，让纹理连贯；</text>
+          <text x="280" y="334" font-size="12.5" fill="var(--muted-foreground)">前后帧 Alpha 对齐平滑，稳住阴影边缘且不糊图。</text>
+        </g>
+
+        <!-- ==================== STEP 5: 仅限效应区内的光流融合 ==================== -->
+        <g class="step-el" data-step="5">
+          <!-- 上一帧干净结果回流，仅进入效应区 -->
+          <path d="M 848 138 C 874 138, 874 62, 797 62 L 797 104" fill="none" stroke="var(--primary)" stroke-width="2.2" marker-end="url(#arr-pri)" />
+          <rect x="752" y="26" width="114" height="24" rx="5" fill="var(--card)" stroke="var(--primary)" stroke-width="1.3" />
+          <text x="809" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--primary)">仅效应区融合</text>
+        </g>
+
+        <g class="step-el" data-step="5-5">
+          <rect x="742" y="106" width="110" height="66" rx="7" fill="none" stroke="var(--warning)" stroke-width="2.2" stroke-dasharray="4 3" />
+        </g>
+
+        <g class="say-el" data-say="5">
+          <rect x="594" y="274" width="270" height="78" rx="8" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5" />
+          <text x="606" y="295" font-size="13" fill="var(--foreground)">
+            <tspan font-weight="bold" fill="var(--primary)">精准融合：</tspan>只在效应区里借上一帧
+          </text>
+          <text x="606" y="315" font-size="12.5" fill="var(--muted-foreground)">背景处开关为 0 绝不糊图；效应区内把</text>
+          <text x="606" y="334" font-size="12.5" fill="var(--muted-foreground)">上一帧干净背景融进来，闪烁再降 41%。</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const totalSteps = 5;
+      let current = 1;
+
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const indicator = document.getElementById("step-indicator");
+      const stepEls = Array.from(document.querySelectorAll("[data-step]"));
+      const sayEls = Array.from(document.querySelectorAll("[data-say]"));
+
+      function render() {
+        indicator.textContent = `${current} / ${totalSteps}`;
+        btnPrev.disabled = current <= 1;
+        btnNext.disabled = current >= totalSteps;
+
+        stepEls.forEach((el) => {
+          const spec = el.getAttribute("data-step");
+          if (spec.includes("-")) {
+            const [a, b] = spec.split("-").map(Number);
+            const visible = current >= a && current <= b;
+            el.style.opacity = visible ? "1" : "0";
+            el.style.pointerEvents = visible ? "auto" : "none";
+          } else {
+            const start = Number(spec);
+            const visible = current >= start;
+            el.style.opacity = visible ? "1" : "0";
+            el.style.pointerEvents = visible ? "auto" : "none";
+          }
+        });
+
+        sayEls.forEach((el) => {
+          const k = Number(el.getAttribute("data-say"));
+          if (k === current) {
+            el.style.opacity = "1";
+          } else if (k < current) {
+            el.style.opacity = "0.28";
+          } else {
+            el.style.opacity = "0";
+          }
+        });
+      }
+
+      btnPrev.addEventListener("click", () => {
+        if (current > 1) { current -= 1; render(); }
+      });
+      btnNext.addEventListener("click", () => {
+        if (current < totalSteps) { current += 1; render(); }
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft" && current > 1) { current -= 1; render(); }
+        if (e.key === "ArrowRight" && current < totalSteps) { current += 1; render(); }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

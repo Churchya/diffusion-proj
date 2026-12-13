@@ -407,7 +407,10 @@ class VideoOSORPipeline:
             z_preds.append(raw["z_pred"].cpu())
             alphas.append(raw["alpha_latent"].cpu())
 
-        # Pass 2: Bidirectional Flow-Aligned Temporal Effect-Alpha Stabilization
+        # Pass 2: One-Sided Bidirectional Temporal Effect-Alpha Stabilization
+        # Crucial invariant: smooth_alpha >= max(alpha_cur, mask_lat) so temporal smoothing can ONLY
+        # rescue dropped shadow/reflection regions and NEVER shrinks below 1.0 on moving foreground objects
+        # (preventing semi-transparent foreground ghosting on rapidly moving limbs/objects).
         smooth_alphas: List[torch.Tensor] = []
         side_w = (1.0 - cfg.alpha_center_w) / 2.0
         for t in range(t_len):
@@ -431,12 +434,15 @@ class VideoOSORPipeline:
                 acc = acc + wn * a_next_w
                 w_sum = w_sum + wn
 
-            smooth_alphas.append((acc / w_sum.clamp(min=1e-6)).clamp(0.0, 1.0).cpu())
+            avg_alpha = (acc / w_sum.clamp(min=1e-6)).clamp(0.0, 1.0)
+            mask_lat = F.max_pool2d(masks_t[t : t + 1].to(self.device), kernel_size=8, stride=8)
+            safe_alpha = torch.maximum(torch.maximum(a_cur, mask_lat), avg_alpha)
+            smooth_alphas.append(safe_alpha.cpu())
 
-        # Pass 3: Decode + Alpha-Guided Pixel Compositing + Alpha-Scoped Flow Fusion (strictly inside alpha!)
+        # Pass 3: Decode + Alpha-Guided Pixel Compositing + Alpha-Scoped Bicubic Flow Fusion
         # Background pixels (alpha ≈ 0) remain 100% original & sharp; inside the OSOR-detected object+effect
         # region (alpha > 0), background-completed flow propagates clean background & stabilizes flicker.
-        comp = CompositingConfig(enabled=True, deterministic_vae=True)
+        comp = CompositingConfig(enabled=True, deterministic_vae=True, union_input_mask=True)
         prev_out_t: Optional[torch.Tensor] = None
         for t in range(t_len):
             lq = frames_t[t : t + 1].to(self.device)
@@ -446,14 +452,15 @@ class VideoOSORPipeline:
             a_lat = smooth_alphas[t].to(self.device)
 
             x_out, alpha_px = self.osor.decode_with_alpha(lq, m, z_lq, z_pred, a_lat, comp)
+            # Ensure pixel alpha strictly covers the current user mask (zero foreground leakage at boundaries)
+            alpha_px = torch.maximum(alpha_px, m)
 
             if cfg.mode == "ours" and t > 0 and prev_out_t is not None and cfg.edit_flow_beta > 0.0:
                 f_b = flows["flow_b"][t].to(self.device)
                 v_b = flows["valid_b"][t].to(self.device)
-                warped_prev, in_b = warp_tensor(prev_out_t, f_b, mode="bilinear")
-                # Gate temporal fusion strictly by OSOR's stabilized effect matte alpha_px!
-                # Also slightly soften edge gating so shadow/reflection borders stay smooth while bg stays 0.
-                fuse_w = (cfg.edit_flow_beta * alpha_px * v_b * in_b).clamp(0.0, 0.85)
+                warped_prev, in_b = warp_tensor(prev_out_t, f_b, mode="bicubic")
+                warped_prev = warped_prev.clamp(0.0, 1.0)
+                fuse_w = (cfg.edit_flow_beta * alpha_px * v_b * in_b).clamp(0.0, 0.80)
                 x_out = ((1.0 - fuse_w) * x_out + fuse_w * warped_prev).clamp(0.0, 1.0)
 
             prev_out_t = x_out

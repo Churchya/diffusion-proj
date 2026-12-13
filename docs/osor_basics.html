@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .step-el { transition: opacity 0.28s ease; }
+    .say-el { transition: opacity 0.28s ease; }
+  </style>
+
+  <style>
+    :root {
+      --background: #ffffff;
+      --foreground: #18181b;
+      --muted-foreground: #52525b;
+      --card: #f8fafc;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --warning: #d97706;
+      --success: #16a34a;
+      --error: #dc2626;
+      --accent: #7c3aed;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --card: #1e293b;
+        --card-border: #334155;
+        --border: #475569;
+        --primary: #60a5fa;
+        --primary-foreground: #0f172a;
+        --warning: #fbbf24;
+        --success: #4ade80;
+        --error: #f87171;
+        --accent: #a78bfa;
+      }
+    }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+  </style>
+
+</head>
+<body class="antialiased">
+  <div class="w-full min-w-0 py-1 space-y-2">
+    <!-- 顶部极简翻页控制栏 -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)]">
+      <span class="text-sm font-semibold text-[var(--foreground)] truncate">零基础看懂 OSOR：一步擦除物体与圈外阴影</span>
+      <div class="flex items-center gap-2 shrink-0 text-xs">
+        <button id="btn-prev" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-80 disabled:opacity-35 cursor-pointer">
+          上一步
+        </button>
+        <span id="step-indicator" class="font-mono tabular-nums text-[var(--muted-foreground)] px-1">1 / 4</span>
+        <button id="btn-next" type="button" class="px-2.5 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-35 cursor-pointer">
+          下一步
+        </button>
+      </div>
+    </div>
+
+    <!-- 交互式分步 SVG 白板 -->
+    <div class="w-full overflow-x-auto">
+      <svg viewBox="0 0 880 356" class="w-full h-auto min-w-[680px]" role="img" aria-label="零基础理解 OSOR 四步模型图">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--muted-foreground)" />
+          </marker>
+          <marker id="arr-pri" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--primary)" />
+          </marker>
+          <marker id="arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--warning)" />
+          </marker>
+          <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--success)" />
+          </marker>
+        </defs>
+
+        <!-- ==================== 左侧：输入图 + 用户粗略掩码（全程保留） ==================== -->
+        <g class="step-el" data-step="1">
+          <rect x="16" y="68" width="188" height="156" rx="8" fill="var(--card)" stroke="var(--card-border)" stroke-width="1.5" />
+          <text x="110" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--foreground)">原图 + 用户掩码</text>
+
+          <rect x="30" y="100" width="160" height="92" rx="5" fill="var(--background)" stroke="var(--border)" />
+          <!-- 干净背景小房子 -->
+          <path d="M 40 144 L 56 126 L 72 144 M 44 144 L 44 166 L 68 166 L 68 144" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" />
+          <text x="56" y="183" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">干净背景</text>
+          <!-- 红圈物体（用户只圈了这里） -->
+          <ellipse cx="122" cy="134" rx="18" ry="22" fill="var(--error)" fill-opacity="0.22" stroke="var(--error)" stroke-width="1.8" />
+          <text x="122" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--error)">物体</text>
+          <!-- 圈外阴影（用户没圈到） -->
+          <ellipse cx="152" cy="166" rx="26" ry="9" fill="var(--warning)" fill-opacity="0.32" stroke="var(--warning)" stroke-width="1.3" stroke-dasharray="3 2" />
+          <text x="152" y="185" text-anchor="middle" font-size="12" fill="var(--warning)">圈外阴影</text>
+
+          <text x="110" y="212" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">人手通常只圈物体本身</text>
+        </g>
+
+        <!-- ==================== STEP 1: 传统多步扩散擦除的痛点 ==================== -->
+        <g class="step-el" data-step="1-1">
+          <line x1="204" y1="126" x2="244" y2="126" stroke="var(--muted-foreground)" stroke-width="1.8" marker-end="url(#arr)" />
+
+          <rect x="250" y="72" width="286" height="106" rx="8" fill="var(--card)" stroke="var(--error)" stroke-width="1.8" />
+          <text x="393" y="96" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--error)">传统多步扩散模型 (如 SDXL)</text>
+          <!-- 反复循环去噪示意 -->
+          <rect x="272" y="108" width="60" height="32" rx="5" fill="var(--background)" stroke="var(--border)" />
+          <text x="302" y="128" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">第 1 步</text>
+          <line x1="332" y1="124" x2="358" y2="124" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr)" />
+          <rect x="364" y="108" width="60" height="32" rx="5" fill="var(--background)" stroke="var(--border)" />
+          <text x="394" y="128" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">第 2 步</text>
+          <line x1="424" y1="124" x2="450" y2="124" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr)" />
+          <rect x="456" y="108" width="62" height="32" rx="5" fill="var(--background)" stroke="var(--border)" />
+          <text x="487" y="128" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">第 25 步</text>
+          <text x="393" y="164" text-anchor="middle" font-size="12.5" fill="var(--error)">反复去噪很慢，而且只改红圈内像素</text>
+
+          <line x1="536" y1="126" x2="586" y2="126" stroke="var(--error)" stroke-width="1.8" marker-end="url(#arr)" />
+
+          <!-- 右侧：传统输出留鬼影 -->
+          <rect x="592" y="68" width="272" height="156" rx="8" fill="var(--card)" stroke="var(--error)" stroke-width="1.8" />
+          <text x="728" y="92" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--error)">传统结果：慢，且留下“鬼影”</text>
+          <rect x="614" y="104" width="228" height="84" rx="5" fill="var(--background)" stroke="var(--border)" />
+          <path d="M 632 146 L 648 128 L 664 146 M 636 146 L 636 168 L 660 168 L 660 146" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" />
+          <text x="720" y="138" text-anchor="middle" font-size="12.5" fill="var(--success)">物体没了</text>
+          <ellipse cx="776" cy="162" rx="34" ry="10" fill="var(--error)" fill-opacity="0.28" stroke="var(--error)" stroke-width="1.5" />
+          <text x="776" y="166" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--error)">阴影还在!</text>
+          <text x="728" y="210" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">单张图要 1 秒多，跑视频会非常慢</text>
+        </g>
+
+        <g class="say-el" data-say="1">
+          <rect x="250" y="8" width="330" height="52" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="1.5" />
+          <text x="262" y="29" font-size="13" fill="var(--foreground)">
+            <tspan font-weight="bold" fill="var(--warning)">先看痛点：</tspan>传统
+            <tspan font-weight="bold">扩散模型</tspan>要连去噪几十步，
+          </text>
+          <text x="262" y="49" font-size="12.5" fill="var(--muted-foreground)">速度慢，且只擦掩码里面，圈外阴影会变成鬼影。</text>
+        </g>
+
+        <!-- ==================== STEP 2: OSOR 第一招 — 1 步去噪 ==================== -->
+        <g class="step-el" data-step="2">
+          <line x1="204" y1="120" x2="244" y2="120" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-pri)" />
+
+          <rect x="250" y="72" width="286" height="94" rx="8" fill="var(--card)" stroke="var(--primary)" stroke-width="2" />
+          <text x="393" y="97" text-anchor="middle" font-size="14.5" font-weight="bold" fill="var(--primary)">OSOR 主干网络 (一步扩散)</text>
+          <rect x="278" y="109" width="230" height="30" rx="6" fill="var(--primary)" fill-opacity="0.14" stroke="var(--primary)" stroke-width="1.2" />
+          <text x="393" y="129" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--primary)">只跑 1 步，直接吐出擦除画面</text>
+          <text x="393" y="156" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">把多步去噪经验压缩进 1 次前向，快 8 倍</text>
+        </g>
+
+        <g class="step-el" data-step="2-2">
+          <rect x="246" y="68" width="294" height="102" rx="10" fill="none" stroke="var(--warning)" stroke-width="2" stroke-dasharray="5 3" />
+          <line x1="536" y1="120" x2="586" y2="120" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-pri)" />
+          <rect x="592" y="84" width="272" height="82" rx="8" fill="var(--card)" stroke="var(--primary)" stroke-width="1.6" />
+          <text x="728" y="112" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--primary)">速度问题先解决了</text>
+          <text x="728" y="135" text-anchor="middle" font-size="12.5" fill="var(--foreground)">从 1.35 秒降到 0.17 秒/张</text>
+          <text x="728" y="155" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">接下来还要解决“圈外阴影怎么找”</text>
+        </g>
+
+        <g class="say-el" data-say="2">
+          <rect x="16" y="238" width="222" height="108" rx="8" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5" />
+          <text x="28" y="260" font-size="13" fill="var(--foreground)">
+            <tspan font-weight="bold" fill="var(--primary)">OSOR 第一招：一步去噪</tspan>
+          </text>
+          <text x="28" y="281" font-size="12.5" fill="var(--muted-foreground)">OSOR 用专门的对抗训练把</text>
+          <text x="28" y="300" font-size="12.5" fill="var(--muted-foreground)">几十步去噪压成 1 步，单张图</text>
+          <text x="28" y="319" font-size="12.5" fill="var(--muted-foreground)">只需约 0.17 秒，才有资格拿来</text>
+          <text x="28" y="338" font-size="12.5" fill="var(--muted-foreground)">处理几十上百帧的短视频。</text>
+        </g>
+
+        <!-- ==================== STEP 3: OSOR 第二招 — Alpha 头自己找阴影 ==================== -->
+        <g class="step-el" data-step="3">
+          <line x1="393" y1="166" x2="393" y2="188" stroke="var(--warning)" stroke-width="2" marker-end="url(#arr-warn)" />
+          <rect x="250" y="192" width="286" height="66" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="1.8" />
+          <text x="393" y="214" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--warning)">Alpha 头 (自动找阴影与反光)</text>
+          <text x="393" y="234" text-anchor="middle" font-size="12.5" fill="var(--foreground)">输出软效应图：物体和阴影处标 1</text>
+          <text x="393" y="251" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">没受影响的干净背景处标 0</text>
+        </g>
+
+        <g class="step-el" data-step="3-3">
+          <rect x="246" y="188" width="294" height="74" rx="10" fill="none" stroke="var(--warning)" stroke-width="2" stroke-dasharray="5 3" />
+          <line x1="536" y1="224" x2="586" y2="224" stroke="var(--warning)" stroke-width="2" marker-end="url(#arr-warn)" />
+          <rect x="592" y="144" width="272" height="86" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="1.6" />
+          <text x="728" y="169" text-anchor="middle" font-size="13.5" font-weight="bold" fill="var(--warning)">不再怕用户没圈全</text>
+          <text x="728" y="191" text-anchor="middle" font-size="12.5" fill="var(--foreground)">就算掩码只圈了物体，甚至圈小了，</text>
+          <text x="728" y="211" text-anchor="middle" font-size="12.5" fill="var(--foreground)">Alpha 头也会自动往外扩，把阴影包进来。</text>
+        </g>
+
+        <g class="say-el" data-say="3">
+          <rect x="250" y="270" width="326" height="76" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="1.5" />
+          <text x="262" y="292" font-size="13" fill="var(--foreground)">
+            <tspan font-weight="bold" fill="var(--warning)">OSOR 第二招：</tspan>多加一个
+            <tspan font-weight="bold">Alpha 头</tspan>
+          </text>
+          <text x="262" y="313" font-size="12.5" fill="var(--muted-foreground)">它自己看图找出物体牵连出的阴影和反光，</text>
+          <text x="262" y="332" font-size="12.5" fill="var(--muted-foreground)">不用用户手动画阴影，擦完不再留鬼影。</text>
+        </g>
+
+        <!-- ==================== STEP 4: 潜空间拼接 + 埋下我们改它的伏笔 ==================== -->
+        <g class="step-el" data-step="4">
+          <line x1="536" y1="120" x2="586" y2="120" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-pri)" />
+          <path d="M 536 224 L 564 224 L 564 152 L 586 152" fill="none" stroke="var(--warning)" stroke-width="2" marker-end="url(#arr-warn)" />
+
+          <rect x="592" y="68" width="272" height="156" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.8" />
+          <text x="728" y="92" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--success)">OSOR 最终效果：快且无阴影</text>
+          <rect x="614" y="104" width="228" height="84" rx="5" fill="var(--background)" stroke="var(--border)" />
+          <path d="M 632 146 L 648 128 L 664 146 M 636 146 L 636 168 L 660 168 L 660 146" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" />
+          <text x="752" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--success)">物体与阴影</text>
+          <text x="752" y="162" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--success)">全部擦干净</text>
+          <text x="728" y="210" text-anchor="middle" font-size="12" fill="var(--warning)">但原版在潜空间混合后整图解码，会轻微改背景</text>
+        </g>
+
+        <g class="step-el" data-step="4-4">
+          <rect x="588" y="64" width="280" height="164" rx="10" fill="none" stroke="var(--success)" stroke-width="2" stroke-dasharray="5 3" />
+        </g>
+
+        <g class="say-el" data-say="4">
+          <rect x="592" y="238" width="272" height="108" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" />
+          <text x="604" y="260" font-size="13" fill="var(--foreground)">
+            <tspan font-weight="bold" fill="var(--success)">正好接上我们的改动：</tspan>
+          </text>
+          <text x="604" y="281" font-size="12.5" fill="var(--muted-foreground)">OSOR 只在</text>
+          <text x="668" y="281" font-size="12.5" font-weight="bold" fill="var(--foreground)">潜空间</text>
+          <text x="710" y="281" font-size="12.5" fill="var(--muted-foreground)">按 Alpha 混合，</text>
+          <text x="604" y="300" font-size="12.5" fill="var(--muted-foreground)">最后整图过解码器导致背景微漂；</text>
+          <text x="604" y="319" font-size="12.5" fill="var(--muted-foreground)">所以我们顺手把 Alpha 拿到像素域，</text>
+          <text x="604" y="338" font-size="12.5" fill="var(--muted-foreground)">把干净背景直接锁死，再扩到视频。</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const totalSteps = 4;
+      let current = 1;
+
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const indicator = document.getElementById("step-indicator");
+      const stepEls = Array.from(document.querySelectorAll("[data-step]"));
+      const sayEls = Array.from(document.querySelectorAll("[data-say]"));
+
+      function render() {
+        indicator.textContent = `${current} / ${totalSteps}`;
+        btnPrev.disabled = current <= 1;
+        btnNext.disabled = current >= totalSteps;
+
+        stepEls.forEach((el) => {
+          const spec = el.getAttribute("data-step");
+          if (spec.includes("-")) {
+            const [a, b] = spec.split("-").map(Number);
+            const visible = current >= a && current <= b;
+            el.style.opacity = visible ? "1" : "0";
+            el.style.pointerEvents = visible ? "auto" : "none";
+          } else {
+            const start = Number(spec);
+            const visible = current >= start;
+            el.style.opacity = visible ? "1" : "0";
+            el.style.pointerEvents = visible ? "auto" : "none";
+          }
+        });
+
+        sayEls.forEach((el) => {
+          const k = Number(el.getAttribute("data-say"));
+          if (k === current) {
+            el.style.opacity = "1";
+          } else if (k < current) {
+            el.style.opacity = "0.28";
+          } else {
+            el.style.opacity = "0";
+          }
+        });
+      }
+
+      btnPrev.addEventListener("click", () => {
+        if (current > 1) { current -= 1; render(); }
+      });
+      btnNext.addEventListener("click", () => {
+        if (current < totalSteps) { current += 1; render(); }
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft" && current > 1) { current -= 1; render(); }
+        if (e.key === "ArrowRight" && current < totalSteps) { current += 1; render(); }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
