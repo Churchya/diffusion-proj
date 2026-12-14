@@ -1,40 +1,30 @@
-% 09 / post-processing experiment; intentionally separate from the benchmark.
-% Left: one development case. Right: the frozen held-out check on compressed clips.
+% 09 / frozen extension; archive and synthetic evidence are not interchangeable.
 \begin{frame}[plain]
 \begin{sheet}
-\heading{探索实验 · 从其他帧找回背景}{门框对齐了，为什么没换掉原方法？}
-\txt{.7}{2.33}{DeepBlue}{\lead{9.1}}{开发样例：走廊的门框}
-\txtr{7.70}{2.33}{Muted}{\sansface{7.4}}{M\_0017 · f\,60 · 局部放大}
-\shot{.70}{2.76}{1.62}{../experiments/paired/comparison.png}{1600}{65}{647}{207}{350}
-\foreach \pos/\col in {2.50/2,4.30/3,6.10/4}{
-  \shot{\pos}{2.76}{1.62}{../experiments/paired/comparison.png}{1600}{47+304*\col+91}{647}{78}{132}}
-\txt{.70}{5.83}{Muted}{\sansface{7.4}}{输入}
-\txt{2.50}{5.83}{Muted}{\sansface{7.4}}{平移}
-\txt{4.30}{5.83}{Rust}{\sansface{7.4}}{再配准}
-\txt{6.10}{5.83}{Muted}{\sansface{7.4}}{参考帧}
-\txt{.70}{6.35}{Ink}{\romanface{8.6}}{按可见纹理再配准，5 个候选帧的门框}
-\txt{.70}{6.81}{Ink}{\romanface{8.6}}{横向绝对偏差中位数均从 3 像素降至 0。}
-\draw[Hair,line width=.38pt] (8.06,2.17)--(8.06,6.96);
-\txt{8.45}{2.33}{DeepBlue}{\lead{9.1}}{另 9 段视频的留出帧}
-\txt{8.45}{3.14}{Ink}{\romanface{13.1}}{9.70\enspace$\rightarrow$\enspace9.41}
-\txtr{15.30}{3.14}{Muted}{\sansface{7.6}}{存档与回填的 MAE}
-\lineat{8.45}{15.30}{3.71}
-\txt{8.45}{4.06}{Muted}{\sansface{7.5}}{检查项}
-\txtr{13.25}{4.06}{Muted}{\sansface{7.5}}{门槛}
-\txtr{15.30}{4.06}{Muted}{\sansface{7.5}}{实测}
-\lineat{8.45}{15.30}{4.41}
-\txt{8.45}{4.80}{Ink}{\sansface{8.0}}{平均误差降幅}
-\txtr{13.25}{4.80}{Ink}{\sansface{8.2}}{$\geq$ 5\%}
-\txtr{15.30}{4.80}{Rust}{\sansface{8.7}\bfseries}{3.06\%}
-\txt{8.45}{5.44}{Ink}{\sansface{8.0}}{降幅至少 1\% 的片段}
-\txtr{13.25}{5.44}{Ink}{\sansface{8.2}}{$\geq$ 5 段}
-\txtr{15.30}{5.44}{Rust}{\sansface{8.7}\bfseries}{4 段}
-\lineat{8.45}{15.30}{5.87}
-\txt{8.45}{6.35}{Ink}{\romanface{8.6}}{开场的车库也在这 9 段里。}
-\txt{8.45}{6.81}{Ink}{\romanface{8.6}}{它的误差反而从 9.02 升到 9.68。}
-\lineat{.7}{15.30}{7.20}
-\txt{.70}{7.71}{Rust}{\lead{9.8}}{保留 Video-OSOR。}
-\txt{4.12}{7.71}{Ink}{\lead{9.8}}{局部对齐得更准，还不足以让跨帧回填成为默认方案。}
-\folio{压缩视频估计掩码内的 RGB MAE（0–255），相对干净参考帧计算，各片段等权 · 独立于 80 段正式评测}
+\heading{探索实验 · 跨帧回填}{找回一盏车灯，不等于找回所有背景}
+\txt{.70}{2.31}{DeepBlue}{\lead{9.1}}{同一裁片 · 开发样例 M\_0008，f\,60}
+\foreach \pos/\col in {.70/1,3.10/3,5.50/4}{
+  \shot{\pos}{2.73}{2.20}{../../../demo/site/img/recovery-lamp.png}{640}{128*\col}{896}{128}{128}}
+\txt{.70}{5.15}{Muted}{\sansface{7.9}}{Video-OSOR}
+\txt{3.10}{5.15}{Rust}{\sansface{7.9}}{SATR-G}
+\txt{5.50}{5.15}{Muted}{\sansface{7.9}}{干净参考帧}
+\txt{.70}{5.87}{Ink}{\romanface{8.6}}{对齐前后帧，再从露出的背景和改动小的}
+\txt{.70}{6.30}{Ink}{\romanface{8.6}}{邻帧输出取证。整帧证据不足，就不回填。}
+\txt{.70}{6.82}{Muted}{\sansface{7.6}}{不是所有结构都能找回：M\_0006 的扶手仍缺失。}
+\draw[Hair,line width=.38pt] (8.06,2.12)--(8.06,6.99);
+\txt{8.48}{2.31}{DeepBlue}{\lead{9.1}}{压缩存档 · 9 段，估计遮罩}
+\txt{8.48}{3.15}{Ink}{\romanface{13.5}}{9.70\enspace$\rightarrow$\enspace8.49}
+\txtr{15.30}{3.15}{Rust}{\lead{9.9}}{$-12.51\%$}
+\txt{8.48}{3.78}{Muted}{\sansface{7.9}}{Video-OSOR → SATR-G；仅做后处理。}
+\txt{8.48}{4.26}{Muted}{\sansface{7.9}}{661 个有效采样帧中，6 帧误差升高超过 1。}
+\lineat{8.48}{15.30}{4.66}
+\txt{8.48}{5.14}{DeepBlue}{\lead{9.1}}{合成确认 · 24 段，已知遮罩}
+\txt{8.48}{5.93}{Ink}{\romanface{12.8}}{7.56\enspace$\rightarrow$\enspace3.40}
+\txtr{15.30}{5.93}{Muted}{\sansface{7.9}}{V2 → SATR-G}
+\txt{8.48}{6.62}{Muted}{\sansface{7.9}}{与开发素材隔离；尚未在原始视频上重跑模型。}
+\lineat{.70}{15.30}{7.22}
+\txt{.70}{7.73}{Rust}{\lead{9.6}}{默认不变。}
+\txt{3.12}{7.73}{Ink}{\lead{9.6}}{跨帧对齐有用，但移动阴影可能把错误贴回来。}
+\folio{两组均为遮罩内 RGB 平均绝对误差（0–255），各片段等权；存档与合成结果不得合并。}
 \end{sheet}
 \end{frame}
