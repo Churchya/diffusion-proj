@@ -1,0 +1,77 @@
+{
+  "warning": "Five-frame thumbnail proxy only; estimated masks; not full PROVE-M.",
+  "results": {
+    "M_0001_filmstrip": {
+      "estimated_mask_px": 52479,
+      "returned_px": 0,
+      "original_mae_255": 9.6175,
+      "retrieval_mae_255": 9.6175
+    },
+    "M_0002_filmstrip": {
+      "estimated_mask_px": 2615,
+      "returned_px": 0,
+      "original_mae_255": 3.5454,
+      "retrieval_mae_255": 3.5454
+    },
+    "M_0003_filmstrip": {
+      "estimated_mask_px": 10514,
+      "returned_px": 6679,
+      "original_mae_255": 8.727,
+      "retrieval_mae_255": 5.68
+    },
+    "M_0004_filmstrip": {
+      "estimated_mask_px": 18411,
+      "returned_px": 0,
+      "original_mae_255": 5.6568,
+      "retrieval_mae_255": 5.6568
+    },
+    "M_0005_filmstrip": {
+      "estimated_mask_px": 82083,
+      "returned_px": 0,
+      "original_mae_255": 20.9442,
+      "retrieval_mae_255": 20.9442
+    },
+    "M_0006_filmstrip": {
+      "estimated_mask_px": 109257,
+      "returned_px": 0,
+      "original_mae_255": 16.3094,
+      "retrieval_mae_255": 16.3094
+    },
+    "M_0007_filmstrip": {
+      "estimated_mask_px": 48943,
+      "returned_px": 0,
+      "original_mae_255": 6.091,
+      "retrieval_mae_255": 6.091
+    },
+    "M_0008_filmstrip": {
+      "estimated_mask_px": 39680,
+      "returned_px": 22822,
+      "original_mae_255": 22.2912,
+      "retrieval_mae_255": 11.7145,
+      "posthoc_car_f60": {
+        "estimated_mask_px": 3356,
+        "returned_px": 3203,
+        "original_mae_255": 24.557,
+        "retrieval_mae_255": 5.5323
+      }
+    },
+    "M_0013_filmstrip": {
+      "estimated_mask_px": 89308,
+      "returned_px": 0,
+      "original_mae_255": 8.8409,
+      "retrieval_mae_255": 8.8409
+    },
+    "M_0017_filmstrip": {
+      "estimated_mask_px": 19654,
+      "returned_px": 9702,
+      "original_mae_255": 5.9759,
+      "retrieval_mae_255": 6.6769
+    },
+    "M_0038_filmstrip": {
+      "estimated_mask_px": 69107,
+      "returned_px": 0,
+      "original_mae_255": 9.0093,
+      "retrieval_mae_255": 9.0093
+    }
+  }
+}

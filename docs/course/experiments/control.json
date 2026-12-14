@@ -1,0 +1,45 @@
+{
+  "warning": "Synthetic translated crops, no OSOR; not PROVE-M.",
+  "rows": [
+    {
+      "input": "000163.png",
+      "coverage": 1.0,
+      "fallback_mae": 73.3946,
+      "retrieval_mae": 0.0,
+      "outside_changes": 0,
+      "passed": true
+    },
+    {
+      "input": "000101.png",
+      "coverage": 1.0,
+      "fallback_mae": 56.4506,
+      "retrieval_mae": 0.0,
+      "outside_changes": 0,
+      "passed": true
+    },
+    {
+      "input": "000169.png",
+      "coverage": 1.0,
+      "fallback_mae": 41.2173,
+      "retrieval_mae": 0.0,
+      "outside_changes": 0,
+      "passed": true
+    },
+    {
+      "input": "000036.png",
+      "coverage": 1.0,
+      "fallback_mae": 33.9618,
+      "retrieval_mae": 0.0,
+      "outside_changes": 0,
+      "passed": true
+    },
+    {
+      "input": "000218.png",
+      "coverage": 1.0,
+      "fallback_mae": 44.3704,
+      "retrieval_mae": 0.0,
+      "outside_changes": 0,
+      "passed": true
+    }
+  ]
+}

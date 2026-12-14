@@ -1,0 +1,1184 @@
+{
+  "warning": "Two compressed montages; inferred masks. No OSOR run, not raw PROVE-M.",
+  "kept_for_raw_study": false,
+  "results": [
+    {
+      "summary": {
+        "name": "M_0008",
+        "git_blob": "726306ab3ea1c03247777b3b1574cc7cd8ecee24",
+        "ffmpeg": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+        "frames": 81,
+        "eligible": 81,
+        "mask_px": 700937,
+        "reused_px": 588079,
+        "coverage": 0.83899,
+        "outside_channel_changes": 0,
+        "original_mae_255": 21.03341,
+        "prototype_mae_255": 7.89523,
+        "relative_drop_pct": 62.463,
+        "worse_by_over_one": 2,
+        "improved": 65,
+        "unchanged": 0,
+        "passed": true
+      },
+      "per_frame": [
+        {
+          "frame": 0,
+          "mask_px": 952,
+          "reused_px": 15,
+          "raw_l1_current": 27323,
+          "raw_l1_prototype": 27318
+        },
+        {
+          "frame": 1,
+          "mask_px": 972,
+          "reused_px": 9,
+          "raw_l1_current": 27882,
+          "raw_l1_prototype": 27895
+        },
+        {
+          "frame": 2,
+          "mask_px": 983,
+          "reused_px": 13,
+          "raw_l1_current": 28315,
+          "raw_l1_prototype": 28312
+        },
+        {
+          "frame": 3,
+          "mask_px": 951,
+          "reused_px": 9,
+          "raw_l1_current": 27415,
+          "raw_l1_prototype": 27420
+        },
+        {
+          "frame": 4,
+          "mask_px": 957,
+          "reused_px": 10,
+          "raw_l1_current": 27474,
+          "raw_l1_prototype": 27541
+        },
+        {
+          "frame": 5,
+          "mask_px": 965,
+          "reused_px": 19,
+          "raw_l1_current": 27512,
+          "raw_l1_prototype": 27586
+        },
+        {
+          "frame": 6,
+          "mask_px": 968,
+          "reused_px": 16,
+          "raw_l1_current": 27725,
+          "raw_l1_prototype": 27782
+        },
+        {
+          "frame": 7,
+          "mask_px": 969,
+          "reused_px": 23,
+          "raw_l1_current": 27750,
+          "raw_l1_prototype": 27893
+        },
+        {
+          "frame": 8,
+          "mask_px": 965,
+          "reused_px": 22,
+          "raw_l1_current": 27611,
+          "raw_l1_prototype": 27586
+        },
+        {
+          "frame": 9,
+          "mask_px": 959,
+          "reused_px": 28,
+          "raw_l1_current": 27422,
+          "raw_l1_prototype": 27435
+        },
+        {
+          "frame": 10,
+          "mask_px": 964,
+          "reused_px": 22,
+          "raw_l1_current": 27533,
+          "raw_l1_prototype": 27493
+        },
+        {
+          "frame": 11,
+          "mask_px": 960,
+          "reused_px": 29,
+          "raw_l1_current": 27420,
+          "raw_l1_prototype": 27478
+        },
+        {
+          "frame": 12,
+          "mask_px": 887,
+          "reused_px": 19,
+          "raw_l1_current": 25297,
+          "raw_l1_prototype": 25299
+        },
+        {
+          "frame": 13,
+          "mask_px": 881,
+          "reused_px": 17,
+          "raw_l1_current": 24885,
+          "raw_l1_prototype": 25017
+        },
+        {
+          "frame": 14,
+          "mask_px": 887,
+          "reused_px": 23,
+          "raw_l1_current": 24947,
+          "raw_l1_prototype": 25047
+        },
+        {
+          "frame": 15,
+          "mask_px": 887,
+          "reused_px": 20,
+          "raw_l1_current": 24947,
+          "raw_l1_prototype": 24988
+        },
+        {
+          "frame": 16,
+          "mask_px": 876,
+          "reused_px": 18,
+          "raw_l1_current": 24431,
+          "raw_l1_prototype": 24486
+        },
+        {
+          "frame": 17,
+          "mask_px": 1031,
+          "reused_px": 193,
+          "raw_l1_current": 31906,
+          "raw_l1_prototype": 30246
+        },
+        {
+          "frame": 18,
+          "mask_px": 1513,
+          "reused_px": 670,
+          "raw_l1_current": 49498,
+          "raw_l1_prototype": 46358
+        },
+        {
+          "frame": 19,
+          "mask_px": 2481,
+          "reused_px": 1654,
+          "raw_l1_current": 66935,
+          "raw_l1_prototype": 77323
+        },
+        {
+          "frame": 20,
+          "mask_px": 4038,
+          "reused_px": 3161,
+          "raw_l1_current": 108668,
+          "raw_l1_prototype": 132115
+        },
+        {
+          "frame": 21,
+          "mask_px": 5613,
+          "reused_px": 4744,
+          "raw_l1_current": 169373,
+          "raw_l1_prototype": 178850
+        },
+        {
+          "frame": 22,
+          "mask_px": 7446,
+          "reused_px": 6506,
+          "raw_l1_current": 251011,
+          "raw_l1_prototype": 227805
+        },
+        {
+          "frame": 23,
+          "mask_px": 9909,
+          "reused_px": 8922,
+          "raw_l1_current": 342363,
+          "raw_l1_prototype": 325167
+        },
+        {
+          "frame": 24,
+          "mask_px": 10928,
+          "reused_px": 9866,
+          "raw_l1_current": 413351,
+          "raw_l1_prototype": 304955
+        },
+        {
+          "frame": 25,
+          "mask_px": 12787,
+          "reused_px": 11792,
+          "raw_l1_current": 602393,
+          "raw_l1_prototype": 356930
+        },
+        {
+          "frame": 26,
+          "mask_px": 12823,
+          "reused_px": 11751,
+          "raw_l1_current": 606040,
+          "raw_l1_prototype": 358422
+        },
+        {
+          "frame": 27,
+          "mask_px": 12818,
+          "reused_px": 11726,
+          "raw_l1_current": 754727,
+          "raw_l1_prototype": 361605
+        },
+        {
+          "frame": 28,
+          "mask_px": 12787,
+          "reused_px": 11682,
+          "raw_l1_current": 923289,
+          "raw_l1_prototype": 342097
+        },
+        {
+          "frame": 29,
+          "mask_px": 12293,
+          "reused_px": 11175,
+          "raw_l1_current": 1040329,
+          "raw_l1_prototype": 341601
+        },
+        {
+          "frame": 30,
+          "mask_px": 11717,
+          "reused_px": 10461,
+          "raw_l1_current": 938563,
+          "raw_l1_prototype": 358346
+        },
+        {
+          "frame": 31,
+          "mask_px": 12152,
+          "reused_px": 10870,
+          "raw_l1_current": 787622,
+          "raw_l1_prototype": 353819
+        },
+        {
+          "frame": 32,
+          "mask_px": 12032,
+          "reused_px": 10378,
+          "raw_l1_current": 792507,
+          "raw_l1_prototype": 381628
+        },
+        {
+          "frame": 33,
+          "mask_px": 11300,
+          "reused_px": 9663,
+          "raw_l1_current": 729599,
+          "raw_l1_prototype": 338132
+        },
+        {
+          "frame": 34,
+          "mask_px": 11144,
+          "reused_px": 9738,
+          "raw_l1_current": 668816,
+          "raw_l1_prototype": 312775
+        },
+        {
+          "frame": 35,
+          "mask_px": 11792,
+          "reused_px": 10120,
+          "raw_l1_current": 619808,
+          "raw_l1_prototype": 313846
+        },
+        {
+          "frame": 36,
+          "mask_px": 11675,
+          "reused_px": 10083,
+          "raw_l1_current": 606339,
+          "raw_l1_prototype": 307906
+        },
+        {
+          "frame": 37,
+          "mask_px": 11940,
+          "reused_px": 9974,
+          "raw_l1_current": 720966,
+          "raw_l1_prototype": 329689
+        },
+        {
+          "frame": 38,
+          "mask_px": 12035,
+          "reused_px": 10274,
+          "raw_l1_current": 791305,
+          "raw_l1_prototype": 353935
+        },
+        {
+          "frame": 39,
+          "mask_px": 12343,
+          "reused_px": 10516,
+          "raw_l1_current": 980351,
+          "raw_l1_prototype": 338322
+        },
+        {
+          "frame": 40,
+          "mask_px": 11548,
+          "reused_px": 9362,
+          "raw_l1_current": 1014329,
+          "raw_l1_prototype": 341400
+        },
+        {
+          "frame": 41,
+          "mask_px": 11299,
+          "reused_px": 8937,
+          "raw_l1_current": 794025,
+          "raw_l1_prototype": 320257
+        },
+        {
+          "frame": 42,
+          "mask_px": 11681,
+          "reused_px": 9312,
+          "raw_l1_current": 743196,
+          "raw_l1_prototype": 320842
+        },
+        {
+          "frame": 43,
+          "mask_px": 11844,
+          "reused_px": 9832,
+          "raw_l1_current": 882853,
+          "raw_l1_prototype": 309660
+        },
+        {
+          "frame": 44,
+          "mask_px": 11064,
+          "reused_px": 8914,
+          "raw_l1_current": 988796,
+          "raw_l1_prototype": 301789
+        },
+        {
+          "frame": 45,
+          "mask_px": 11686,
+          "reused_px": 9469,
+          "raw_l1_current": 978526,
+          "raw_l1_prototype": 332334
+        },
+        {
+          "frame": 46,
+          "mask_px": 11907,
+          "reused_px": 10093,
+          "raw_l1_current": 784982,
+          "raw_l1_prototype": 222604
+        },
+        {
+          "frame": 47,
+          "mask_px": 12233,
+          "reused_px": 10009,
+          "raw_l1_current": 687040,
+          "raw_l1_prototype": 238885
+        },
+        {
+          "frame": 48,
+          "mask_px": 12412,
+          "reused_px": 10359,
+          "raw_l1_current": 771331,
+          "raw_l1_prototype": 225787
+        },
+        {
+          "frame": 49,
+          "mask_px": 12244,
+          "reused_px": 10278,
+          "raw_l1_current": 840755,
+          "raw_l1_prototype": 223113
+        },
+        {
+          "frame": 50,
+          "mask_px": 11761,
+          "reused_px": 10009,
+          "raw_l1_current": 929411,
+          "raw_l1_prototype": 236691
+        },
+        {
+          "frame": 51,
+          "mask_px": 11113,
+          "reused_px": 9525,
+          "raw_l1_current": 837934,
+          "raw_l1_prototype": 214806
+        },
+        {
+          "frame": 52,
+          "mask_px": 11309,
+          "reused_px": 9672,
+          "raw_l1_current": 641398,
+          "raw_l1_prototype": 245517
+        },
+        {
+          "frame": 53,
+          "mask_px": 11219,
+          "reused_px": 9736,
+          "raw_l1_current": 508392,
+          "raw_l1_prototype": 257488
+        },
+        {
+          "frame": 54,
+          "mask_px": 10543,
+          "reused_px": 9112,
+          "raw_l1_current": 544685,
+          "raw_l1_prototype": 242594
+        },
+        {
+          "frame": 55,
+          "mask_px": 10279,
+          "reused_px": 8808,
+          "raw_l1_current": 526244,
+          "raw_l1_prototype": 243753
+        },
+        {
+          "frame": 56,
+          "mask_px": 10318,
+          "reused_px": 8658,
+          "raw_l1_current": 576489,
+          "raw_l1_prototype": 218093
+        },
+        {
+          "frame": 57,
+          "mask_px": 10632,
+          "reused_px": 8648,
+          "raw_l1_current": 619563,
+          "raw_l1_prototype": 239017
+        },
+        {
+          "frame": 58,
+          "mask_px": 11123,
+          "reused_px": 9547,
+          "raw_l1_current": 714926,
+          "raw_l1_prototype": 249755
+        },
+        {
+          "frame": 59,
+          "mask_px": 11388,
+          "reused_px": 9520,
+          "raw_l1_current": 612745,
+          "raw_l1_prototype": 230026
+        },
+        {
+          "frame": 60,
+          "mask_px": 10666,
+          "reused_px": 8979,
+          "raw_l1_current": 705360,
+          "raw_l1_prototype": 198831
+        },
+        {
+          "frame": 61,
+          "mask_px": 9777,
+          "reused_px": 8152,
+          "raw_l1_current": 758456,
+          "raw_l1_prototype": 186493
+        },
+        {
+          "frame": 62,
+          "mask_px": 10368,
+          "reused_px": 8520,
+          "raw_l1_current": 876228,
+          "raw_l1_prototype": 239740
+        },
+        {
+          "frame": 63,
+          "mask_px": 11208,
+          "reused_px": 9582,
+          "raw_l1_current": 979662,
+          "raw_l1_prototype": 234860
+        },
+        {
+          "frame": 64,
+          "mask_px": 11023,
+          "reused_px": 9164,
+          "raw_l1_current": 922993,
+          "raw_l1_prototype": 233773
+        },
+        {
+          "frame": 65,
+          "mask_px": 10371,
+          "reused_px": 8918,
+          "raw_l1_current": 708424,
+          "raw_l1_prototype": 194686
+        },
+        {
+          "frame": 66,
+          "mask_px": 10127,
+          "reused_px": 8896,
+          "raw_l1_current": 579316,
+          "raw_l1_prototype": 162759
+        },
+        {
+          "frame": 67,
+          "mask_px": 10717,
+          "reused_px": 9125,
+          "raw_l1_current": 572853,
+          "raw_l1_prototype": 203511
+        },
+        {
+          "frame": 68,
+          "mask_px": 11169,
+          "reused_px": 9655,
+          "raw_l1_current": 559545,
+          "raw_l1_prototype": 214040
+        },
+        {
+          "frame": 69,
+          "mask_px": 11421,
+          "reused_px": 10073,
+          "raw_l1_current": 619969,
+          "raw_l1_prototype": 217569
+        },
+        {
+          "frame": 70,
+          "mask_px": 10842,
+          "reused_px": 9657,
+          "raw_l1_current": 699675,
+          "raw_l1_prototype": 184669
+        },
+        {
+          "frame": 71,
+          "mask_px": 9886,
+          "reused_px": 8635,
+          "raw_l1_current": 647480,
+          "raw_l1_prototype": 184403
+        },
+        {
+          "frame": 72,
+          "mask_px": 10299,
+          "reused_px": 8832,
+          "raw_l1_current": 619176,
+          "raw_l1_prototype": 197172
+        },
+        {
+          "frame": 73,
+          "mask_px": 11630,
+          "reused_px": 10533,
+          "raw_l1_current": 648636,
+          "raw_l1_prototype": 213570
+        },
+        {
+          "frame": 74,
+          "mask_px": 12372,
+          "reused_px": 11019,
+          "raw_l1_current": 733857,
+          "raw_l1_prototype": 240901
+        },
+        {
+          "frame": 75,
+          "mask_px": 12477,
+          "reused_px": 11227,
+          "raw_l1_current": 909390,
+          "raw_l1_prototype": 211317
+        },
+        {
+          "frame": 76,
+          "mask_px": 11869,
+          "reused_px": 10299,
+          "raw_l1_current": 946819,
+          "raw_l1_prototype": 226915
+        },
+        {
+          "frame": 77,
+          "mask_px": 11324,
+          "reused_px": 10011,
+          "raw_l1_current": 864397,
+          "raw_l1_prototype": 239091
+        },
+        {
+          "frame": 78,
+          "mask_px": 11561,
+          "reused_px": 10150,
+          "raw_l1_current": 937808,
+          "raw_l1_prototype": 235337
+        },
+        {
+          "frame": 79,
+          "mask_px": 11816,
+          "reused_px": 10302,
+          "raw_l1_current": 731238,
+          "raw_l1_prototype": 213177
+        },
+        {
+          "frame": 80,
+          "mask_px": 11831,
+          "reused_px": 10319,
+          "raw_l1_current": 758742,
+          "raw_l1_prototype": 226494
+        }
+      ]
+    },
+    {
+      "summary": {
+        "name": "M_0017",
+        "git_blob": "c60e93fb29b541e6592a3e62e9d9496ab4be25b1",
+        "ffmpeg": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+        "frames": 81,
+        "eligible": 81,
+        "mask_px": 298126,
+        "reused_px": 164802,
+        "coverage": 0.55279,
+        "outside_channel_changes": 0,
+        "original_mae_255": 7.24563,
+        "prototype_mae_255": 6.90577,
+        "relative_drop_pct": 4.691,
+        "worse_by_over_one": 8,
+        "improved": 28,
+        "unchanged": 38,
+        "passed": false
+      },
+      "per_frame": [
+        {
+          "frame": 0,
+          "mask_px": 84,
+          "reused_px": 0,
+          "raw_l1_current": 1017,
+          "raw_l1_prototype": 1017
+        },
+        {
+          "frame": 1,
+          "mask_px": 104,
+          "reused_px": 0,
+          "raw_l1_current": 1356,
+          "raw_l1_prototype": 1356
+        },
+        {
+          "frame": 2,
+          "mask_px": 114,
+          "reused_px": 0,
+          "raw_l1_current": 1137,
+          "raw_l1_prototype": 1137
+        },
+        {
+          "frame": 3,
+          "mask_px": 107,
+          "reused_px": 0,
+          "raw_l1_current": 1177,
+          "raw_l1_prototype": 1177
+        },
+        {
+          "frame": 4,
+          "mask_px": 109,
+          "reused_px": 0,
+          "raw_l1_current": 1205,
+          "raw_l1_prototype": 1205
+        },
+        {
+          "frame": 5,
+          "mask_px": 92,
+          "reused_px": 0,
+          "raw_l1_current": 923,
+          "raw_l1_prototype": 923
+        },
+        {
+          "frame": 6,
+          "mask_px": 92,
+          "reused_px": 0,
+          "raw_l1_current": 904,
+          "raw_l1_prototype": 904
+        },
+        {
+          "frame": 7,
+          "mask_px": 78,
+          "reused_px": 0,
+          "raw_l1_current": 1102,
+          "raw_l1_prototype": 1102
+        },
+        {
+          "frame": 8,
+          "mask_px": 82,
+          "reused_px": 0,
+          "raw_l1_current": 912,
+          "raw_l1_prototype": 912
+        },
+        {
+          "frame": 9,
+          "mask_px": 103,
+          "reused_px": 0,
+          "raw_l1_current": 1407,
+          "raw_l1_prototype": 1407
+        },
+        {
+          "frame": 10,
+          "mask_px": 97,
+          "reused_px": 0,
+          "raw_l1_current": 943,
+          "raw_l1_prototype": 943
+        },
+        {
+          "frame": 11,
+          "mask_px": 107,
+          "reused_px": 0,
+          "raw_l1_current": 1141,
+          "raw_l1_prototype": 1141
+        },
+        {
+          "frame": 12,
+          "mask_px": 102,
+          "reused_px": 1,
+          "raw_l1_current": 1054,
+          "raw_l1_prototype": 1062
+        },
+        {
+          "frame": 13,
+          "mask_px": 95,
+          "reused_px": 0,
+          "raw_l1_current": 1011,
+          "raw_l1_prototype": 1011
+        },
+        {
+          "frame": 14,
+          "mask_px": 98,
+          "reused_px": 0,
+          "raw_l1_current": 1082,
+          "raw_l1_prototype": 1082
+        },
+        {
+          "frame": 15,
+          "mask_px": 106,
+          "reused_px": 0,
+          "raw_l1_current": 1252,
+          "raw_l1_prototype": 1252
+        },
+        {
+          "frame": 16,
+          "mask_px": 92,
+          "reused_px": 0,
+          "raw_l1_current": 1016,
+          "raw_l1_prototype": 1016
+        },
+        {
+          "frame": 17,
+          "mask_px": 100,
+          "reused_px": 0,
+          "raw_l1_current": 954,
+          "raw_l1_prototype": 954
+        },
+        {
+          "frame": 18,
+          "mask_px": 107,
+          "reused_px": 0,
+          "raw_l1_current": 1125,
+          "raw_l1_prototype": 1125
+        },
+        {
+          "frame": 19,
+          "mask_px": 107,
+          "reused_px": 0,
+          "raw_l1_current": 988,
+          "raw_l1_prototype": 988
+        },
+        {
+          "frame": 20,
+          "mask_px": 94,
+          "reused_px": 0,
+          "raw_l1_current": 855,
+          "raw_l1_prototype": 855
+        },
+        {
+          "frame": 21,
+          "mask_px": 80,
+          "reused_px": 0,
+          "raw_l1_current": 691,
+          "raw_l1_prototype": 691
+        },
+        {
+          "frame": 22,
+          "mask_px": 106,
+          "reused_px": 0,
+          "raw_l1_current": 1007,
+          "raw_l1_prototype": 1007
+        },
+        {
+          "frame": 23,
+          "mask_px": 96,
+          "reused_px": 0,
+          "raw_l1_current": 802,
+          "raw_l1_prototype": 802
+        },
+        {
+          "frame": 24,
+          "mask_px": 79,
+          "reused_px": 0,
+          "raw_l1_current": 747,
+          "raw_l1_prototype": 747
+        },
+        {
+          "frame": 25,
+          "mask_px": 106,
+          "reused_px": 0,
+          "raw_l1_current": 962,
+          "raw_l1_prototype": 962
+        },
+        {
+          "frame": 26,
+          "mask_px": 113,
+          "reused_px": 0,
+          "raw_l1_current": 1045,
+          "raw_l1_prototype": 1045
+        },
+        {
+          "frame": 27,
+          "mask_px": 108,
+          "reused_px": 0,
+          "raw_l1_current": 957,
+          "raw_l1_prototype": 957
+        },
+        {
+          "frame": 28,
+          "mask_px": 106,
+          "reused_px": 0,
+          "raw_l1_current": 963,
+          "raw_l1_prototype": 963
+        },
+        {
+          "frame": 29,
+          "mask_px": 97,
+          "reused_px": 0,
+          "raw_l1_current": 899,
+          "raw_l1_prototype": 899
+        },
+        {
+          "frame": 30,
+          "mask_px": 109,
+          "reused_px": 0,
+          "raw_l1_current": 1072,
+          "raw_l1_prototype": 1072
+        },
+        {
+          "frame": 31,
+          "mask_px": 109,
+          "reused_px": 0,
+          "raw_l1_current": 1072,
+          "raw_l1_prototype": 1072
+        },
+        {
+          "frame": 32,
+          "mask_px": 143,
+          "reused_px": 34,
+          "raw_l1_current": 1888,
+          "raw_l1_prototype": 1401
+        },
+        {
+          "frame": 33,
+          "mask_px": 296,
+          "reused_px": 187,
+          "raw_l1_current": 4364,
+          "raw_l1_prototype": 2630
+        },
+        {
+          "frame": 34,
+          "mask_px": 540,
+          "reused_px": 431,
+          "raw_l1_current": 4900,
+          "raw_l1_prototype": 4368
+        },
+        {
+          "frame": 35,
+          "mask_px": 745,
+          "reused_px": 637,
+          "raw_l1_current": 5655,
+          "raw_l1_prototype": 5813
+        },
+        {
+          "frame": 36,
+          "mask_px": 941,
+          "reused_px": 852,
+          "raw_l1_current": 7548,
+          "raw_l1_prototype": 7790
+        },
+        {
+          "frame": 37,
+          "mask_px": 1164,
+          "reused_px": 1047,
+          "raw_l1_current": 9698,
+          "raw_l1_prototype": 9437
+        },
+        {
+          "frame": 38,
+          "mask_px": 1410,
+          "reused_px": 1293,
+          "raw_l1_current": 15593,
+          "raw_l1_prototype": 11844
+        },
+        {
+          "frame": 39,
+          "mask_px": 1931,
+          "reused_px": 1352,
+          "raw_l1_current": 32859,
+          "raw_l1_prototype": 25449
+        },
+        {
+          "frame": 40,
+          "mask_px": 2204,
+          "reused_px": 2080,
+          "raw_l1_current": 37514,
+          "raw_l1_prototype": 20204
+        },
+        {
+          "frame": 41,
+          "mask_px": 2643,
+          "reused_px": 2520,
+          "raw_l1_current": 43175,
+          "raw_l1_prototype": 23187
+        },
+        {
+          "frame": 42,
+          "mask_px": 3152,
+          "reused_px": 3035,
+          "raw_l1_current": 36318,
+          "raw_l1_prototype": 26944
+        },
+        {
+          "frame": 43,
+          "mask_px": 3649,
+          "reused_px": 3534,
+          "raw_l1_current": 39968,
+          "raw_l1_prototype": 30864
+        },
+        {
+          "frame": 44,
+          "mask_px": 4210,
+          "reused_px": 4092,
+          "raw_l1_current": 44454,
+          "raw_l1_prototype": 34974
+        },
+        {
+          "frame": 45,
+          "mask_px": 4708,
+          "reused_px": 4591,
+          "raw_l1_current": 47452,
+          "raw_l1_prototype": 38877
+        },
+        {
+          "frame": 46,
+          "mask_px": 5274,
+          "reused_px": 5157,
+          "raw_l1_current": 69928,
+          "raw_l1_prototype": 44010
+        },
+        {
+          "frame": 47,
+          "mask_px": 5807,
+          "reused_px": 5683,
+          "raw_l1_current": 102882,
+          "raw_l1_prototype": 50073
+        },
+        {
+          "frame": 48,
+          "mask_px": 6211,
+          "reused_px": 6118,
+          "raw_l1_current": 147181,
+          "raw_l1_prototype": 59602
+        },
+        {
+          "frame": 49,
+          "mask_px": 6574,
+          "reused_px": 6448,
+          "raw_l1_current": 169983,
+          "raw_l1_prototype": 63061
+        },
+        {
+          "frame": 50,
+          "mask_px": 7133,
+          "reused_px": 7003,
+          "raw_l1_current": 200890,
+          "raw_l1_prototype": 69864
+        },
+        {
+          "frame": 51,
+          "mask_px": 7350,
+          "reused_px": 7171,
+          "raw_l1_current": 201125,
+          "raw_l1_prototype": 75385
+        },
+        {
+          "frame": 52,
+          "mask_px": 7594,
+          "reused_px": 7443,
+          "raw_l1_current": 183043,
+          "raw_l1_prototype": 75925
+        },
+        {
+          "frame": 53,
+          "mask_px": 7634,
+          "reused_px": 7503,
+          "raw_l1_current": 156278,
+          "raw_l1_prototype": 78270
+        },
+        {
+          "frame": 54,
+          "mask_px": 7694,
+          "reused_px": 7557,
+          "raw_l1_current": 133304,
+          "raw_l1_prototype": 81407
+        },
+        {
+          "frame": 55,
+          "mask_px": 7704,
+          "reused_px": 7576,
+          "raw_l1_current": 122531,
+          "raw_l1_prototype": 76727
+        },
+        {
+          "frame": 56,
+          "mask_px": 7741,
+          "reused_px": 7594,
+          "raw_l1_current": 113414,
+          "raw_l1_prototype": 85928
+        },
+        {
+          "frame": 57,
+          "mask_px": 7735,
+          "reused_px": 7591,
+          "raw_l1_current": 99982,
+          "raw_l1_prototype": 108588
+        },
+        {
+          "frame": 58,
+          "mask_px": 7752,
+          "reused_px": 7614,
+          "raw_l1_current": 114488,
+          "raw_l1_prototype": 137946
+        },
+        {
+          "frame": 59,
+          "mask_px": 7635,
+          "reused_px": 7492,
+          "raw_l1_current": 121065,
+          "raw_l1_prototype": 172383
+        },
+        {
+          "frame": 60,
+          "mask_px": 7685,
+          "reused_px": 7544,
+          "raw_l1_current": 161517,
+          "raw_l1_prototype": 222346
+        },
+        {
+          "frame": 61,
+          "mask_px": 7560,
+          "reused_px": 7418,
+          "raw_l1_current": 170379,
+          "raw_l1_prototype": 282362
+        },
+        {
+          "frame": 62,
+          "mask_px": 7390,
+          "reused_px": 7140,
+          "raw_l1_current": 210612,
+          "raw_l1_prototype": 331646
+        },
+        {
+          "frame": 63,
+          "mask_px": 6994,
+          "reused_px": 5269,
+          "raw_l1_current": 255333,
+          "raw_l1_prototype": 298133
+        },
+        {
+          "frame": 64,
+          "mask_px": 6862,
+          "reused_px": 6571,
+          "raw_l1_current": 294013,
+          "raw_l1_prototype": 402665
+        },
+        {
+          "frame": 65,
+          "mask_px": 7168,
+          "reused_px": 6781,
+          "raw_l1_current": 318108,
+          "raw_l1_prototype": 413696
+        },
+        {
+          "frame": 66,
+          "mask_px": 7515,
+          "reused_px": 19,
+          "raw_l1_current": 307388,
+          "raw_l1_prototype": 307467
+        },
+        {
+          "frame": 67,
+          "mask_px": 7475,
+          "reused_px": 0,
+          "raw_l1_current": 257185,
+          "raw_l1_prototype": 257185
+        },
+        {
+          "frame": 68,
+          "mask_px": 7584,
+          "reused_px": 14,
+          "raw_l1_current": 217622,
+          "raw_l1_prototype": 217469
+        },
+        {
+          "frame": 69,
+          "mask_px": 7655,
+          "reused_px": 4,
+          "raw_l1_current": 182921,
+          "raw_l1_prototype": 182925
+        },
+        {
+          "frame": 70,
+          "mask_px": 7784,
+          "reused_px": 8,
+          "raw_l1_current": 174990,
+          "raw_l1_prototype": 174956
+        },
+        {
+          "frame": 71,
+          "mask_px": 7868,
+          "reused_px": 8,
+          "raw_l1_current": 175212,
+          "raw_l1_prototype": 175097
+        },
+        {
+          "frame": 72,
+          "mask_px": 7907,
+          "reused_px": 14,
+          "raw_l1_current": 170949,
+          "raw_l1_prototype": 170867
+        },
+        {
+          "frame": 73,
+          "mask_px": 8108,
+          "reused_px": 26,
+          "raw_l1_current": 156648,
+          "raw_l1_prototype": 156791
+        },
+        {
+          "frame": 74,
+          "mask_px": 8288,
+          "reused_px": 0,
+          "raw_l1_current": 153611,
+          "raw_l1_prototype": 153611
+        },
+        {
+          "frame": 75,
+          "mask_px": 8352,
+          "reused_px": 0,
+          "raw_l1_current": 149902,
+          "raw_l1_prototype": 149902
+        },
+        {
+          "frame": 76,
+          "mask_px": 8657,
+          "reused_px": 0,
+          "raw_l1_current": 165213,
+          "raw_l1_prototype": 165213
+        },
+        {
+          "frame": 77,
+          "mask_px": 9001,
+          "reused_px": 350,
+          "raw_l1_current": 170932,
+          "raw_l1_prototype": 170758
+        },
+        {
+          "frame": 78,
+          "mask_px": 9035,
+          "reused_px": 0,
+          "raw_l1_current": 172176,
+          "raw_l1_prototype": 172176
+        },
+        {
+          "frame": 79,
+          "mask_px": 9168,
+          "reused_px": 0,
+          "raw_l1_current": 157004,
+          "raw_l1_prototype": 157004
+        },
+        {
+          "frame": 80,
+          "mask_px": 9317,
+          "reused_px": 0,
+          "raw_l1_current": 158363,
+          "raw_l1_prototype": 158363
+        }
+      ]
+    }
+  ]
+}

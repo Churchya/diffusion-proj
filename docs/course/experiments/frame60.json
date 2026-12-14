@@ -1,0 +1,34 @@
+{
+  "warning": "PNG strip frame 60 only. RGB MAE over the full estimated mask, not the crop.",
+  "panel_sha256": "67a13fb4b1b56e43ec508e65a874869cddc9fb86e03f2f282cafe071851dfef3",
+  "results": {
+    "M_0008": {
+      "estimated_mask_px": 10775,
+      "returned_px": 9094,
+      "original_mae_255": 22.1412,
+      "retrieval_mae_255": 6.0135,
+      "source_sha256": "775d35d78d54dea1e2a1582f0eaf3e7b3279d6f46d92e3a9c23c74182815bc6b",
+      "crop_xywh_before_label_trim": [
+        168,
+        68,
+        144,
+        175
+      ],
+      "all_4_crops_verified": true
+    },
+    "M_0017": {
+      "estimated_mask_px": 7753,
+      "returned_px": 7606,
+      "original_mae_255": 6.6481,
+      "retrieval_mae_255": 9.2397,
+      "source_sha256": "5410b3475ceb9f055a6bffac1040ed3338dfc799f06e7c992f1c93ced456c38d",
+      "crop_xywh_before_label_trim": [
+        0,
+        43,
+        144,
+        175
+      ],
+      "all_4_crops_verified": true
+    }
+  }
+}
