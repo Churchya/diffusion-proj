@@ -1,0 +1,53 @@
+{
+  "clip": "M_0017",
+  "frame": 60,
+  "window_xywh": [
+    47,
+    20,
+    40,
+    100
+  ],
+  "scope": "Post hoc on shared valid rows in a fixed edge window after 33-row trim.",
+  "donors": [
+    {
+      "donor": 0,
+      "matched_lines": 96,
+      "V1_median_horizontal_px": 3.0,
+      "V2_median_horizontal_px": 0.0,
+      "V1_median_absolute_px": 3.0,
+      "V2_median_absolute_px": 0.0
+    },
+    {
+      "donor": 27,
+      "matched_lines": 100,
+      "V1_median_horizontal_px": 3.0,
+      "V2_median_horizontal_px": 0.0,
+      "V1_median_absolute_px": 3.0,
+      "V2_median_absolute_px": 0.0
+    },
+    {
+      "donor": 48,
+      "matched_lines": 84,
+      "V1_median_horizontal_px": 3.0,
+      "V2_median_horizontal_px": 0.0,
+      "V1_median_absolute_px": 3.0,
+      "V2_median_absolute_px": 0.0
+    },
+    {
+      "donor": 54,
+      "matched_lines": 40,
+      "V1_median_horizontal_px": 3.0,
+      "V2_median_horizontal_px": 0.0,
+      "V1_median_absolute_px": 3.0,
+      "V2_median_absolute_px": 0.0
+    },
+    {
+      "donor": 56,
+      "matched_lines": 11,
+      "V1_median_horizontal_px": 3.0,
+      "V2_median_horizontal_px": 0.0,
+      "V1_median_absolute_px": 3.0,
+      "V2_median_absolute_px": 0.0
+    }
+  ]
+}

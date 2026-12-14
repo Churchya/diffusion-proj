@@ -1,0 +1,411 @@
+{
+  "scope": "Compressed proxy only. Estimated masks; no new model inference. MAE lower is better.",
+  "split": "heldout",
+  "records": [
+    {
+      "clip": "M_0001",
+      "frames": 76,
+      "scored": 76,
+      "mask_pixels": 805377,
+      "overlap_pixels": 730545,
+      "B": {
+        "mae": 9.894155159633314,
+        "temporal": 2.3347359391504514,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "better": 0,
+        "tied": 76,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "V1": {
+        "mae": 9.802635287573397,
+        "temporal": 2.406387924996635,
+        "coverage": 0.02086848767719962,
+        "outside_channels": 0,
+        "better": 18,
+        "tied": 58,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "V2": {
+        "mae": 9.634264036180157,
+        "temporal": 2.3856919605682516,
+        "coverage": 0.04627398100516901,
+        "outside_channels": 0,
+        "better": 65,
+        "tied": 4,
+        "worse": 7,
+        "worse_over_one": 0
+      },
+      "blob": "eabb735783c363c05a82f2c3f2a813f172121608",
+      "yuv_sha256": "67d97d233fec187cfacb7a103bb719d0d174ed1a30c753d27c6cc1efaf85e01a"
+    },
+    {
+      "clip": "M_0002",
+      "frames": 76,
+      "scored": 76,
+      "mask_pixels": 38638,
+      "overlap_pixels": 35852,
+      "B": {
+        "mae": 3.291060613903411,
+        "temporal": 1.2027501952471271,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "better": 0,
+        "tied": 76,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "V1": {
+        "mae": 3.5755301344099935,
+        "temporal": 1.599994421510655,
+        "coverage": 0.08318235933536933,
+        "outside_channels": 0,
+        "better": 0,
+        "tied": 23,
+        "worse": 53,
+        "worse_over_one": 6
+      },
+      "V2": {
+        "mae": 3.291060613903411,
+        "temporal": 1.2027501952471271,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "better": 0,
+        "tied": 76,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "blob": "cd4b46f0c9e80fd93f5a3260656c34004fb29615",
+      "yuv_sha256": "84ed296d64ee595e5a51455b7e90dc96d0dbdb22a3c77a40b9f0ec874c8f1e94"
+    },
+    {
+      "clip": "M_0003",
+      "frames": 76,
+      "scored": 53,
+      "mask_pixels": 168316,
+      "overlap_pixels": 143576,
+      "B": {
+        "mae": 8.349206254901494,
+        "temporal": 5.955510205976858,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "better": 0,
+        "tied": 53,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "V1": {
+        "mae": 5.157725151896829,
+        "temporal": 3.815087479801638,
+        "coverage": 0.686387509208869,
+        "outside_channels": 0,
+        "better": 42,
+        "tied": 11,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "V2": {
+        "mae": 5.510646640842225,
+        "temporal": 4.273922289704871,
+        "coverage": 0.5845611825376078,
+        "outside_channels": 0,
+        "better": 46,
+        "tied": 5,
+        "worse": 2,
+        "worse_over_one": 0
+      },
+      "blob": "e528021603f1bf73958ba90ad14b59d5d84c871a",
+      "yuv_sha256": "d6166972c48b8f6132138ab1162434f2738f10ecaacd4b7ab702caeabe61f8fa"
+    },
+    {
+      "clip": "M_0004",
+      "frames": 76,
+      "scored": 76,
+      "mask_pixels": 282719,
+      "overlap_pixels": 249727,
+      "B": {
+        "mae": 5.507235099162066,
+        "temporal": 2.2110157625460336,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "better": 0,
+        "tied": 76,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "V1": {
+        "mae": 7.480266035651418,
+        "temporal": 3.262542696624714,
+        "coverage": 0.10064410244801375,
+        "outside_channels": 0,
+        "better": 13,
+        "tied": 19,
+        "worse": 44,
+        "worse_over_one": 9
+      },
+      "V2": {
+        "mae": 5.6530937078866295,
+        "temporal": 2.828053567829403,
+        "coverage": 0.11936940920136248,
+        "outside_channels": 0,
+        "better": 23,
+        "tied": 13,
+        "worse": 40,
+        "worse_over_one": 3
+      },
+      "blob": "f42c9cab90d0809795e81acc96abe1d7309824cb",
+      "yuv_sha256": "1b8df1bf763e66a901d1ace497b5e1680278239aa93d95fe47bc4d9fd0925485"
+    },
+    {
+      "clip": "M_0005",
+      "frames": 76,
+      "scored": 76,
+      "mask_pixels": 484148,
+      "overlap_pixels": 401657,
+      "B": {
+        "mae": 64.90533060138635,
+        "temporal": 16.044523893106142,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "better": 0,
+        "tied": 76,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "V1": {
+        "mae": 64.88114997893206,
+        "temporal": 16.07802843387932,
+        "coverage": 0.0009005510711600585,
+        "outside_channels": 0,
+        "better": 2,
+        "tied": 73,
+        "worse": 1,
+        "worse_over_one": 0
+      },
+      "V2": {
+        "mae": 64.88893960799865,
+        "temporal": 16.059651228120842,
+        "coverage": 0.0005680081297454498,
+        "outside_channels": 0,
+        "better": 2,
+        "tied": 73,
+        "worse": 1,
+        "worse_over_one": 0
+      },
+      "blob": "e6b84b40f22ccd1984f28ec0fc6026d0845fd08b",
+      "yuv_sha256": "89d6151abf00d8a7ea7ab4d4bc159b5538f3449402b0efae5c77570e35c8e4d3"
+    },
+    {
+      "clip": "M_0006",
+      "frames": 76,
+      "scored": 76,
+      "mask_pixels": 1651577,
+      "overlap_pixels": 1416992,
+      "B": {
+        "mae": 15.108110813684942,
+        "temporal": 7.730233480499537,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "better": 0,
+        "tied": 76,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "V1": {
+        "mae": 15.055696464651664,
+        "temporal": 7.813936846503015,
+        "coverage": 0.019262801552697814,
+        "outside_channels": 0,
+        "better": 16,
+        "tied": 59,
+        "worse": 1,
+        "worse_over_one": 0
+      },
+      "V2": {
+        "mae": 14.924961819319757,
+        "temporal": 7.80014119110529,
+        "coverage": 0.05303658261164935,
+        "outside_channels": 0,
+        "better": 71,
+        "tied": 2,
+        "worse": 3,
+        "worse_over_one": 0
+      },
+      "blob": "95fa5c9e0401b4af8509abd937a766e31bb29264",
+      "yuv_sha256": "ab4d47a697f88b60f707d47eb752c334b9f44674ba2cd7402411ecf9557d1f16"
+    },
+    {
+      "clip": "M_0007",
+      "frames": 76,
+      "scored": 76,
+      "mask_pixels": 746554,
+      "overlap_pixels": 703746,
+      "B": {
+        "mae": 6.010087236377632,
+        "temporal": 1.6236322006329935,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "better": 0,
+        "tied": 76,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "V1": {
+        "mae": 6.013791366733016,
+        "temporal": 1.6322181582559616,
+        "coverage": 0.0001942257358476413,
+        "outside_channels": 0,
+        "better": 2,
+        "tied": 68,
+        "worse": 6,
+        "worse_over_one": 0
+      },
+      "V2": {
+        "mae": 6.010087236377632,
+        "temporal": 1.6236322006329935,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "better": 0,
+        "tied": 76,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "blob": "6ba54b7374bcca42c0c1d781a7231e1335c8e445",
+      "yuv_sha256": "628c4bfc135434b4c9ea27312fe898ea1e775ac88b5099eb21fe784f5393425f"
+    },
+    {
+      "clip": "M_0013",
+      "frames": 76,
+      "scored": 76,
+      "mask_pixels": 351507,
+      "overlap_pixels": 314075,
+      "B": {
+        "mae": 46.850019108201735,
+        "temporal": 3.2485807530048554,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "better": 0,
+        "tied": 76,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "V1": {
+        "mae": 47.48166323856993,
+        "temporal": 4.69502507362891,
+        "coverage": 0.0685875387972359,
+        "outside_channels": 0,
+        "better": 13,
+        "tied": 3,
+        "worse": 60,
+        "worse_over_one": 21
+      },
+      "V2": {
+        "mae": 46.91552088578606,
+        "temporal": 3.4033304147098624,
+        "coverage": 0.0079486326019112,
+        "outside_channels": 0,
+        "better": 11,
+        "tied": 37,
+        "worse": 28,
+        "worse_over_one": 1
+      },
+      "blob": "fe581baf6a05ba5745707f32af02a9768a5ec64e",
+      "yuv_sha256": "8faac296463bfc4fd5ea2427641efa54fbec28a5fa8d630f9d0e15a95b9f0cc1"
+    },
+    {
+      "clip": "M_0038",
+      "frames": 76,
+      "scored": 76,
+      "mask_pixels": 328810,
+      "overlap_pixels": 286027,
+      "B": {
+        "mae": 31.523500907312226,
+        "temporal": 3.8930404006148605,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "better": 0,
+        "tied": 76,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "V1": {
+        "mae": 32.255355169652184,
+        "temporal": 5.108774113399551,
+        "coverage": 0.06155834676560932,
+        "outside_channels": 0,
+        "better": 2,
+        "tied": 9,
+        "worse": 65,
+        "worse_over_one": 24
+      },
+      "V2": {
+        "mae": 31.6044250479,
+        "temporal": 4.16766598957441,
+        "coverage": 0.009534381557738511,
+        "outside_channels": 0,
+        "better": 1,
+        "tied": 48,
+        "worse": 27,
+        "worse_over_one": 1
+      },
+      "blob": "810cea6d1775e8a15227a3ee8f2c373310b9c6fc",
+      "yuv_sha256": "8b4752957dabaa37681f91602edaabb849af7f6cf694089a856d3db5e36f6698"
+    }
+  ],
+  "total_frames": 684,
+  "code_sha256": {
+    "visible_background.py": "8dc99f989bc561f1c9b1598d6124500ae163addfca1ffa41fe496116ea11b219",
+    "aligned_background.py": "dc9b09a3fc5eb739b29a8928f1b2dd0f7519ce13e773710a43991e7caeeead04",
+    "archived_clips.py": "033b09b4f276761d8e04369da1225657d2e7e68483f194997f2847bfc8f6c11f",
+    "check_visible_background.py": "67de3fef17606feb48a56b59e077249030a407be58bcfd58e63ff7da541e8350",
+    "paired_study.py": "dc6d45352600cdc9a67caaa65186cb3881b7b8f18880c9e91250bac682a7f701",
+    "STAGE2_PROTOCOL.md": "37c7172ae78fd98b30824a8dfdbff94cd8833d4aeeb71f1b25dd185ffd26b24e"
+  },
+  "evaluation": {
+    "means": {
+      "B": {
+        "mae": 21.270967310507015,
+        "temporal": 4.916002536753207,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "better": 0,
+        "tied": 661,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "V1": {
+        "mae": 21.300423647563388,
+        "temporal": 5.156888349844489,
+        "coverage": 0.11573176917688915,
+        "outside_channels": 0,
+        "better": 108,
+        "tied": 323,
+        "worse": 230,
+        "worse_over_one": 60
+      },
+      "V2": {
+        "mae": 20.936999955132727,
+        "temporal": 4.860537670832561,
+        "coverage": 0.09125468640502044,
+        "outside_channels": 0,
+        "better": 219,
+        "tied": 334,
+        "worse": 108,
+        "worse_over_one": 5
+      }
+    },
+    "checks": {
+      "mae_at_least_5pct_better_than_B": false,
+      "mae_better_than_V1": true,
+      "clips_improved_1pct_vs_B": false,
+      "temporal_not_worse_than_B_or_V1": true,
+      "no_clip_regresses_over_5pct": true,
+      "per_clip_over_one_at_most_10pct": true,
+      "unchanged_outside": true
+    },
+    "local_failures": [],
+    "passed": false
+  }
+}
