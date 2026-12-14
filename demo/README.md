@@ -32,6 +32,19 @@ DEMO_PRELOAD=0 .venv/bin/python demo/server.py
 
 预览模式下，单图对照和短视频均可直接查看。现场单图推理按钮停用；不需要下载额外媒体。若浏览器不支持 MP4，默认显示帧号 60 的静图。点击「五路原片」或「第 60 帧」可核对完整对照。
 
+### Windows 本地预览（PowerShell）
+
+在仓库根目录运行。仅预览无需 CUDA、PyTorch、模型权重或额外视频。
+
+```powershell
+python -m venv .venv-preview
+.\.venv-preview\Scripts\python.exe -m pip install fastapi==0.166.0 uvicorn==0.56.0 python-multipart==0.0.34 Pillow==11.1.0
+$env:DEMO_PRELOAD = '0'
+.\.venv-preview\Scripts\python.exe demo/server.py
+```
+
+打开 [单图](http://127.0.0.1:7860/#results)、[视频](http://127.0.0.1:7860/#video)或[探索实验](http://127.0.0.1:7860/#study)。依赖安装只需一次，之后可离线运行。若校园服务器已经运行预览，只需 SSH 转发，不必安装本地依赖。
+
 ## 结果来源
 
 - 单图来自 [CORNE-Val 联系表](../examples/corne_comparison4.jpg)，表格取 [四种方法统计](../examples/corne_comparison4.json) 的 `mask_conditions.object`（218 对，不混入其他掩码条件）。PSNR 以干净参考图为准，背景改动以输入图为准；改进幅度相对原版 OSOR 计算。

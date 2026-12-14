@@ -15,7 +15,7 @@ Yuyang Liu · Leon (Churchya)
 | 技术报告 | [PDF](report/report.pdf) | [LaTeX 源码与参考文献](report/) |
 | 项目演示 | [单图对照与视频回放](../../demo/README.md) | [网页和服务端](../../demo/) |
 
-[课程要求与提交清单](requirements.md) · [方法探索与复验](experiments/README.md) · [项目说明](../../README.md)
+[课程要求与提交清单](requirements.md) · [方法探索与复验](experiments/README.md) · [9 段留出对照](experiments/eval.md) · [项目说明](../../README.md)
 
 ## 课堂演示
 
@@ -27,7 +27,8 @@ DEMO_PRELOAD=0 .venv/bin/python demo/server.py
 
 1. 打开[单图对照](http://127.0.0.1:7860/#results)，先看物体和阴影，再看背景上的字。切换原版 OSOR 与 OSOR + Alpha，判断改进发生在哪里。
 2. 打开[视频回放](http://127.0.0.1:7860/#video)，对照同一时刻的逐帧结果与 Video-OSOR。暂停后检查人物边缘的残影，再看走廊出口灯。五路原片的最后一列是干净参考帧，不能当成方法输出。
-3. 无法启动服务时，直接打开[单图对照原图](../../examples/corne_comparison4.jpg)、[车库视频](../../examples/prove_m/M_0038_advantage.mp4)和[走廊静帧](../../examples/prove_m/M_0017_advantage_preview.png)。
+3. 可选：[探索实验](http://127.0.0.1:7860/#study)。对照门框修正和留出反例，讲清为什么没有启用新步骤。
+4. 无法启动服务时，直接打开[单图对照原图](../../examples/corne_comparison4.jpg)、[车库视频](../../examples/prove_m/M_0038_advantage.mp4)和[走廊静帧](../../examples/prove_m/M_0017_advantage_preview.png)。
 
 ## 如何读实验结果
 
