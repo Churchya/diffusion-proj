@@ -256,6 +256,38 @@
         </article>
       </div>
 
+      <article id="motion" aria-labelledby="motion-title">
+        <div class="plate-title"><h3 id="motion-title">人擦掉了，扶手还在吗？</h3><span>M_0006 · 同帧对照</span></div>
+        <div class="scene-bar">
+          <div class="choices" role="group" aria-label="切换观察位置">
+            <button type="button" data-region="seat" aria-pressed="true">座椅扶手</button>
+            <button type="button" data-region="sign" aria-pressed="false">告示牌</button>
+            <button type="button" data-region="wall" aria-pressed="false">可见背景</button>
+            <button type="button" data-region="scene" aria-pressed="false">全景</button>
+          </div>
+          <span id="motion-range"></span>
+        </div>
+        <p class="measure" role="status" id="motion-status">正在读取同帧对照图…</p>
+        <div class="motion-grid" hidden>
+          <figure><canvas aria-label="原始画面，带红色掩码"></canvas><figcaption>输入和掩码</figcaption></figure>
+          <figure><canvas aria-label="基线方法结果"></canvas>
+            <figcaption><select id="motion-method" aria-label="切换基线方法">
+              <option value="1">逐帧 OSOR</option>
+              <option value="2">全图融合</option>
+            </select></figcaption>
+          </figure>
+          <figure class="ours"><canvas aria-label="Video-OSOR 结果"></canvas><figcaption>Video-OSOR</figcaption></figure>
+          <figure><canvas aria-label="同一时刻的干净参考帧"></canvas><figcaption>干净参考帧</figcaption></figure>
+        </div>
+        <div class="motion-controls" hidden>
+          <button type="button" id="motion-play">播放</button>
+          <input type="range" id="motion-scrub" aria-label="同步拖动四幅画面的帧号" min="61" max="76" value="61" step="1">
+          <output id="motion-frame" aria-live="off" for="motion-scrub">帧 61</output>
+        </div>
+        <p class="observation" id="motion-note"></p>
+        <p class="measure" id="motion-caption"></p>
+      </article>
+
       <div class="data-head">
         <h3>80 段视频 <span>每段 81 帧</span></h3>
         <a class="source" href="/archive/prove_m_summary.json" target="_blank" rel="noreferrer">归档数据 ↗</a>
@@ -299,7 +331,7 @@
               <p>看门框下端与墙面的交界。V2 补回了右侧的竖边，位置更接近参考帧。</p>
             </article>
             <article>
-              <h4>留出反例 · 误差增大 <span>M_0004 · 帧 74</span></h4>
+              <h4>V2 反例 · 误差增大 <span>M_0004 · 帧 74</span></h4>
               <div class="study-strip">
                 <figure>
                   <svg viewBox="351 1523 288 350" aria-hidden="true"><image width="1600" height="2020"/></svg>
@@ -314,13 +346,13 @@
                   <figcaption>干净参考</figcaption>
                 </figure>
               </div>
-              <p>画面左侧多了一块黑斑。这是留出集中误差增加最多的一帧。</p>
+              <p>画面左侧多了一块黑斑。这是 V2 在这 9 段上误差增加最多的一帧。</p>
             </article>
           </div>
           <p class="measure">图为局部放大。数字是整帧估计掩码内的 RGB 平均绝对误差（0–255，越低越好），包括保留原结果的像素。<a id="study-source" class="source" target="_blank" rel="noreferrer">完整对照图 ↗</a></p>
         </div>
-        <p class="observation"><b>为什么不默认启用？</b>9 段留出视频的等权平均误差从 21.271 降至 20.937，改善 1.57%，低于预设的 5%。只有 3 段改善达到 1%，要求是至少 5 段。</p>
-        <p class="measure">离线实验使用压缩回放和估计掩码。684 个时间点中，661 个掩码非空，空掩码不计入误差。V2 不改变默认 Video-OSOR，也不参与上传推理。</p>
+        <p class="observation"><b>为什么不默认启用？</b>另 9 段存档的平均误差从 9.703 降到 9.406，下降 3.06%，未达预设的 5%。至少改善 1% 的有 4 段，少于要求的 5 段。M_0038 上的误差反而增大了 7.28%。</p>
+        <p class="measure">实验使用压缩回放和估计掩码。排除展示过的 5 帧后，9 段共 684 个时刻，其中 661 个掩码非空。仅对非空掩码计分，再按视频等权平均。这不是上方 80 段实验的重跑。</p>
       </details>
     </section>
 
@@ -416,5 +448,6 @@
 
   <script src="/static/app.js"></script>
   <script src="/static/showcase.js"></script>
+  <script src="./static/motion.js"></script>
 </body>
 </html>
