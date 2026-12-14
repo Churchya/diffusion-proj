@@ -2,6 +2,8 @@
 
 在 CORNE-Val 上比较普通 SDXL Inpainting 与 ECCV 2026 的 OSOR-SDXL Phase II。实验模拟用户只圈物体或圈得太小的场景，测量物体、阴影或反射的擦除质量以及推理延迟。
 
+**Out of the Mask** · [课程展示与交付材料](docs/course/README.md) · [网页启动与已归档案例](demo/README.md)
+
 ## 克隆项目
 
 获得私有仓库访问权限后，在新的 AutoDL 实例上执行：

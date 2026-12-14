@@ -15,7 +15,7 @@ Yuyang Liu · Leon (Churchya)
 | 技术报告 | [PDF](report/report.pdf) | [LaTeX 源码与参考文献](report/) |
 | 项目演示 | [单图对照与视频回放](../../demo/README.md) | [网页和服务端](../../demo/) |
 
-[课程要求与提交清单](requirements.md) · [项目说明](../../README.md)
+[课程要求与提交清单](requirements.md) · [方法探索与复验](experiments/README.md) · [项目说明](../../README.md)
 
 ## 课堂演示
 
