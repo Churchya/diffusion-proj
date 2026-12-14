@@ -198,22 +198,22 @@
 }
 
 /* A single transport controls four identical crops of the same video frame. */
-#motion { scroll-margin-top: 76px; border-top: 1px solid var(--line); margin-top: 36px; padding: 28px 0 10px; }
-#motion .choices { flex-wrap: wrap; row-gap: 0; }
-#motion .scene-bar { min-height: 44px; }
-#motion-range, #motion-frame { color: var(--muted); font: 13px/1.5 var(--mono); }
-#motion-range { padding: 6px 0; }
-.motion-grid:not([hidden]) {
+:is(#motion, #recovery) { scroll-margin-top: 76px; border-top: 1px solid var(--line); margin-top: 36px; padding: 28px 0 10px; }
+:is(#motion, #recovery) .choices { flex-wrap: wrap; row-gap: 0; }
+:is(#motion, #recovery) .scene-bar { min-height: 44px; }
+:is(#motion-range, #recovery-range), :is(#motion-frame, #recovery-frame) { color: var(--muted); font: 13px/1.5 var(--mono); }
+:is(#motion-range, #recovery-range) { padding: 6px 0; }
+:is(.motion-grid, .recovery-grid):not([hidden]) {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
-.motion-grid.motion-still { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.motion-grid figure { margin: 0; }
-.motion-grid canvas { display: block; width: 100%; height: auto; }
-.motion-grid figcaption { margin-top: 6px; font: 500 15px/1.6 var(--sans); }
-#motion .ours figcaption { font-weight: 600; }
-#motion-method {
+:is(.motion-grid, .recovery-grid).motion-still { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:is(.motion-grid, .recovery-grid) figure { margin: 0; }
+:is(.motion-grid, .recovery-grid) canvas { display: block; width: 100%; height: auto; }
+:is(.motion-grid, .recovery-grid) figcaption { margin-top: 6px; font: 500 15px/1.6 var(--sans); }
+:is(#motion, #recovery) .ours figcaption { font-weight: 600; }
+:is(#motion-method, #recovery-method) {
   font: inherit;
   background: var(--paper);
   color: var(--ink);
@@ -224,24 +224,40 @@
   padding: 0 2px 3px 0;
   border-bottom: 1px solid var(--line);
 }
-.motion-controls:not([hidden]) { display: flex; align-items: center; gap: 14px; margin: 16px 0 0; }
-#motion-play {
+:is(.motion-controls, .recovery-controls):not([hidden]) { display: flex; align-items: center; gap: 14px; margin: 16px 0 0; }
+:is(#motion-play, #recovery-play) {
   color: var(--paper); background: var(--ink); border: 0;
   padding: 10px 20px; font: 500 15px var(--sans); cursor: pointer;
 }
-#motion-play:hover { background: var(--red-2); }
-#motion-scrub { min-width: 0; flex: 1; accent-color: var(--red); cursor: pointer; height: 44px; margin: 0; }
-#motion-frame { white-space: nowrap; min-width: 6ch; text-align: right; }
-#motion :focus-visible { outline: solid 2px var(--red-2); outline-offset: 3px; }
-#motion-note { font-size: 16px; font-family: var(--cn-serif); }
+:is(#motion-play, #recovery-play):hover { background: var(--red-2); }
+:is(#motion-scrub, #recovery-scrub) { min-width: 0; flex: 1; accent-color: var(--red); cursor: pointer; height: 44px; margin: 0; }
+:is(#motion-frame, #recovery-frame) { white-space: nowrap; min-width: 6ch; text-align: right; }
+:is(#motion, #recovery) :focus-visible { outline: solid 2px var(--red-2); outline-offset: 3px; }
+:is(#motion-note, #recovery-note) { font-size: 16px; font-family: var(--cn-serif); }
 @media (max-width: 720px) {
-  #motion .scene-bar { gap: 4px; }
-  #motion .choices { flex: 1 0 100%; justify-content: space-between; }
-  #motion .choices button { font-size: 13px; min-height: 44px; }
-  .motion-grid:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
-  .motion-grid figcaption { font-size: 13px; }
-  #motion-method { min-height: 32px; margin-top: -4px; }
-  #motion-note { font-size: 15px; }
-  #motion-play { min-height: 44px; }
-  #motion-range, #motion-frame { font-size: 12px; }
+  :is(#motion, #recovery) .scene-bar { gap: 4px; }
+  :is(#motion, #recovery) .choices { flex: 1 0 100%; justify-content: space-between; }
+  :is(#motion, #recovery) .choices button { font-size: 13px; min-height: 44px; }
+  :is(.motion-grid, .recovery-grid):not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
+  :is(.motion-grid, .recovery-grid) figcaption { font-size: 13px; }
+  :is(#motion-method, #recovery-method) { min-height: 32px; margin-top: -4px; }
+  :is(#motion-note, #recovery-note) { font-size: 15px; }
+  :is(#motion-play, #recovery-play) { min-height: 44px; }
+  :is(#motion-range, #recovery-range), :is(#motion-frame, #recovery-frame) { font-size: 12px; }
+}
+
+.recovery-grid figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  align-items: baseline;
+}
+.recovery-grid small { font: 13px/1.6 var(--mono); }
+#recovery .scene-bar { margin-top: 14px; }
+#recovery-note { margin-top: 4px; }
+#recovery .choices { gap: clamp(10px, 2vw, 32px); }
+@media (max-width: 420px) {
+  #recovery .choices { gap: 4px; }
+  .recovery-grid small { flex: 1 0 100%; }
+  #recovery-method { max-width: 100%; }
 }
