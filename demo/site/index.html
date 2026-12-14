@@ -272,6 +272,56 @@
       </div>
       <p class="measure">PROVE-M 历史实验。用参考光流对齐相邻帧，在向外扩展 24 px 的掩码内统计误差，掩码外衡量相对输入的改动。对齐误差与时序感知距离（tLPIPS）取均值，背景改动取中位数。</p>
       <p class="finding">相比逐帧 OSOR，擦除区对齐误差降低 <strong>41.1%</strong>。与全图融合相比，对齐误差接近，Video-OSOR 改动的背景更少，但全图融合的 tLPIPS 更低。</p>
+
+      <details id="study" class="study">
+        <summary>探索实验：能从邻帧补回门框吗？ <span>未纳入默认方法</span></summary>
+        <p class="observation">先对齐相邻帧里看得见的背景。只有周围纹理能对上、且至少两帧给出一致的颜色，候选方法 V2 才补回对应位置；否则保留原结果。</p>
+        <p class="measure" id="study-status" role="status">正在读取局部对照图…</p>
+        <div id="study-pairs" hidden>
+          <!-- Identical crops of columns 1, 3 and 4 in rows 1 and 3 of the paired sheet. -->
+          <div class="study-grid">
+            <article>
+              <h4>开发样例 · 门框对齐 <span>M_0017 · 帧 60</span></h4>
+              <div class="study-strip">
+                <figure>
+                  <svg viewBox="351 647 288 350" aria-hidden="true"><image width="1600" height="2020"/></svg>
+                  <figcaption>归档 <small>6.93</small></figcaption>
+                </figure>
+                <figure>
+                  <svg viewBox="959 647 288 350" aria-hidden="true"><image width="1600" height="2020"/></svg>
+                  <figcaption>候选 V2 <small>4.06</small></figcaption>
+                </figure>
+                <figure>
+                  <svg viewBox="1263 647 288 350" aria-hidden="true"><image width="1600" height="2020"/></svg>
+                  <figcaption>干净参考</figcaption>
+                </figure>
+              </div>
+              <p>看门框下端与墙面的交界。V2 补回了右侧的竖边，位置更接近参考帧。</p>
+            </article>
+            <article>
+              <h4>留出反例 · 误差增大 <span>M_0004 · 帧 74</span></h4>
+              <div class="study-strip">
+                <figure>
+                  <svg viewBox="351 1523 288 350" aria-hidden="true"><image width="1600" height="2020"/></svg>
+                  <figcaption>归档 <small>6.93</small></figcaption>
+                </figure>
+                <figure>
+                  <svg viewBox="959 1523 288 350" aria-hidden="true"><image width="1600" height="2020"/></svg>
+                  <figcaption>候选 V2 <small>13.66</small></figcaption>
+                </figure>
+                <figure>
+                  <svg viewBox="1263 1523 288 350" aria-hidden="true"><image width="1600" height="2020"/></svg>
+                  <figcaption>干净参考</figcaption>
+                </figure>
+              </div>
+              <p>画面左侧多了一块黑斑。这是留出集中误差增加最多的一帧。</p>
+            </article>
+          </div>
+          <p class="measure">图为局部放大。数字是整帧估计掩码内的 RGB 平均绝对误差（0–255，越低越好），包括保留原结果的像素。<a id="study-source" class="source" target="_blank" rel="noreferrer">完整对照图 ↗</a></p>
+        </div>
+        <p class="observation"><b>为什么不默认启用？</b>9 段留出视频的等权平均误差从 21.271 降至 20.937，改善 1.57%，低于预设的 5%。只有 3 段改善达到 1%，要求是至少 5 段。</p>
+        <p class="measure">离线实验使用压缩回放和估计掩码。684 个时间点中，661 个掩码非空，空掩码不计入误差。V2 不改变默认 Video-OSOR，也不参与上传推理。</p>
+      </details>
     </section>
 
     <section id="demo" class="demo">

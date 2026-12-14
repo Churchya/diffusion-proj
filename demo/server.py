@@ -115,6 +115,10 @@ _ARCHIVE.update({
     )
 })
 
+_ARCHIVE["paired-comparison.png"] = (
+    ROOT / "docs" / "course" / "experiments" / "paired" / "comparison.png"
+)
+
 
 @app.api_route("/archive/{name}", methods=["GET", "HEAD"])
 def archive(name: str):

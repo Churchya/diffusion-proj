@@ -38,6 +38,12 @@ DEMO_PRELOAD=0 .venv/bin/python demo/server.py
 - 视频来自 [PROVE-M](../examples/prove_m/)。以 16 fps 回放 81 帧（编号 0–80）；这是播放帧率，不是推理速度。表格取 [80 段历史评测](../examples/prove_m_summary.json) 中的 `warp_err_edit.mean`、`outside_mae.median`、`tlpips.mean`。41.1% 是相对逐帧 OSOR 的擦除区对齐误差降幅，不是主观闪烁率。
 - [M_0017 的帧 60](../examples/prove_m/M_0017_advantage_preview.png) 上排每列宽 456 像素。取各列内同一区域 `x=[393,450), y=[145,179)`，与第 5 列干净参考帧逐通道做绝对差再取均值（RGB 0–255）。该局部仅演示背景保真，不代表整段视频。
 
+### 可选探索实验
+
+打开 [邻帧补全](http://localhost:7860/#study) 或在视频统计下方展开「探索实验」。第一组是开发阶段的 M_0017，第二组是留出集中的 M_0004 反例。两组均取自 [同一张对照图](../docs/course/experiments/paired/comparison.png)，未改变图像颜色。裁片用于观看，数值统计的是当帧整张估计掩码内的误差。
+
+这是对压缩回放的事后实验，不会切换默认 Video-OSOR，也不改变上传推理。9 段留出视频共 684 个时间点，661 个非空掩码贡献误差。逐段等权的平均误差降低 1.57%，没有达到预设的 5%；仅 3 段至少改善 1%，少于要求的 5 段。图片仅在展开时按需读取，缺图时保留数值和结论。
+
 ## 环境变量
 
 | 变量 | 默认值 | 说明 |

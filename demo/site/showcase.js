@@ -92,4 +92,30 @@
     });
   });
   if (film.error || !film.canPlayType("video/mp4")) fallback();
+
+  // Only load the optional evidence sheet when the reader asks for it.
+  const study = document.getElementById("study");
+  const status = document.getElementById("study-status");
+  function loadStudy() {
+    if (!study.open) return;
+    study.removeEventListener("toggle", loadStudy);
+    const sheet = new Image();
+    sheet.onload = () => {
+      if (sheet.naturalWidth !== 1600 || sheet.naturalHeight !== 2020) {
+        status.textContent = "对照图尺寸与归档不符，已隐藏局部放大。";
+        return;
+      }
+      study.querySelectorAll("svg image").forEach((image) => image.setAttribute("href", sheet.src));
+      document.getElementById("study-source").href = sheet.src;
+      document.getElementById("study-pairs").hidden = false;
+      status.hidden = true;
+    };
+    sheet.onerror = () => { status.textContent = "当前归档未能加载局部图。上方的视频仍可独立回放。"; };
+    sheet.src = "/archive/paired-comparison.png";
+  }
+  study.addEventListener("toggle", loadStudy);
+  const openFromHash = () => { if (location.hash === "#study") study.open = true; };
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
+  loadStudy();
 })();
