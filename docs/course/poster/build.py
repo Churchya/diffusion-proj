@@ -34,6 +34,26 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def verify_exploration(html):
+    # This separate postprocessor is not one of the 80-video benchmark rows.
+    heldout = HERE.parent / "experiments" / "paired" / "heldout.json"
+    if not heldout.is_file():
+        print("SKIP: independent nine-clip check (missing experiments/paired/heldout.json)")
+        return
+    data = json.loads(heldout.read_text(encoding="utf-8"))
+    rows = data["records"]
+    require(len(rows) == len({r["clip"] for r in rows}) == 9, "Review the held-out clip count.")
+    baseline = sum(r["B"]["mae"] for r in rows)
+    candidate = sum(r["V2"]["mae"] for r in rows)
+    relative = 1 - candidate / baseline  # ratio of clip means, not mean of the ratios
+    n_improved = sum(r["V2"]["mae"] <= .99 * r["B"]["mae"] for r in rows)
+    require(f"{relative:.2%}" in html and f"{relative:.2%}" == "1.57%" and relative < .05,
+            "Review the separate mean-MAE change and decision.")
+    require(n_improved == 3 and not data["evaluation"]["passed"], "Review the activation gate.")
+    print(f"Verified independent exploration: MAE {baseline/9:.3f} to {candidate/9:.3f}, "
+          f"down {relative:.2%}; {n_improved}/9 clips at least 1% better, not enabled.")
+
+
 def verify_source():
     html = SOURCE.read_text(encoding="utf-8")
     require("<script" not in html.lower() and "url(" not in html.lower(), "Expected a static page.")
@@ -64,6 +84,7 @@ def verify_source():
     require(len(bars) == 3 and all(abs(x * 490 / .020 - y) < .02 for x, y in zip(warp, bars)),
             "Recheck the zero-based alignment-error bars.")
     print("Verified archive figures:", ", ".join(terms))
+    verify_exploration(html)
 
 
 def browser_path(browser):
@@ -107,7 +128,7 @@ def validate_and_preview(pdf, png):
     require(abs(w*25.4/72 - WIDTH_MM) < .6 and abs(h*25.4/72 - HEIGHT_MM) < .6, "Expected A1 landscape.")
     compact = "".join(text.split())
     for label in ["OutoftheMask", "一步扩散擦除中的背景保真与跨帧一致性", "出口标志", "灭火器",
-                  "0.01172", "0.03034", "0.03922", "4.95", "41.1", "结论", "PROVE"]:
+                  "0.01172", "0.03034", "0.03922", "4.95", "41.1", "结论", "PROVE", "探索", "1.57%", "未达预设门槛"]:
         require(label in compact, f"Missing PDF text: {label}")
     print(f"One searchable A1 page: {w*25.4/72:.2f} × {h*25.4/72:.2f} mm")
 
