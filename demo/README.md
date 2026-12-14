@@ -5,6 +5,7 @@
 - [**单图对照**](http://localhost:7860/#results)：切换四个场景，比较 SDXL、ObjectClear、原版 OSOR、OSOR + Alpha 与干净参考图。
 - [**视频回放**](http://localhost:7860/#video)：拖动车库片段的时间轴，切换右侧对照，查看走廊出口灯的同位置原色放大。视频与指标来自仓库归档，不是现场推理或最新代码重跑。
 - [**同帧放大**](http://localhost:7860/#motion)：把座椅、告示牌和可见背景分别放大，观察同一时刻的人物擦除与细节丢失。
+- [**跨帧回填**](http://127.0.0.1:7860/#recovery)：用同一时间轴检查车灯、消防柜、座椅，切换 Video-OSOR 和早期回填 V2。
 - **实时 demo**：上传图片、画笔 mask，运行 OSOR-SDXL 与 SDXL-Inpainting，并排查看结果和耗时
 
 ![Demo screenshot](screenshot.jpg)
@@ -44,7 +45,7 @@ $env:DEMO_PRELOAD = '0'
 .\.venv-preview\Scripts\python.exe demo/server.py
 ```
 
-打开 [单图](http://127.0.0.1:7860/#results)、[视频](http://127.0.0.1:7860/#video)、[同帧放大](http://127.0.0.1:7860/#motion)或[探索实验](http://127.0.0.1:7860/#study)。依赖安装只需一次，之后可离线运行。若校园服务器已经运行预览，只需 SSH 转发，不必安装本地依赖。
+打开 [单图](http://127.0.0.1:7860/#results)、[视频](http://127.0.0.1:7860/#video)、[同帧放大](http://127.0.0.1:7860/#motion)、[跨帧回填](http://127.0.0.1:7860/#recovery)或[早期实验 V2](http://127.0.0.1:7860/#study)。依赖安装只需一次，之后可离线运行。若校园服务器已经运行预览，只需 SSH 转发，不必安装本地依赖。
 
 ## 结果来源
 
@@ -68,9 +69,55 @@ $env:DEMO_PRELOAD = '0'
 
 **扶手一直被挡着吗？** 只在事后检查时，用干净参考帧跟踪第 68 帧扶手附近的 26 × 26 像素方框。76 帧中，红色估计掩码覆盖方框的比例中位数约 79%，7 帧完全覆盖。两腿之间偶尔能看见一小截，不能据此说扶手从未露出。这个比例针对手选方框，不是扶手的精确遮挡率。参考帧不参与推理或选择回填像素。复核：在上述环境中另装 SciPy，运行 `python demo/audit_armrest.py`。
 
-### 可选探索实验
+### 跨帧回填：车灯和扶手
 
-打开 [邻帧补全](http://localhost:7860/#study) 或在视频统计下方展开「探索实验」。第一组是开发阶段的 M_0017，第二组是留出集中的 M_0004 反例。两组均取自 [同一张对照图](../docs/course/experiments/paired/comparison.png)，未改变图像颜色。裁片用于观看，数值统计的是当帧整张估计掩码内的误差。
+进入[跨帧回填](http://127.0.0.1:7860/#recovery)。四格共用同一帧：输入、Video-OSOR、SATR-G 和离线参考。第二格可切到早期回填 V2。拖动时间轴或用左右键逐帧核对，点击播放以原始帧率的一半循环。
+
+- **车灯（M_0008，开发示例）**：正中的圆灯与支架重新出现。V2 也能补回来，不能用这幅图证明 SATR-G 胜过 V2。
+- **消防柜（M_0005）**：前段墙脚的斜边部分恢复，墙上还留着拼接痕迹；后段仍看不清两只灭火器。同一段视频既有改善也有退步。
+- **座椅（M_0006）**：误差略降，参考画面里的弧形扶手依然缺失。低误差不等于正确还原结构。
+
+| 场景 | 帧号（从 0 开始） | 裁片左上角 x, y | Video-OSOR | V2 | SATR-G |
+| --- | --- | --- | ---: | ---: | ---: |
+| 车灯 | 53–68 | 176, 58 | 15.58 | 6.89 | 6.86 |
+| 消防柜 · 前段 | 23–38 | 82, 159 | 31.04 | 31.04 | 28.80 |
+| 消防柜 · 后段 | 61–76 | 60, 147 | 20.73 | 20.40 | 20.98 |
+| 座椅 | 61–76 | 186, 91 | 12.30 | 12.06 | 12.11 |
+
+表中与画面下方的数字都是**连续 16 帧、整块 128 × 128 裁片的 RGB 平均绝对误差**（0–255，越低越好）。位置以切去面板顶部 33 行后的左上角为原点。每个窗口默认显示第 8 帧。九段存档各根据输入遮罩预选两种位置：物体移开处、持续遮挡处，再按相对 Video-OSOR 的整块误差事后挑出改善与退步最大的两处，恰好都在 M_0005。车灯和座椅用于讲解，选例不代表整体。所有坐标、时间和原始数值见[窗口清单](site/img/recovery.json)。
+
+**九段压缩存档的对照**另算：以 M_0008、M_0017 作开发样例，其余九段各保留 76 帧，共 684 帧，其中 661 帧的估计遮罩非空。每段先汇总估计遮罩内全部像素的 RGB 平均绝对误差，再对九段等权平均。遮罩来自红色叠层，可能把真实的红色物体也算进去。这是候选筛选用的存档，既不是新测试集，也没有重跑扩散模型。
+
+- [SATR-G](../docs/course/experiments/challengers/results/guard-archive/result.json)（带置信门控的时序残差校正）对齐其他帧，利用确实露出的背景和稳定的邻帧输出校正残影。估计遮罩内 RGB 平均绝对误差从 9.703 降到 8.489（−12.51%）。相对原结果，6 帧的误差增加超过 1。
+- [SATR-W](../docs/course/experiments/challengers/results/illum-archive/result.json)（带光照变化检测的时序残差校正）是独立变体。若多处可见背景同步明暗变化而颜色比例近似不变，就减少回填。平均误差为 8.759（−9.73%），1 帧的误差增加超过 1。移动阴影仍可能被误当作背景。
+
+上方 80 段历史评测和上传图片的实时推理都不包含这一步。参考帧只用于事后核对与计分，不能给算法提供回填像素。
+
+<details>
+<summary>核对图像、浏览器和裁片来源</summary>
+
+在项目根目录运行。第一项使用 NumPy、SciPy 和 Pillow 核对 PNG 像素、窗口排序和局部误差；第二项需要预览依赖、Playwright 和 Chromium，自动启动临时本机预览，测试六种屏宽的鼠标、触屏、键盘、方法切换、错误回退和画布像素。可用 `--browser` 指定 Chrome 或 Edge 路径。
+
+```sh
+python demo/build_gallery.py --check
+python demo/check_replay_ui.py
+```
+
+完整重建需先按[实验目录](../docs/course/experiments/)的说明准备依赖。以下命令各自创建新目录，保存完整预测后重建至临时位置，不会替换网页中的成品：
+
+```sh
+python docs/course/experiments/challenge.py run guard dev --out guard-dev --save
+python docs/course/experiments/challenge.py run guard archive --out guard-archive --save
+python docs/course/experiments/challenge.py run v2 dev --out v2-dev --save
+python docs/course/experiments/challenge.py run v2 archive --out v2-archive --save
+python demo/build_gallery.py --dev guard-dev --archive guard-archive --prior-dev v2-dev --prior-archive v2-archive --output replay-check
+```
+
+</details>
+
+### 较早的方案：V2
+
+打开 [邻帧补全](http://localhost:7860/#study) 或在视频统计下方展开「早期实验 V2」。第一组是开发阶段的 M_0017，第二组是存档对照中的 M_0004 反例。两组均取自 [同一张对照图](../docs/course/experiments/paired/comparison.png)，未改变图像颜色。裁片用于观看，数值统计的是当帧整张估计掩码内的误差。
 
 这是对压缩回放的事后实验，不会切换默认 Video-OSOR，也不改变上传推理。另 9 段压缩存档共 684 个时间点，661 个非空掩码贡献误差。按横、竖屏实际尺寸解码后，[逐片等权的 MAE](../docs/course/experiments/paired/heldout.json) 从 9.703 降至 9.406，降低 3.06%，未达到预设的 5%；仅 4 段至少改善 1%，少于要求的 5 段。时序残差从 4.071 升至 4.082，M_0038 的 MAE 增大了 7.28%。对照图仅在展开时读取，缺图时保留数值和结论。
 
@@ -88,6 +135,9 @@ $env:DEMO_PRELOAD = '0'
 ```text
 demo/
 ├── audit_armrest.py   # 仅事后跟踪参考帧，检查遮挡比例
+├── build_gallery.py   # 验证预测和图像，生成同步回填画面
+├── replay_windows.py  # 只看输入选取窗口
+├── check_replay_ui.py # 启动本地预览，检查触屏、键盘和像素
 ├── build_replay.py    # 核对或重建 M_0006 同帧对照图
 ├── server.py          # FastAPI：静态页、/archive 白名单、推理和样例 API
 ├── site/
@@ -126,7 +176,7 @@ python -m venv --system-site-packages .venv
 3. 选择“对比 / 仅 OSOR / 仅 SDXL”，点“运行对比”。
 4. 下方两张结果图更新，并显示本次推理耗时。
 
-首次启动会在后台加载两个模型（约 2–3 分钟）；加载完成后在 V100 32GB 上 OSOR 约 2–5 秒，SDXL 约 3–11 秒（取决于输入尺寸）。上方离线指标来自 RTX 5090，和现场 demo 的耗时不是同一套硬件。
+首次启动会在后台加载两个模型（约 2–3 分钟）；加载完成后在 V100 32GB 上 OSOR 约 2–5 秒，SDXL 约 3–11 秒（取决于输入尺寸）。上方单图指标来自 RTX 5090，和现场 demo 的耗时不是同一套硬件。
 
 ## API
 

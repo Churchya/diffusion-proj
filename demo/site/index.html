@@ -35,7 +35,7 @@
         <div class="glance">
           <div><span>原版 OSOR</span><p>用一步扩散估计<b>物体之外</b>还需要擦掉的阴影和反射。</p><a href="#methods">方法原理 ↓</a></div>
           <div><span>OSOR + Alpha</span><p>在像素层保留原图，218 对图像上的背景改动降至原版的<b>约 1/43</b>。</p><a href="#results">单图对照 ↓</a></div>
-          <div><span>Video-OSOR</span><p>让相邻帧共用线索。相对逐帧 OSOR，擦除区对齐误差降低 <b>41.1%</b>。</p><a href="#video">视频回放 ↓</a></div>
+          <div><span>Video-OSOR</span><p>让相邻帧共用线索。相对逐帧 OSOR，擦除区对齐误差降低 <b>41.1%</b>。</p><a href="#video">视频回放 ↓</a>　<a href="#recovery">跨帧回填 ↓</a></div>
         </div>
       </div>
 
@@ -274,7 +274,7 @@
             </select></figcaption>
           </figure>
           <figure class="ours"><canvas aria-label="Video-OSOR 结果"></canvas><figcaption>Video-OSOR</figcaption></figure>
-          <figure><canvas aria-label="同一时刻的干净参考帧"></canvas><figcaption>干净参考帧</figcaption></figure>
+          <figure><canvas aria-label="同一时刻的干净参考帧"></canvas><figcaption>离线参考帧</figcaption></figure>
         </div>
         <div class="motion-controls" hidden>
           <button type="button" id="motion-play">播放</button>
@@ -302,8 +302,62 @@
       <p class="measure">PROVE-M 历史实验。用参考光流对齐相邻帧，在向外扩展 24 px 的掩码内统计误差，掩码外衡量相对输入的改动。对齐误差与时序感知距离（tLPIPS）取均值，背景改动取中位数。</p>
       <p class="finding">相比逐帧 OSOR，擦除区对齐误差降低 <strong>41.1%</strong>。与全图融合相比，对齐误差接近，Video-OSOR 改动的背景更少，但全图融合的 tLPIPS 更低。</p>
 
+      <article id="recovery" aria-labelledby="recovery-title"
+               data-version="8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d">
+        <div class="plate-title">
+          <h3 id="recovery-title">被挡住的部分，能补回来吗？</h3>
+          <span>跨帧回填 · 压缩存档实验</span>
+        </div>
+        <p class="observation">先把其他帧对齐，利用露出的背景和邻帧中稳定的部分修正残影。SATR-G 加入了置信门控：可见线索太少时，保留 Video-OSOR 的结果。<a class="source" href="./static/img/recovery.json" target="_blank" rel="noreferrer">查看裁片清单 ↗</a></p>
+        <div class="scene-bar">
+          <div class="choices" role="group" aria-label="选择同帧回填案例">
+            <button type="button" data-sample="lamp" data-note="看正中的圆灯和两侧支架。把第二格切换为早期回填 V2，它也能找回这些细节。" aria-pressed="true">车灯</button>
+            <button type="button" data-sample="gain" data-note="看右下角。墙脚的斜边部分恢复了，墙面仍有明显的拼接痕迹。" aria-pressed="false">消防柜 · 前段</button>
+            <button type="button" data-sample="weak" data-note="参考帧里有两只灭火器。回填后，柜门后方还是一片模糊的红色，误差反而上升。" aria-pressed="false">消防柜 · 后段</button>
+            <button type="button" data-sample="seat" data-note="看两把座椅之间。像素误差略有下降，弧形扶手仍然缺失。" aria-pressed="false">座椅</button>
+          </div>
+          <span id="recovery-range"></span>
+        </div>
+        <p class="measure" role="status" id="recovery-status">正在读取同帧对照图…</p>
+        <div class="recovery-grid" hidden>
+          <figure><canvas aria-label="红色为输入掩码"></canvas><figcaption>输入和掩码</figcaption></figure>
+          <figure><canvas aria-label="对照方法结果"></canvas>
+            <figcaption><select id="recovery-method" aria-label="切换对照方法">
+              <option value="1">Video-OSOR</option>
+              <option value="2">早期回填 V2</option>
+            </select><small id="recovery-prior"></small></figcaption>
+          </figure>
+          <figure class="ours"><canvas aria-label="SATR-G 回填结果"></canvas>
+            <figcaption>SATR-G<small id="recovery-result"></small></figcaption></figure>
+          <figure><canvas aria-label="同帧干净参考，未参与推理"></canvas><figcaption>离线参考帧</figcaption></figure>
+        </div>
+        <div class="recovery-controls" hidden>
+          <button type="button" id="recovery-play">播放</button>
+          <input type="range" id="recovery-scrub" aria-label="同步拖动四幅画面的帧号" min="53" max="68" value="60" step="1">
+          <output id="recovery-frame" aria-live="off" for="recovery-scrub">帧 60</output>
+        </div>
+        <p class="observation" id="recovery-note"></p>
+        <p class="measure" id="recovery-caption"></p>
+        <p class="measure">数字为这 16 帧整块裁片的平均绝对误差（RGB 0–255，越低越好），不随拖动变化。每格 128 × 128 像素，参考帧只用于核对。</p>
+        <div class="data-head">
+          <h3>九段压缩存档 <span>684 帧</span></h3>
+        </div>
+        <div class="table-wrap" role="region" aria-label="在压缩存档上追加回填的对照">
+          <table class="scores">
+            <thead><tr><th>方法</th><th>估计遮罩内<br>RGB 平均绝对误差 ↓</th><th>误差增加<br>超过 1 的帧数 ↓</th></tr></thead>
+            <tbody>
+              <tr><td>Video-OSOR</td><td>9.703</td><td>基线</td></tr>
+              <tr class="ours"><td>SATR-G</td><td>8.489</td><td>6 / 661</td></tr>
+              <tr><td>SATR-W</td><td>8.759</td><td>1 / 661</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="measure">661 帧的估计遮罩非空。按遮罩内的像素分别计分，再对九段等权平均。红色实物可能被误计为遮罩。这里对存档结果做后处理，没有重跑上方 80 段实验。</p>
+        <p class="finding">与 Video-OSOR 相比，SATR-G 的平均误差下降 <strong>12.51%</strong>。SATR-W 会检查光照变化，平均改善较小，但误差增加超过 1 的帧更少。移动阴影仍可能被误当作背景。</p>
+      </article>
+
       <details id="study" class="study">
-        <summary>探索实验：能从邻帧补回门框吗？ <span>未纳入默认方法</span></summary>
+        <summary>早期实验 V2：能从邻帧补回门框吗？ <span>未纳入默认方法</span></summary>
         <p class="observation">先对齐相邻帧里看得见的背景。只有周围纹理能对上、且至少两帧给出一致的颜色，候选方法 V2 才补回对应位置；否则保留原结果。</p>
         <p class="measure" id="study-status" role="status">正在读取局部对照图…</p>
         <div id="study-pairs" hidden>
@@ -346,7 +400,7 @@
               <p>画面左侧多了一块黑斑。这是 V2 在这 9 段上误差增加最多的一帧。</p>
             </article>
           </div>
-          <p class="measure">图为局部放大。数字是整帧估计掩码内的 RGB 平均绝对误差（0–255，越低越好），包括保留原结果的像素。<a id="study-source" class="source" target="_blank" rel="noreferrer">完整对照图 ↗</a></p>
+          <p class="measure">图为局部放大。数字是整帧估计遮罩内的 RGB 平均绝对误差（0–255，越低越好），包括保留原结果的像素。<a id="study-source" class="source" target="_blank" rel="noreferrer">完整对照图 ↗</a></p>
         </div>
         <p class="observation"><b>为什么不默认启用？</b>另 9 段存档的平均误差从 9.703 降到 9.406，下降 3.06%，未达预设的 5%。至少改善 1% 的有 4 段，少于要求的 5 段。M_0038 上的误差反而增大了 7.28%。</p>
         <p class="measure">实验使用压缩回放和估计掩码。排除展示过的 5 帧后，9 段共 684 个时刻，其中 661 个掩码非空。仅对非空掩码计分，再按视频等权平均。这不是上方 80 段实验的重跑。</p>
