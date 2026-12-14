@@ -19,18 +19,20 @@
 | 4 | CORNE-Val：218 张，只标物体 | [mask_conditions.object](../../../examples/corne_comparison4.json) |
 | 5、6 | 背景运动补全及四种时序设置，80 段 | [走廊抽帧](../../../examples/prove_m/M_0017_filmstrip.png) · [历史汇总](../../../examples/prove_m_summary.json) |
 | 7 | M_0017，帧号 60，出口灯 | [五路对照](../../../examples/prove_m/M_0017_advantage_preview.png)，首行每列宽 456，列内取 x ∈ [393,450)、y ∈ [145,179) |
-| 9 | M_0006，帧号 60，海报和座椅扶手 | [抽帧](../../../examples/prove_m/M_0006_filmstrip.png) |
+| 9 | 独立探索：门框再配准，及 9 段留出检验 | [配对局部](../experiments/paired/comparison.png) · [门框量测](../experiments/paired/door.json) · [留出统计](../experiments/paired/heldout.json) |
 
 - 第 4 页的 4.95 dB 是**全图** PSNR 增量，物体区只有 0.05 dB。方法使用各自的运行精度，耗时取 RTX 5090 的单图中位数。
 - 第 6 页对齐误差 `warp_err_edit` 先对视频取均值，再乘 1000 展示。41.1% 为相对逐帧 OSOR 的降幅，不是主观鬼影减少率。背景 MAE 取中位数，tLPIPS 取均值。与全图融合相比，擦除区对齐误差接近，tLPIPS 更高。
 - [评测代码](../../../eval_prove_m.py)使用干净参考视频估计**评测**光流；[推理代码](../../../video_osor.py)不使用参考帧。PROVE-M 是项目在 PROVE 配对素材上叠加模拟镜头运动的设置。帧号从 0 起。
 - [历史汇总](../../../examples/prove_m_summary.json)早于前景保护补丁 `d766ffb`。第 7 页局部的 RGB MAE（0–255）相对干净参考计算，不与第 6 页相对输入的背景 MAE（0–1）混用。单个样例不能替代新版全量评测。
 
+- 第 9 页是[探索性后处理](../experiments/STAGE2_PROTOCOL.md)，没有重跑扩散模型。左侧取配对图第 2 行的输入局部，再对比同处放大的平移、再配准与干净参考。对每个候选帧，在帧号 60 的门框窗口量测横向绝对偏差中位数，对比整数平移和可见纹理的亚像素再配准。右侧则比较 Video-OSOR 存档与再配准回填：在压缩视频的估计掩码内，先逐片计算相对干净参考的 RGB MAE，再将 9 段等权平均。留出的是时间点，不是独立新场景。均值降幅仅 1.57%，3 段改善至少 1%，未达到进入原始视频验证的两项门槛。开场车库片段的误差反而略升。因此不把回填作为默认步骤。
+
 ## 修改与重建
 
-可编辑母版为 [main.tex](main.tex) 和 [beamerthemeFudanPaper.sty](beamerthemeFudanPaper.sty)。作者在 `\firstauthor`、`\secondauthor` 设置。第 9 页独立在 [closing.tex](closing.tex)，其中后续设想不计入已验证结果。若替换结论，请同时修改 [讲稿](speaker-notes.md)第 09 节，并保留演示时限。
+可编辑母版为 [main.tex](main.tex) 和 [beamerthemeFudanPaper.sty](beamerthemeFudanPaper.sty)。作者在 `\firstauthor`、`\secondauthor` 设置。第 9 页独立在 [closing.tex](closing.tex)，对独立回填实验作结。改动时请同步 [讲稿](speaker-notes.md)第 09 节，并保留演示时限。
 
-需要完整仓库或带图的源码包，保持 `examples/` 与 `docs/course/slides/` 的相对位置。使用含 Beamer、CTeX、TikZ、Fandol 及 TeX Gyre 的 TeX Live。已用 XeLaTeX / TeX Live 2024 构建。生成 PDF 无需 Python。
+需要完整仓库或带图的源码包，保持 `examples/`、`docs/course/slides/` 与 `docs/course/experiments/paired/` 的相对位置。使用含 Beamer、CTeX、TikZ、Fandol 及 TeX Gyre 的 TeX Live。已用 XeLaTeX / TeX Live 2024 构建。生成 PDF 无需 Python。
 
 ```sh
 cd docs/course/slides
@@ -38,7 +40,7 @@ xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error -jobname=Out-of
 xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error -jobname=Out-of-the-Mask main.tex
 ```
 
-在独立 Python 环境中安装 Pillow、PyMuPDF 和 python-pptx 后，可检查表格与局部数字，再导出带演讲者备注的放映版。导出前会合并 PDF 内重复的图像资源，校验逐页文字、尺寸和渲染一致后才写回。两个脚本均不访问网络、不运行模型。
+在独立 Python 环境中安装 Pillow、PyMuPDF 和 python-pptx 后，可检查表格、局部数字与独立实验，再导出带演讲者备注的放映版。导出前会合并 PDF 内重复的图像资源，校验逐页文字、尺寸和渲染一致后才写回。两个脚本均不访问网络、不运行模型。
 
 ```sh
 python check_evidence.py
