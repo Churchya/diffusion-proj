@@ -1,0 +1,154 @@
+{
+  "scope": "Synthetic controls; no new diffusion output.",
+  "split": "confirmation",
+  "runs": [
+    {
+      "method": "Nearest",
+      "results": {
+        "all": {
+          "mae": 23.334462568963243,
+          "temporal": 23.040832388778462,
+          "fg_projection": 0.19751530979818094,
+          "fg_supported": 24
+        },
+        "pan": {
+          "mae": 17.7038621560365,
+          "temporal": 18.073153456665587,
+          "fg_projection": 0.17816121272812957,
+          "fg_supported": 6
+        },
+        "zoom": {
+          "mae": 24.815161992648864,
+          "temporal": 26.121467484947345,
+          "fg_projection": 0.18893425689256194,
+          "fg_supported": 6
+        },
+        "parallax": {
+          "mae": 18.96651316884796,
+          "temporal": 20.46810583548506,
+          "fg_projection": 0.15342335799542875,
+          "fg_supported": 6
+        },
+        "limited": {
+          "mae": 31.852312958319654,
+          "temporal": 27.500602778015846,
+          "fg_projection": 0.2695424115766035,
+          "fg_supported": 6
+        }
+      }
+    },
+    {
+      "method": "visible_background.py:recover_visible_background",
+      "results": {
+        "all": {
+          "mae": 12.170126777077371,
+          "temporal": 15.942434405011602,
+          "fg_projection": 0.09055276488673308,
+          "fg_supported": 24
+        },
+        "pan": {
+          "mae": 2.8090709596126655,
+          "temporal": 4.398878640544338,
+          "fg_projection": 0.021324428649729728,
+          "fg_supported": 6
+        },
+        "zoom": {
+          "mae": 21.58501077992937,
+          "temporal": 26.092473909931392,
+          "fg_projection": 0.156044241090306,
+          "fg_supported": 6
+        },
+        "parallax": {
+          "mae": 15.040465894840686,
+          "temporal": 20.39618818166048,
+          "fg_projection": 0.11255750498001958,
+          "fg_supported": 6
+        },
+        "limited": {
+          "mae": 9.245959473926762,
+          "temporal": 12.882196887910192,
+          "fg_projection": 0.07228488482687705,
+          "fg_supported": 6
+        }
+      }
+    },
+    {
+      "method": "aligned_background.py:recover_aligned_background",
+      "results": {
+        "all": {
+          "mae": 7.5586658093357775,
+          "temporal": 10.689673086639548,
+          "fg_projection": 0.0540292728650266,
+          "fg_supported": 24
+        },
+        "pan": {
+          "mae": 1.3878490270295945,
+          "temporal": 2.284760125540132,
+          "fg_projection": 0.00970418072838195,
+          "fg_supported": 6
+        },
+        "zoom": {
+          "mae": 10.505081916942245,
+          "temporal": 14.718945771723991,
+          "fg_projection": 0.06921226431500893,
+          "fg_supported": 6
+        },
+        "parallax": {
+          "mae": 12.19780520022529,
+          "temporal": 17.717513673429263,
+          "fg_projection": 0.08315525215818473,
+          "fg_supported": 6
+        },
+        "limited": {
+          "mae": 6.1439270931459795,
+          "temporal": 8.037472775864805,
+          "fg_projection": 0.054045394258530804,
+          "fg_supported": 6
+        }
+      }
+    },
+    {
+      "method": "witness_occlusion.py:recover_witness",
+      "results": {
+        "all": {
+          "mae": 3.6401188841092997,
+          "temporal": 5.3706463097395325,
+          "fg_projection": 0.02450327172605031,
+          "fg_supported": 24
+        },
+        "pan": {
+          "mae": 0.7610337343430902,
+          "temporal": 1.367442591096924,
+          "fg_projection": 0.004605773256191405,
+          "fg_supported": 6
+        },
+        "zoom": {
+          "mae": 0.7527461528485927,
+          "temporal": 1.287660963951139,
+          "fg_projection": 0.003965614227399971,
+          "fg_supported": 6
+        },
+        "parallax": {
+          "mae": 8.541002029376303,
+          "temporal": 12.993517427901795,
+          "fg_projection": 0.04798318183690587,
+          "fg_supported": 6
+        },
+        "limited": {
+          "mae": 4.505693619869212,
+          "temporal": 5.833964256008273,
+          "fg_projection": 0.04145851758370399,
+          "fg_supported": 6
+        }
+      }
+    }
+  ],
+  "checks": {
+    "mean_mae_at_least_tie_V2": true,
+    "temporal_not_worse": true,
+    "projection_not_worse": true,
+    "outside_unchanged": true,
+    "permanent_no_edits": true
+  },
+  "passed_controls": true
+}

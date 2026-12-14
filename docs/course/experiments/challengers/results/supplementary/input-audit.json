@@ -1,0 +1,1275 @@
+{
+  "split": "validation",
+  "sha256": {
+    "guarded_residual": "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d",
+    "witness_residual": "464b0f264db5884b95d3dc5433d4e15bd646782ba763c3f5dfd60f59521266b5"
+  },
+  "summary": {
+    "tint": {
+      "B": {
+        "mae": 27.29487699712504,
+        "temporal": 30.019554869021576,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 278707,
+        "extra": 0,
+        "omitted": 0
+      },
+      "guarded_residual": {
+        "mae": 5.463921567650951,
+        "temporal": 7.722510757558497,
+        "covered": 0.9442657973559395,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 278707,
+        "extra": 0,
+        "omitted": 0
+      },
+      "witness_residual": {
+        "mae": 5.232777272791498,
+        "temporal": 7.620039963177328,
+        "covered": 0.9212841656079287,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 278707,
+        "extra": 0,
+        "omitted": 0
+      }
+    },
+    "raw": {
+      "B": {
+        "mae": 27.29487699712504,
+        "temporal": 30.019554869021576,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 278707,
+        "extra": 0,
+        "omitted": 0
+      },
+      "guarded_residual": {
+        "mae": 5.6314115781081355,
+        "temporal": 8.046836415726688,
+        "covered": 0.9375303379241094,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 278707,
+        "extra": 0,
+        "omitted": 0
+      },
+      "witness_residual": {
+        "mae": 5.466711026569362,
+        "temporal": 8.07449929069929,
+        "covered": 0.9104223687081249,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 278707,
+        "extra": 0,
+        "omitted": 0
+      }
+    },
+    "erode": {
+      "B": {
+        "mae": 27.29487699712504,
+        "temporal": 30.019554869021576,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 278707,
+        "extra": 0,
+        "omitted": 84201
+      },
+      "guarded_residual": {
+        "mae": 17.91941328913695,
+        "temporal": 19.6501953799754,
+        "covered": 0.4354598827518126,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 278707,
+        "extra": 0,
+        "omitted": 84201
+      },
+      "witness_residual": {
+        "mae": 18.15715621385029,
+        "temporal": 19.83767001853409,
+        "covered": 0.42851581753814705,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 278707,
+        "extra": 0,
+        "omitted": 84201
+      }
+    },
+    "dilate": {
+      "B": {
+        "mae": 27.29487699712504,
+        "temporal": 30.019554869021576,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 278707,
+        "extra": 85748,
+        "omitted": 0
+      },
+      "guarded_residual": {
+        "mae": 6.014370681369469,
+        "temporal": 8.527835223069392,
+        "covered": 0.9369007431334042,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 278707,
+        "extra": 85748,
+        "omitted": 0
+      },
+      "witness_residual": {
+        "mae": 5.882654499126211,
+        "temporal": 8.5894426422823,
+        "covered": 0.9063607645521773,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 278707,
+        "extra": 85748,
+        "omitted": 0
+      }
+    }
+  },
+  "records": [
+    {
+      "clip": "C_0000",
+      "scenario": "tint",
+      "supplied": 6565,
+      "B": {
+        "mae": 9.815384615384616,
+        "temporal": 9.159935897435897,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 6565,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 0.7438436151307438,
+        "temporal": 1.0826923076923076,
+        "covered": 0.6871287128712872,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 6565,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "cb029fba5b87953ed304f0418dd97036da7fcb5f1751ce8a3c8095783981416d"
+      },
+      "witness_residual": {
+        "mae": 0.9897435897435898,
+        "temporal": 1.5823717948717948,
+        "covered": 0.6117288651942118,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 6565,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "c9a996ca251d15449866d13fd22a2603460c00931b17d2b9529d6b8c2e1fc9d0"
+      }
+    },
+    {
+      "clip": "C_0000",
+      "scenario": "raw",
+      "supplied": 6565,
+      "B": {
+        "mae": 9.815384615384616,
+        "temporal": 9.159935897435897,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 6565,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 0.7530845392231531,
+        "temporal": 1.1176282051282052,
+        "covered": 0.686062452399086,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 6565,
+        "omitted": 0,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 1.014927646610815,
+        "temporal": 1.7083333333333333,
+        "covered": 0.6085300837776085,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 6565,
+        "omitted": 0,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0000",
+      "scenario": "erode",
+      "supplied": 1560,
+      "B": {
+        "mae": 9.815384615384616,
+        "temporal": 9.159935897435897,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 6565,
+        "omitted": 5005,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 6.703935008885504,
+        "temporal": 7.183974358974359,
+        "covered": 0.184006092916984,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 6565,
+        "omitted": 5005,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 6.772074130489972,
+        "temporal": 7.244871794871795,
+        "covered": 0.17014470677837015,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 6565,
+        "omitted": 5005,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0000",
+      "scenario": "dilate",
+      "supplied": 13208,
+      "B": {
+        "mae": 9.815384615384616,
+        "temporal": 9.159935897435897,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 6565,
+        "omitted": 0,
+        "extra": 6643
+      },
+      "guarded_residual": {
+        "mae": 0.7731403909621731,
+        "temporal": 1.1217948717948718,
+        "covered": 0.6856054836252856,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 6565,
+        "omitted": 0,
+        "extra": 6643
+      },
+      "witness_residual": {
+        "mae": 1.2042142675806042,
+        "temporal": 2.009294871794872,
+        "covered": 0.5878141660319878,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 6565,
+        "omitted": 0,
+        "extra": 6643
+      }
+    },
+    {
+      "clip": "C_0001",
+      "scenario": "tint",
+      "supplied": 19552,
+      "B": {
+        "mae": 35.44368862520458,
+        "temporal": 43.22234796432517,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 19552,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 2.866748499727223,
+        "temporal": 4.435938889337968,
+        "covered": 0.985116612111293,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 19552,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "cb4796b9556b4edf14baea1a4277388585dd7b71f45f37b02b432756023bdad5"
+      },
+      "witness_residual": {
+        "mae": 2.876193398799782,
+        "temporal": 4.441220057661736,
+        "covered": 0.9893105564648118,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 19552,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "623cc7144ca87da64da9d0358651dd1e25642bef5d6498023b88e1726138287a"
+      }
+    },
+    {
+      "clip": "C_0001",
+      "scenario": "raw",
+      "supplied": 19552,
+      "B": {
+        "mae": 35.44368862520458,
+        "temporal": 43.22234796432517,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 19552,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 3.1364736770321877,
+        "temporal": 4.88041926009754,
+        "covered": 0.981689852700491,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 19552,
+        "omitted": 0,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 3.1459526732133116,
+        "temporal": 4.885619594212271,
+        "covered": 0.9858837970540099,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 19552,
+        "omitted": 0,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0001",
+      "scenario": "erode",
+      "supplied": 13676,
+      "B": {
+        "mae": 35.44368862520458,
+        "temporal": 43.22234796432517,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 19552,
+        "omitted": 5876,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 9.246351609383524,
+        "temporal": 12.72637620240886,
+        "covered": 0.6925122749590835,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 19552,
+        "omitted": 5876,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 9.245379841789417,
+        "temporal": 12.72427451297389,
+        "covered": 0.6946092471358429,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 19552,
+        "omitted": 5876,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0001",
+      "scenario": "dilate",
+      "supplied": 25818,
+      "B": {
+        "mae": 35.44368862520458,
+        "temporal": 43.22234796432517,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 19552,
+        "omitted": 0,
+        "extra": 6266
+      },
+      "guarded_residual": {
+        "mae": 3.15316421167485,
+        "temporal": 4.892167165144289,
+        "covered": 0.981689852700491,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 19552,
+        "omitted": 0,
+        "extra": 6266
+      },
+      "witness_residual": {
+        "mae": 3.1946262956901257,
+        "temporal": 4.927410880284536,
+        "covered": 0.9840425531914894,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 19552,
+        "omitted": 0,
+        "extra": 6266
+      }
+    },
+    {
+      "clip": "C_0002",
+      "scenario": "tint",
+      "supplied": 41717,
+      "B": {
+        "mae": 28.67325071313853,
+        "temporal": 38.320026445486235,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 41717,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 11.010323529176754,
+        "temporal": 17.188664502945066,
+        "covered": 0.9497806649567323,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 41717,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "0e66dad18d39cc26cf7be6abac437a1f850ba567d557d2f952132c4024eec0d3"
+      },
+      "witness_residual": {
+        "mae": 10.990419573155627,
+        "temporal": 17.14382738309893,
+        "covered": 0.9214468921542777,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 41717,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "05d703c4b1a882c10ab1ab1a3325000d829d63edb506b201f88e05b9149d2122"
+      }
+    },
+    {
+      "clip": "C_0002",
+      "scenario": "raw",
+      "supplied": 41717,
+      "B": {
+        "mae": 28.67325071313853,
+        "temporal": 38.320026445486235,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 41717,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 11.481210697477447,
+        "temporal": 18.0403293665104,
+        "covered": 0.9181149171800465,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 41717,
+        "omitted": 0,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 11.696638460739427,
+        "temporal": 18.427839884601514,
+        "covered": 0.8768847232543088,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 41717,
+        "omitted": 0,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0002",
+      "scenario": "erode",
+      "supplied": 34047,
+      "B": {
+        "mae": 28.67325071313853,
+        "temporal": 38.320026445486235,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 41717,
+        "omitted": 7670,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 26.387707649159815,
+        "temporal": 36.720879913451135,
+        "covered": 0.21806457798978834,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 41717,
+        "omitted": 7670,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 28.26355362721832,
+        "temporal": 37.761077052530354,
+        "covered": 0.2117362226430472,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 41717,
+        "omitted": 7670,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0002",
+      "scenario": "dilate",
+      "supplied": 49699,
+      "B": {
+        "mae": 28.67325071313853,
+        "temporal": 38.320026445486235,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 41717,
+        "omitted": 0,
+        "extra": 7982
+      },
+      "guarded_residual": {
+        "mae": 12.143386788759178,
+        "temporal": 18.802307969707897,
+        "covered": 0.918858019512429,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 41717,
+        "omitted": 0,
+        "extra": 7982
+      },
+      "witness_residual": {
+        "mae": 12.386948566132112,
+        "temporal": 19.247169130905156,
+        "covered": 0.8766210417815279,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 41717,
+        "omitted": 0,
+        "extra": 7982
+      }
+    },
+    {
+      "clip": "C_0003",
+      "scenario": "tint",
+      "supplied": 51584,
+      "B": {
+        "mae": 12.145303453267163,
+        "temporal": 16.032923323205594,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 51584,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 1.795188430521092,
+        "temporal": 2.60549184880264,
+        "covered": 0.9400783188585607,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 51584,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "e71ef4e18ba5a720e862ab05b4334abb7250b4b1b479b00c6cfc8bb7fa380c23"
+      },
+      "witness_residual": {
+        "mae": 2.1318432071960296,
+        "temporal": 2.8915596719918977,
+        "covered": 0.8506707506203474,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 51584,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "d5ac5222497bb8fbfbe17f4394b10a9393cfdd1895bb0f929e84519b42ca5005"
+      }
+    },
+    {
+      "clip": "C_0003",
+      "scenario": "raw",
+      "supplied": 51584,
+      "B": {
+        "mae": 12.145303453267163,
+        "temporal": 16.032923323205594,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 51584,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 1.803692359387924,
+        "temporal": 2.619384821457741,
+        "covered": 0.9394967431761787,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 51584,
+        "omitted": 0,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 2.1430029983457404,
+        "temporal": 2.909381227743474,
+        "covered": 0.8500116315136477,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 51584,
+        "omitted": 0,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0003",
+      "scenario": "erode",
+      "supplied": 28249,
+      "B": {
+        "mae": 12.145303453267163,
+        "temporal": 16.032923323205594,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 51584,
+        "omitted": 23335,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 4.994623655913978,
+        "temporal": 7.014170668757555,
+        "covered": 0.5257250310173698,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 51584,
+        "omitted": 23335,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 5.166072167080231,
+        "temporal": 7.121475709758568,
+        "covered": 0.485906482630273,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 51584,
+        "omitted": 23335,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0003",
+      "scenario": "dilate",
+      "supplied": 72579,
+      "B": {
+        "mae": 12.145303453267163,
+        "temporal": 16.032923323205594,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 51584,
+        "omitted": 0,
+        "extra": 20995
+      },
+      "guarded_residual": {
+        "mae": 1.8762213089330024,
+        "temporal": 2.7045395145218727,
+        "covered": 0.9344758064516129,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 51584,
+        "omitted": 0,
+        "extra": 20995
+      },
+      "witness_residual": {
+        "mae": 2.2534119106699753,
+        "temporal": 3.0219298245614037,
+        "covered": 0.8403768610421837,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 51584,
+        "omitted": 0,
+        "extra": 20995
+      }
+    },
+    {
+      "clip": "C_0004",
+      "scenario": "tint",
+      "supplied": 53638,
+      "B": {
+        "mae": 22.99282846738009,
+        "temporal": 26.930791928421854,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 53638,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 1.2127658252234113,
+        "temporal": 2.000742432895488,
+        "covered": 1.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 53638,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "ce87e5406980fe0ffdb7de75456ad2e2e4d36f0baf4e6e4eb50af376cd8fd0be"
+      },
+      "witness_residual": {
+        "mae": 1.2209627502889742,
+        "temporal": 2.014772510946126,
+        "covered": 1.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 53638,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "9a84598a7d5c2bd73c7008b5b5af9ce60cfcd8a6c61ed521417630494e6ed69c"
+      }
+    },
+    {
+      "clip": "C_0004",
+      "scenario": "raw",
+      "supplied": 53638,
+      "B": {
+        "mae": 22.99282846738009,
+        "temporal": 26.930791928421854,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 53638,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 1.2127658252234113,
+        "temporal": 2.000742432895488,
+        "covered": 1.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 53638,
+        "omitted": 0,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 1.2209627502889742,
+        "temporal": 2.014772510946126,
+        "covered": 1.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 53638,
+        "omitted": 0,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0004",
+      "scenario": "erode",
+      "supplied": 44148,
+      "B": {
+        "mae": 22.99282846738009,
+        "temporal": 26.930791928421854,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 53638,
+        "omitted": 9490,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 4.550797320307742,
+        "temporal": 5.2551684751570535,
+        "covered": 0.8230545508781087,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 53638,
+        "omitted": 9490,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 4.558894813378575,
+        "temporal": 5.2673995811917,
+        "covered": 0.8230731943771207,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 53638,
+        "omitted": 9490,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0004",
+      "scenario": "dilate",
+      "supplied": 63596,
+      "B": {
+        "mae": 22.99282846738009,
+        "temporal": 26.930791928421854,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 53638,
+        "omitted": 0,
+        "extra": 9958
+      },
+      "guarded_residual": {
+        "mae": 1.2093602794039051,
+        "temporal": 1.9905863316200267,
+        "covered": 1.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 53638,
+        "omitted": 0,
+        "extra": 9958
+      },
+      "witness_residual": {
+        "mae": 1.2185763824154516,
+        "temporal": 2.0057205406434417,
+        "covered": 1.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 53638,
+        "omitted": 0,
+        "extra": 9958
+      }
+    },
+    {
+      "clip": "C_0005",
+      "scenario": "tint",
+      "supplied": 45864,
+      "B": {
+        "mae": 28.3038912146055,
+        "temporal": 32.821210035184336,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 45864,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 1.3109628466771324,
+        "temporal": 2.262123298148998,
+        "covered": 0.9999127856270713,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 45864,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "0a57baac906b0e5a96ce6114317dd245acfd03b0cc2ce20de36c9f7eec25a334"
+      },
+      "witness_residual": {
+        "mae": 1.3179036571893714,
+        "temporal": 2.2649342205904848,
+        "covered": 1.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 45864,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "dda0a16d61965d8edb851f404d0662c9c28e600fabc2c7ba15c50dbe4d14b27b"
+      }
+    },
+    {
+      "clip": "C_0005",
+      "scenario": "raw",
+      "supplied": 45864,
+      "B": {
+        "mae": 28.3038912146055,
+        "temporal": 32.821210035184336,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 45864,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 1.4246831211116926,
+        "temporal": 2.5709805721278873,
+        "covered": 0.9958355136926565,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 45864,
+        "omitted": 0,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 1.4819320890749461,
+        "temporal": 2.598917699250421,
+        "covered": 0.990602651316937,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 45864,
+        "omitted": 0,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0005",
+      "scenario": "erode",
+      "supplied": 29120,
+      "B": {
+        "mae": 28.3038912146055,
+        "temporal": 32.821210035184336,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 45864,
+        "omitted": 16744,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 12.172786208500494,
+        "temporal": 15.13431237570751,
+        "covered": 0.5359759288330717,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 45864,
+        "omitted": 16744,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 12.17395633467062,
+        "temporal": 15.134369741471623,
+        "covered": 0.5359759288330717,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 45864,
+        "omitted": 16744,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0005",
+      "scenario": "dilate",
+      "supplied": 62231,
+      "B": {
+        "mae": 28.3038912146055,
+        "temporal": 32.821210035184336,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 45864,
+        "omitted": 0,
+        "extra": 16367
+      },
+      "guarded_residual": {
+        "mae": 1.4359410430839001,
+        "temporal": 2.5887065932384887,
+        "covered": 0.9958355136926565,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 45864,
+        "omitted": 0,
+        "extra": 16367
+      },
+      "witness_residual": {
+        "mae": 1.5158003372289086,
+        "temporal": 2.6280021416551933,
+        "covered": 0.9905808477237049,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 45864,
+        "omitted": 0,
+        "extra": 16367
+      }
+    },
+    {
+      "clip": "C_0006",
+      "scenario": "tint",
+      "supplied": 33293,
+      "B": {
+        "mae": 42.99370237987966,
+        "temporal": 44.32854367631297,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 33293,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 11.074249842309195,
+        "temporal": 17.902096730975348,
+        "covered": 0.9989787643048088,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 33293,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "00a51ab705d468d16baf21e0a10473f1d484744186a76780472b31bbf1a18b64"
+      },
+      "witness_residual": {
+        "mae": 11.233732816708217,
+        "temporal": 18.10858788853162,
+        "covered": 0.998588291833118,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 33293,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "e9b35d1bd1bd096cefb2665e9f20a81b9e2d72a28713f00dd8e9d3823af67343"
+      }
+    },
+    {
+      "clip": "C_0006",
+      "scenario": "raw",
+      "supplied": 33293,
+      "B": {
+        "mae": 42.99370237987966,
+        "temporal": 44.32854367631297,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 33293,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 11.479600316382824,
+        "temporal": 18.74516010182208,
+        "covered": 0.9873847355299913,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 33293,
+        "omitted": 0,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 11.851740606133422,
+        "temporal": 19.402515407288316,
+        "covered": 0.9770522332021746,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 33293,
+        "omitted": 0,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0006",
+      "scenario": "erode",
+      "supplied": 25532,
+      "B": {
+        "mae": 42.99370237987966,
+        "temporal": 44.32854367631297,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 33293,
+        "omitted": 7761,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 42.99370237987966,
+        "temporal": 44.32854367631297,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 33293,
+        "omitted": 7761,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 42.99370237987966,
+        "temporal": 44.32854367631297,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 33293,
+        "omitted": 7761,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0006",
+      "scenario": "dilate",
+      "supplied": 41938,
+      "B": {
+        "mae": 42.99370237987966,
+        "temporal": 44.32854367631297,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 33293,
+        "omitted": 0,
+        "extra": 8645
+      },
+      "guarded_residual": {
+        "mae": 13.48003083731315,
+        "temporal": 21.580771034297964,
+        "covered": 0.9873847355299913,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 33293,
+        "omitted": 0,
+        "extra": 8645
+      },
+      "witness_residual": {
+        "mae": 13.927702520049259,
+        "temporal": 22.18909096998928,
+        "covered": 0.9771123058901271,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 33293,
+        "omitted": 0,
+        "extra": 8645
+      }
+    },
+    {
+      "clip": "C_0007",
+      "scenario": "tint",
+      "supplied": 26494,
+      "B": {
+        "mae": 37.99096650814021,
+        "temporal": 29.340659681800542,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 26494,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 13.697289952442063,
+        "temporal": 14.30233604967016,
+        "covered": 0.9931305201177625,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 26494,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "705a5405c534efda515a9520dc2ec16487f9e6c29fe3a1a83706a08468373904"
+      },
+      "witness_residual": {
+        "mae": 11.101419189250397,
+        "temporal": 12.513046177726038,
+        "covered": 0.9985279685966634,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 26494,
+        "omitted": 0,
+        "extra": 0,
+        "prediction_sha256": "edacf6f9ad0f230ec738cc04ac7c6747b4efc83246712dfd00b2ccfe90a1d7f8"
+      }
+    },
+    {
+      "clip": "C_0007",
+      "scenario": "raw",
+      "supplied": 26494,
+      "B": {
+        "mae": 37.99096650814021,
+        "temporal": 29.340659681800542,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 26494,
+        "omitted": 0,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 13.759782089026446,
+        "temporal": 14.400046565774156,
+        "covered": 0.9916584887144259,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 26494,
+        "omitted": 0,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 11.17853098814826,
+        "temporal": 12.648614668218858,
+        "covered": 0.9944138295463124,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 26494,
+        "omitted": 0,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0007",
+      "scenario": "erode",
+      "supplied": 18174,
+      "B": {
+        "mae": 37.99096650814021,
+        "temporal": 29.340659681800542,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 26494,
+        "omitted": 8320,
+        "extra": 0
+      },
+      "guarded_residual": {
+        "mae": 36.305402481064895,
+        "temporal": 28.83813736903376,
+        "covered": 0.5043406054200951,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 26494,
+        "omitted": 8320,
+        "extra": 0
+      },
+      "witness_residual": {
+        "mae": 36.08361641629551,
+        "temporal": 29.119348079161817,
+        "covered": 0.5066807579074507,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 26494,
+        "omitted": 8320,
+        "extra": 0
+      }
+    },
+    {
+      "clip": "C_0007",
+      "scenario": "dilate",
+      "supplied": 35386,
+      "B": {
+        "mae": 37.99096650814021,
+        "temporal": 29.340659681800542,
+        "covered": 0.0,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 26494,
+        "omitted": 0,
+        "extra": 8892
+      },
+      "guarded_residual": {
+        "mae": 14.043720590825595,
+        "temporal": 14.541808304229724,
+        "covered": 0.9913565335547672,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 26494,
+        "omitted": 0,
+        "extra": 8892
+      },
+      "witness_residual": {
+        "mae": 11.35995571324325,
+        "temporal": 12.686922778424524,
+        "covered": 0.9943383407563977,
+        "outside_given": 0,
+        "outside_true": 0,
+        "masked": 26494,
+        "omitted": 0,
+        "extra": 8892
+      }
+    }
+  ]
+}

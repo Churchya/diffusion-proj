@@ -1,0 +1,286 @@
+{
+  "split": "dev",
+  "sha256": "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d",
+  "script": "7f6c328a262e67dd9042482d5fa6147df479d5db8539aaf8499d77be0d9ca1aa",
+  "verified": 2,
+  "records": [
+    {
+      "clip": "M_0008",
+      "prediction_sha256": "58b436adf30347a31fdbf124cee7c3a22bc00dcc7ce747cb7f408653935d1a55",
+      "mass": {
+        "D": 0.02585769500352824,
+        "K": 0.05691190093758877,
+        "V": 0.7681159731258044
+      },
+      "terms": {
+        "B": {
+          "mae": 21.01980299268476,
+          "temporal": 12.295025065719344,
+          "coverage": 0.0,
+          "outside_channels": 0,
+          "better": 0,
+          "tied": 81,
+          "worse": 0,
+          "worse_over_one": 0
+        },
+        "D": {
+          "mae": 19.098128858575194,
+          "temporal": 10.505411877559498,
+          "coverage": 0.8027796010387831,
+          "outside_channels": 0,
+          "better": 60,
+          "tied": 17,
+          "worse": 4,
+          "worse_over_one": 0
+        },
+        "K": {
+          "mae": 6.471796371869144,
+          "temporal": 2.849813369684077,
+          "coverage": 0.8613224508432978,
+          "outside_channels": 0,
+          "better": 62,
+          "tied": 17,
+          "worse": 2,
+          "worse_over_one": 0
+        },
+        "DK": {
+          "mae": 6.459034179009351,
+          "temporal": 2.8176914983092542,
+          "coverage": 0.8820667218401301,
+          "outside_channels": 0,
+          "better": 62,
+          "tied": 17,
+          "worse": 2,
+          "worse_over_one": 0
+        },
+        "V": {
+          "mae": 6.625114865443337,
+          "temporal": 2.8885668421094906,
+          "coverage": 0.8477569133300991,
+          "outside_channels": 0,
+          "better": 62,
+          "tied": 17,
+          "worse": 2,
+          "worse_over_one": 0
+        },
+        "DV": {
+          "mae": 6.576507995395869,
+          "temporal": 2.8189749044473436,
+          "coverage": 0.8828643588938672,
+          "outside_channels": 0,
+          "better": 62,
+          "tied": 17,
+          "worse": 2,
+          "worse_over_one": 0
+        },
+        "KV": {
+          "mae": 6.396758559021337,
+          "temporal": 2.6713487755146534,
+          "coverage": 0.884886276076596,
+          "outside_channels": 0,
+          "better": 62,
+          "tied": 17,
+          "worse": 2,
+          "worse_over_one": 0
+        },
+        "DKV": {
+          "mae": 6.3926343426272085,
+          "temporal": 2.6667068268945013,
+          "coverage": 0.8902599811649211,
+          "outside_channels": 0,
+          "better": 62,
+          "tied": 17,
+          "worse": 2,
+          "worse_over_one": 0
+        }
+      }
+    },
+    {
+      "clip": "M_0017",
+      "prediction_sha256": "a575ddca9759eace9b6390c1b31b095827062f2dc50771dd1a35f527ed862f95",
+      "mass": {
+        "D": 0.05790167913122502,
+        "K": 0.11284381223790263,
+        "V": 0.6283157267634355
+      },
+      "terms": {
+        "B": {
+          "mae": 7.206263865559314,
+          "temporal": 2.4218672434136836,
+          "coverage": 0.0,
+          "outside_channels": 0,
+          "better": 0,
+          "tied": 81,
+          "worse": 0,
+          "worse_over_one": 0
+        },
+        "D": {
+          "mae": 6.631124082911175,
+          "temporal": 1.966744747037062,
+          "coverage": 0.5810360891358577,
+          "outside_channels": 0,
+          "better": 48,
+          "tied": 32,
+          "worse": 1,
+          "worse_over_one": 0
+        },
+        "K": {
+          "mae": 3.3647662014851525,
+          "temporal": 1.409908224382529,
+          "coverage": 0.8394572771019159,
+          "outside_channels": 0,
+          "better": 48,
+          "tied": 32,
+          "worse": 1,
+          "worse_over_one": 1
+        },
+        "DK": {
+          "mae": 3.3581752951770953,
+          "temporal": 1.3729709705664443,
+          "coverage": 0.8868503571512057,
+          "outside_channels": 0,
+          "better": 48,
+          "tied": 32,
+          "worse": 1,
+          "worse_over_one": 1
+        },
+        "V": {
+          "mae": 3.3853982650588463,
+          "temporal": 1.4088355547572897,
+          "coverage": 0.8480796652563174,
+          "outside_channels": 0,
+          "better": 48,
+          "tied": 32,
+          "worse": 1,
+          "worse_over_one": 1
+        },
+        "DV": {
+          "mae": 3.379685626792852,
+          "temporal": 1.372579321424206,
+          "coverage": 0.8907608205628262,
+          "outside_channels": 0,
+          "better": 48,
+          "tied": 32,
+          "worse": 1,
+          "worse_over_one": 1
+        },
+        "KV": {
+          "mae": 3.4231125863936356,
+          "temporal": 1.285179198191928,
+          "coverage": 0.9220011153670192,
+          "outside_channels": 0,
+          "better": 48,
+          "tied": 32,
+          "worse": 1,
+          "worse_over_one": 1
+        },
+        "DKV": {
+          "mae": 3.4188347865385667,
+          "temporal": 1.2732126954192018,
+          "coverage": 0.9326805876047326,
+          "outside_channels": 0,
+          "better": 48,
+          "tied": 32,
+          "worse": 1,
+          "worse_over_one": 1
+        }
+      }
+    }
+  ],
+  "summary": {
+    "mean": {
+      "B": {
+        "mae": 14.113033429122037,
+        "temporal": 7.358446154566513,
+        "coverage": 0.0,
+        "better": 0,
+        "tied": 162,
+        "worse": 0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "D": {
+        "mae": 12.864626470743184,
+        "temporal": 6.23607831229828,
+        "coverage": 0.6919078450873204,
+        "better": 108,
+        "tied": 49,
+        "worse": 5,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "K": {
+        "mae": 4.918281286677148,
+        "temporal": 2.1298607970333028,
+        "coverage": 0.8503898639726069,
+        "better": 110,
+        "tied": 49,
+        "worse": 3,
+        "worse_over_one": 1,
+        "outside_channels": 0
+      },
+      "DK": {
+        "mae": 4.908604737093223,
+        "temporal": 2.0953312344378494,
+        "coverage": 0.8844585394956679,
+        "better": 110,
+        "tied": 49,
+        "worse": 3,
+        "worse_over_one": 1,
+        "outside_channels": 0
+      },
+      "V": {
+        "mae": 5.005256565251091,
+        "temporal": 2.14870119843339,
+        "coverage": 0.8479182892932082,
+        "better": 110,
+        "tied": 49,
+        "worse": 3,
+        "worse_over_one": 1,
+        "outside_channels": 0
+      },
+      "DV": {
+        "mae": 4.97809681109436,
+        "temporal": 2.0957771129357745,
+        "coverage": 0.8868125897283468,
+        "better": 110,
+        "tied": 49,
+        "worse": 3,
+        "worse_over_one": 1,
+        "outside_channels": 0
+      },
+      "KV": {
+        "mae": 4.909935572707486,
+        "temporal": 1.9782639868532907,
+        "coverage": 0.9034436957218076,
+        "better": 110,
+        "tied": 49,
+        "worse": 3,
+        "worse_over_one": 1,
+        "outside_channels": 0
+      },
+      "DKV": {
+        "mae": 4.905734564582888,
+        "temporal": 1.9699597611568516,
+        "coverage": 0.9114702843848268,
+        "better": 110,
+        "tied": 49,
+        "worse": 3,
+        "worse_over_one": 1,
+        "outside_channels": 0
+      }
+    },
+    "allocated_gain": {
+      "mae": {
+        "D": 0.4236753727912596,
+        "K": 4.430928584017715,
+        "V": 4.352694907730175
+      },
+      "temporal": {
+        "D": 0.39146629733706906,
+        "K": 2.5033316180107996,
+        "V": 2.493688478061793
+      }
+    }
+  }
+}

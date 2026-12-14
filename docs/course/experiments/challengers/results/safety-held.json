@@ -1,0 +1,201 @@
+{
+  "scope": "Exploratory stress on procedural scenes. Includes designed failures; not confirmation.",
+  "method_sha256": {
+    "held": "8040341a4a641da8e7038a944e49e41be18cba7f1c39c98781dcfd66c442c767"
+  },
+  "frames_per_seed": 13,
+  "rows": [
+    {
+      "kind": "natural_red",
+      "seed": 1047,
+      "B": 11.998259544000527,
+      "held": {
+        "mae": 4.983429658570546,
+        "temporal": 4.12729070382378,
+        "max_increase": -1.1260374445087822,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "natural_red",
+      "seed": 1145,
+      "B": 11.942642777827796,
+      "held": {
+        "mae": 4.959268929503916,
+        "temporal": 4.119834425664022,
+        "max_increase": -1.0798339608070278,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "moving_light",
+      "seed": 1047,
+      "B": 2.825802844463081,
+      "held": {
+        "mae": 2.825802844463081,
+        "temporal": 2.3052924372274846,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "moving_light",
+      "seed": 1145,
+      "B": 2.811522288616324,
+      "held": {
+        "mae": 2.811522288616324,
+        "temporal": 2.289993985866787,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "unmarked",
+      "seed": 1047,
+      "B": 2.8670254277760305,
+      "held": {
+        "mae": 4.1948841597651745,
+        "temporal": 4.082299654187341,
+        "max_increase": 10.540886249428963,
+        "worse_over_one": 3,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "unmarked",
+      "seed": 1145,
+      "B": 2.855458876425435,
+      "held": {
+        "mae": 4.172088851615007,
+        "temporal": 4.044598556608029,
+        "max_increase": 10.383889142683113,
+        "worse_over_one": 3,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "clean_ghost",
+      "seed": 1047,
+      "B": 21.945428707877603,
+      "held": {
+        "mae": 3.854107698221337,
+        "temporal": 3.6904412870245076,
+        "max_increase": -9.76214405360134,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "clean_ghost",
+      "seed": 1145,
+      "B": 21.847421695728645,
+      "held": {
+        "mae": 3.865173381789379,
+        "temporal": 3.705683355886333,
+        "max_increase": -9.544997715851988,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "combined",
+      "seed": 1047,
+      "B": 15.062305444003517,
+      "held": {
+        "mae": 15.035699292667665,
+        "temporal": 4.392800037622273,
+        "max_increase": 0.03863758750673129,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "combined",
+      "seed": 1145,
+      "B": 14.984211110054822,
+      "held": {
+        "mae": 14.965807903159362,
+        "temporal": 4.36876830257912,
+        "max_increase": 0.043887991383952614,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "blur",
+      "seed": 1047,
+      "B": 20.401521240288407,
+      "held": {
+        "mae": 1.918055701156655,
+        "temporal": 3.121090813411517,
+        "max_increase": -8.325110400487285,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "blur",
+      "seed": 1145,
+      "B": 20.38825406809472,
+      "held": {
+        "mae": 1.9215967198984287,
+        "temporal": 3.101939557961209,
+        "max_increase": -8.540733972894778,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "perfect",
+      "seed": 1047,
+      "B": 0.0,
+      "held": {
+        "mae": 0.31130999543806576,
+        "temporal": 0.3975270028900183,
+        "max_increase": 0.6877006077989483,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "perfect",
+      "seed": 1145,
+      "B": 0.0,
+      "held": {
+        "mae": 0.318324808491223,
+        "temporal": 0.40341636574127315,
+        "max_increase": 0.6884562841530054,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "permanent",
+      "seed": 1047,
+      "B": 66.10897143057947,
+      "held": {
+        "mae": 66.10897143057947,
+        "temporal": 49.89590629917263,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "permanent",
+      "seed": 1145,
+      "B": 66.00541167375339,
+      "held": {
+        "mae": 66.00541167375339,
+        "temporal": 49.88154154611441,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    }
+  ]
+}

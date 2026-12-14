@@ -1,0 +1,105 @@
+{
+  "recipe": "ec3a194d243728f0fd093be29102c5f17a332516cb198cb8e4ee21b423428106",
+  "pins": {
+    "guarded_residual": "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d",
+    "witness_residual": "464b0f264db5884b95d3dc5433d4e15bd646782ba763c3f5dfd60f59521266b5"
+  },
+  "rows": [
+    {
+      "seed": 1741,
+      "frames": 17,
+      "mask_pixels": 26912,
+      "B": {
+        "mae": 6.057087296868807,
+        "temporal": 4.455691590147209,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "worse": 0,
+        "worse_over_one": 0,
+        "prediction_sha256": "d08e280532fbacdf7718d005578e428a61de032e876b82016fef466016bac22e"
+      },
+      "guarded_residual": {
+        "mae": 6.737279528339279,
+        "temporal": 6.379937326920274,
+        "coverage": 0.8630350772889417,
+        "outside_channels": 0,
+        "worse": 7,
+        "worse_over_one": 7,
+        "prediction_sha256": "0422da37001917cceb4c7c4d0266b73b1494b42b1cc3f5029fcf20716a06bac1"
+      },
+      "witness_residual": {
+        "mae": 6.171001783590963,
+        "temporal": 5.519075207695671,
+        "coverage": 0.7370689655172413,
+        "outside_channels": 0,
+        "worse": 8,
+        "worse_over_one": 3,
+        "prediction_sha256": "1e4f958adc02ffc300e9dab4435a0541c365f1f8256ef349f8c7cc2d9c423d0d"
+      }
+    },
+    {
+      "seed": 3163,
+      "frames": 17,
+      "mask_pixels": 26906,
+      "B": {
+        "mae": 4.915731311479472,
+        "temporal": 4.045741986040493,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "worse": 0,
+        "worse_over_one": 0,
+        "prediction_sha256": "87b33dd82dc5a4fc7c7fedbbb0cec33cc7ba6656a0ef8456521f4c801802f024"
+      },
+      "guarded_residual": {
+        "mae": 6.490634059317625,
+        "temporal": 6.072330654420207,
+        "coverage": 0.92581580316658,
+        "outside_channels": 0,
+        "worse": 15,
+        "worse_over_one": 9,
+        "prediction_sha256": "602b463e7427469ea4eac63017b54af2d6cb692cb2f9cf042565e5eec7c40a2c"
+      },
+      "witness_residual": {
+        "mae": 5.660447483832602,
+        "temporal": 5.299127075246478,
+        "coverage": 0.8406675091057757,
+        "outside_channels": 0,
+        "worse": 15,
+        "worse_over_one": 7,
+        "prediction_sha256": "d4130b4f09db7f424cca4db5236488a0a98742cd567be72a7574cdebdebfbe7d"
+      }
+    },
+    {
+      "seed": 5801,
+      "frames": 17,
+      "mask_pixels": 26898,
+      "B": {
+        "mae": 3.9823530869705306,
+        "temporal": 3.726127308863483,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "worse": 0,
+        "worse_over_one": 0,
+        "prediction_sha256": "74a57cfebf9d39dfd70c042bdece865e59bc48e3b63f4bcd7b6248c901589c80"
+      },
+      "guarded_residual": {
+        "mae": 6.028948868565197,
+        "temporal": 5.727513082799993,
+        "coverage": 0.9335266562569707,
+        "outside_channels": 0,
+        "worse": 15,
+        "worse_over_one": 13,
+        "prediction_sha256": "8c43b3b4db421e357013d06f636203bf586296459a9d27c3f173e08200430442"
+      },
+      "witness_residual": {
+        "mae": 4.870597566113961,
+        "temporal": 4.609448790182886,
+        "coverage": 0.835526804966912,
+        "outside_channels": 0,
+        "worse": 15,
+        "worse_over_one": 12,
+        "prediction_sha256": "509f50246ff1920918cb18ed1ee4dc79ecea2d3ca96a942b4a496c17c2b705fb"
+      }
+    }
+  ]
+}

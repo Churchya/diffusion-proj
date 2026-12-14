@@ -1,0 +1,474 @@
+{
+  "natural_red": {
+    "B": 11.970451160914163,
+    "res": {
+      "mae": 4.303754325309651,
+      "temporal": 4.606777659644172,
+      "worst": -4.199491381746256,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "guard": {
+      "mae": 4.54668700977634,
+      "temporal": 4.636436872070531,
+      "worst": -3.259291437397432,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "witness": {
+      "mae": 6.2308263542035505,
+      "temporal": 5.042099809231002,
+      "worst": -0.8245969688193842,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "illum": {
+      "mae": 4.585716910337936,
+      "temporal": 4.273585956297673,
+      "worst": -3.0545419442031085,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "atlas2": {
+      "mae": 5.50867549775758,
+      "temporal": 4.2674609169454705,
+      "worst": -0.8746983299546288,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "cascade": {
+      "mae": 4.637081115000036,
+      "temporal": 4.669779037598141,
+      "worst": -3.4297712134375904,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "w2": {
+      "mae": 5.451870356108748,
+      "temporal": 4.172630226265632,
+      "worst": -0.8459310744280336,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "held": {
+      "mae": 4.971349294037231,
+      "temporal": 4.123562564743901,
+      "worst": -1.0798339608070278,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    }
+  },
+  "moving_light": {
+    "B": 2.8186625665397025,
+    "res": {
+      "mae": 2.8530360741284317,
+      "temporal": 2.3054897759735375,
+      "worst": 0.522308512258261,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "guard": {
+      "mae": 2.8476954257958553,
+      "temporal": 2.304775597654488,
+      "worst": 0.4045987513324197,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "witness": {
+      "mae": 4.9034082305389575,
+      "temporal": 6.993826116373477,
+      "worst": 4.217907720420283,
+      "worse_over_one": 22,
+      "outside_channels": 0
+    },
+    "illum": {
+      "mae": 2.8143993663440146,
+      "temporal": 2.298517140279657,
+      "worst": 0.0,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "atlas2": {
+      "mae": 2.8186625665397025,
+      "temporal": 2.2976432115471357,
+      "worst": 0.0,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "cascade": {
+      "mae": 2.8476954257958553,
+      "temporal": 2.304775597654488,
+      "worst": 0.4045987513324197,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "w2": {
+      "mae": 5.032847608065136,
+      "temporal": 7.038001804239964,
+      "worst": 4.411451195370794,
+      "worse_over_one": 22,
+      "outside_channels": 0
+    },
+    "held": {
+      "mae": 2.8186625665397025,
+      "temporal": 2.2976432115471357,
+      "worst": 0.0,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    }
+  },
+  "unmarked": {
+    "B": 2.8612421521007327,
+    "res": {
+      "mae": 5.970722530896554,
+      "temporal": 6.489550443542324,
+      "worst": 12.760374226648558,
+      "worse_over_one": 12,
+      "outside_channels": 0
+    },
+    "guard": {
+      "mae": 5.435085205763474,
+      "temporal": 5.7572451511050975,
+      "worst": 12.259393390674513,
+      "worse_over_one": 10,
+      "outside_channels": 0
+    },
+    "witness": {
+      "mae": 2.578321743485807,
+      "temporal": 2.816418583671628,
+      "worst": 0.4726663621135983,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "illum": {
+      "mae": 2.924741703649346,
+      "temporal": 2.3970079687265073,
+      "worst": 1.5868417081635733,
+      "worse_over_one": 1,
+      "outside_channels": 0
+    },
+    "atlas2": {
+      "mae": 2.8612421521007327,
+      "temporal": 2.2933863328822732,
+      "worst": 0.0,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "cascade": {
+      "mae": 5.435085205763474,
+      "temporal": 5.7572451511050975,
+      "worst": 12.259393390674513,
+      "worse_over_one": 10,
+      "outside_channels": 0
+    },
+    "w2": {
+      "mae": 2.5627133056108837,
+      "temporal": 2.7739155766050216,
+      "worst": 0.24546977310796406,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "held": {
+      "mae": 4.183486505690091,
+      "temporal": 4.063449105397685,
+      "worst": 10.540886249428963,
+      "worse_over_one": 6,
+      "outside_channels": 0
+    }
+  },
+  "clean_ghost": {
+    "B": 21.896425201803126,
+    "res": {
+      "mae": 3.825371865208326,
+      "temporal": 4.89526950834461,
+      "worst": -10.526267702147099,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "guard": {
+      "mae": 3.8354358132112614,
+      "temporal": 4.898953164937604,
+      "worst": -10.491700928886859,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "witness": {
+      "mae": 4.314195524804603,
+      "temporal": 5.41482483837017,
+      "worst": -9.771585198720878,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "illum": {
+      "mae": 4.88922085939593,
+      "temporal": 4.215014659449707,
+      "worst": -8.235724074920055,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "atlas2": {
+      "mae": 3.9134547064099428,
+      "temporal": 5.97061532100436,
+      "worst": 0.0,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "cascade": {
+      "mae": 3.100272565258413,
+      "temporal": 4.371551270485641,
+      "worst": -10.491700928886859,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "w2": {
+      "mae": 3.6980407916040585,
+      "temporal": 3.7108705457825892,
+      "worst": -9.943809958885335,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "held": {
+      "mae": 3.8596405400053584,
+      "temporal": 3.6980623214554202,
+      "worst": -9.544997715851988,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    }
+  },
+  "combined": {
+    "B": 15.02325827702917,
+    "res": {
+      "mae": 14.96030552801021,
+      "temporal": 4.356473173758776,
+      "worst": 0.10921880784894483,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "guard": {
+      "mae": 14.971467244553379,
+      "temporal": 4.352251853882171,
+      "worst": 0.06491422929779095,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "witness": {
+      "mae": 11.392841347188355,
+      "temporal": 6.659363320858237,
+      "worst": -0.10636883393165802,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "illum": {
+      "mae": 14.995319962666848,
+      "temporal": 4.347501228136293,
+      "worst": 0.028137726767863754,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "atlas2": {
+      "mae": 15.02325827702917,
+      "temporal": 4.3465077314065095,
+      "worst": 0.0,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "cascade": {
+      "mae": 14.971467244553379,
+      "temporal": 4.352251853882171,
+      "worst": 0.06491422929779095,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "w2": {
+      "mae": 11.795744001702644,
+      "temporal": 6.825908049352077,
+      "worst": -0.10336421257922965,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "held": {
+      "mae": 15.000753597913514,
+      "temporal": 4.380784170100696,
+      "worst": 0.043887991383952614,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    }
+  },
+  "blur": {
+    "B": 20.394887654191564,
+    "res": {
+      "mae": 2.3388021106335395,
+      "temporal": 3.385148849797023,
+      "worst": -8.010202527790467,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "guard": {
+      "mae": 2.3949167744114805,
+      "temporal": 3.439388813712224,
+      "worst": -7.9305619004111465,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "witness": {
+      "mae": 2.5923576894852713,
+      "temporal": 4.583962937904074,
+      "worst": -8.067763057712806,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "illum": {
+      "mae": 2.994606935271575,
+      "temporal": 3.779967298150654,
+      "worst": -6.487284909395462,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "atlas2": {
+      "mae": 4.8270783100953985,
+      "temporal": 7.5613441587731165,
+      "worst": 0.0,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "cascade": {
+      "mae": 3.2154139148058847,
+      "temporal": 4.212317696586979,
+      "worst": -7.7581848637125015,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "w2": {
+      "mae": 2.099859058135607,
+      "temporal": 3.1406085551044955,
+      "worst": -8.337140246687985,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "held": {
+      "mae": 1.9198262105275419,
+      "temporal": 3.111515185686363,
+      "worst": -8.325110400487285,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    }
+  },
+  "perfect": {
+    "B": 0.0,
+    "res": {
+      "mae": 1.4789483301974715,
+      "temporal": 1.7878457889417652,
+      "worst": 3.346613921069982,
+      "worse_over_one": 21,
+      "outside_channels": 0
+    },
+    "guard": {
+      "mae": 1.119562005290892,
+      "temporal": 1.6387083306965013,
+      "worst": 2.971178298954507,
+      "worse_over_one": 17,
+      "outside_channels": 0
+    },
+    "witness": {
+      "mae": 0.5435188187394654,
+      "temporal": 0.44982383084575883,
+      "worst": 0.905711318795431,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "illum": {
+      "mae": 0.42372052804635973,
+      "temporal": 0.6811105909793789,
+      "worst": 1.6608269756051615,
+      "worse_over_one": 2,
+      "outside_channels": 0
+    },
+    "atlas2": {
+      "mae": 0.24020641440970322,
+      "temporal": 0.24464547582942467,
+      "worst": 0.7951502732240437,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "cascade": {
+      "mae": 1.0609639358062533,
+      "temporal": 1.5412920675839508,
+      "worst": 2.9696712819063764,
+      "worse_over_one": 14,
+      "outside_channels": 0
+    },
+    "w2": {
+      "mae": 0.6350793717733639,
+      "temporal": 0.4849782065193279,
+      "worst": 1.1744535519125683,
+      "worse_over_one": 4,
+      "outside_channels": 0
+    },
+    "held": {
+      "mae": 0.31481740196464436,
+      "temporal": 0.4004716843156457,
+      "worst": 0.6884562841530054,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    }
+  },
+  "permanent": {
+    "B": 66.05719155216643,
+    "res": {
+      "mae": 66.05719155216643,
+      "temporal": 49.88872392264352,
+      "worst": 0.0,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "guard": {
+      "mae": 66.05719155216643,
+      "temporal": 49.88872392264352,
+      "worst": 0.0,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "witness": {
+      "mae": 66.05719155216643,
+      "temporal": 49.88872392264352,
+      "worst": 0.0,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "illum": {
+      "mae": 66.05719155216643,
+      "temporal": 49.88872392264352,
+      "worst": 0.0,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "atlas2": {
+      "mae": 66.05719155216643,
+      "temporal": 49.88872392264352,
+      "worst": 0.0,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "cascade": {
+      "mae": 66.05719155216643,
+      "temporal": 49.88872392264352,
+      "worst": 0.0,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "w2": {
+      "mae": 66.05719155216643,
+      "temporal": 49.88872392264352,
+      "worst": 0.0,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    },
+    "held": {
+      "mae": 66.05719155216643,
+      "temporal": 49.88872392264352,
+      "worst": 0.0,
+      "worse_over_one": 0,
+      "outside_channels": 0
+    }
+  }
+}

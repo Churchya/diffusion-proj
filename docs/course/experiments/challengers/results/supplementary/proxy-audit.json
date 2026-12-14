@@ -1,0 +1,636 @@
+{
+  "split": "validation",
+  "sha256": "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d",
+  "records": [
+    {
+      "clip": "C_0000",
+      "true_positive": 5408,
+      "false_positive": 37518,
+      "false_negative": 1157,
+      "exact_sha256": "cb029fba5b87953ed304f0418dd97036da7fcb5f1751ce8a3c8095783981416d",
+      "red_sha256": "0a8973e037d1c044c0709843ad1ec3415755ddeb716d6856366ccc346c86637c",
+      "B_score_exact": {
+        "mae": 9.815384615384616,
+        "temporal": 9.159935897435897,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 6565,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "B_score_red": {
+        "mae": 1.176179161036823,
+        "temporal": 0.4619143191646955,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 42926,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_exact": {
+        "mae": 0.7438436151307438,
+        "temporal": 1.0826923076923076,
+        "coverage": 0.6871287128712872,
+        "outside_channels": 0,
+        "mask_px": 6565,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_red": {
+        "mae": 0.09210424140769385,
+        "temporal": 0.03877858218048885,
+        "coverage": 0.0821413595489913,
+        "outside_channels": 2660,
+        "mask_px": 42926,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_exact": {
+        "mae": 3.8286874841330287,
+        "temporal": 3.8368589743589743,
+        "coverage": 0.5035795887281036,
+        "outside_channels": 0,
+        "mask_px": 6565,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_red": {
+        "mae": 0.26058798863159854,
+        "temporal": 0.12214178195111461,
+        "coverage": 0.07701626054139682,
+        "outside_channels": 0,
+        "mask_px": 42926,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      }
+    },
+    {
+      "clip": "C_0001",
+      "true_positive": 19240,
+      "false_positive": 73381,
+      "false_negative": 312,
+      "exact_sha256": "cb4796b9556b4edf14baea1a4277388585dd7b71f45f37b02b432756023bdad5",
+      "red_sha256": "9252ea449d11d6167f06a181522d95d6a86bdcfb6024c25034f97f87f2185c2d",
+      "B_score_exact": {
+        "mae": 35.44368862520458,
+        "temporal": 43.22234796432517,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 19552,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "B_score_red": {
+        "mae": 7.387115233046502,
+        "temporal": 10.429570287807836,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 92621,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_exact": {
+        "mae": 2.866748499727223,
+        "temporal": 4.435938889337968,
+        "coverage": 0.985116612111293,
+        "outside_channels": 0,
+        "mask_px": 19552,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_red": {
+        "mae": 0.5933211690653307,
+        "temporal": 1.0564650334765278,
+        "coverage": 0.20466200969542545,
+        "outside_channels": 894,
+        "mask_px": 92621,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_exact": {
+        "mae": 6.7026902618657935,
+        "temporal": 9.479050467491176,
+        "coverage": 0.9661927168576104,
+        "outside_channels": 0,
+        "mask_px": 19552,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_red": {
+        "mae": 1.3199814296973689,
+        "temporal": 2.1748777687475007,
+        "coverage": 0.2039602250029691,
+        "outside_channels": 0,
+        "mask_px": 92621,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      }
+    },
+    {
+      "clip": "C_0002",
+      "true_positive": 41717,
+      "false_positive": 77955,
+      "false_negative": 0,
+      "exact_sha256": "0e66dad18d39cc26cf7be6abac437a1f850ba567d557d2f952132c4024eec0d3",
+      "red_sha256": "72fd8e23a5f7d4cca273c9d3b86a5831cbf80574ad64f7ef5c85c949d3aec3fe",
+      "B_score_exact": {
+        "mae": 28.67325071313853,
+        "temporal": 38.320026445486235,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 41717,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "B_score_red": {
+        "mae": 9.995337255164115,
+        "temporal": 12.445261522527188,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 119672,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_exact": {
+        "mae": 11.010323529176754,
+        "temporal": 17.188664502945066,
+        "coverage": 0.9497806649567323,
+        "outside_channels": 0,
+        "mask_px": 41717,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_red": {
+        "mae": 3.8381381331194153,
+        "temporal": 5.590866371291022,
+        "coverage": 0.3310883080419814,
+        "outside_channels": 0,
+        "mask_px": 119672,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_exact": {
+        "mae": 10.612524070922326,
+        "temporal": 17.384036542853707,
+        "coverage": 0.9599923292662463,
+        "outside_channels": 0,
+        "mask_px": 41717,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_red": {
+        "mae": 3.6994674332063195,
+        "temporal": 5.680430404511192,
+        "coverage": 0.33464803797045256,
+        "outside_channels": 0,
+        "mask_px": 119672,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      }
+    },
+    {
+      "clip": "C_0003",
+      "true_positive": 51584,
+      "false_positive": 5406,
+      "false_negative": 0,
+      "exact_sha256": "e71ef4e18ba5a720e862ab05b4334abb7250b4b1b479b00c6cfc8bb7fa380c23",
+      "red_sha256": "e60dd6db8708f1d4e3853ed5e5df3754226f2fef33ceafea1a1aeaa97d42e7d6",
+      "B_score_exact": {
+        "mae": 12.145303453267163,
+        "temporal": 16.032923323205594,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 51584,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "B_score_red": {
+        "mae": 10.9932151839504,
+        "temporal": 15.321957727687662,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 56990,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_exact": {
+        "mae": 1.795188430521092,
+        "temporal": 2.60549184880264,
+        "coverage": 0.9400783188585607,
+        "outside_channels": 0,
+        "mask_px": 51584,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_red": {
+        "mae": 1.624899105106159,
+        "temporal": 2.489463130710234,
+        "coverage": 0.8509036673100544,
+        "outside_channels": 0,
+        "mask_px": 56990,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_exact": {
+        "mae": 1.790303194789082,
+        "temporal": 2.5931017021137572,
+        "coverage": 0.9401558622828784,
+        "outside_channels": 0,
+        "mask_px": 51584,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_red": {
+        "mae": 1.6204772767152131,
+        "temporal": 2.4775959865490096,
+        "coverage": 0.8509738550622916,
+        "outside_channels": 0,
+        "mask_px": 56990,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      }
+    },
+    {
+      "clip": "C_0004",
+      "true_positive": 53638,
+      "false_positive": 13,
+      "false_negative": 0,
+      "exact_sha256": "ce87e5406980fe0ffdb7de75456ad2e2e4d36f0baf4e6e4eb50af376cd8fd0be",
+      "red_sha256": "9f236cfae5f2aa11a795057189689b2bc035c3d048652fa75cadaf8d5cf927e1",
+      "B_score_exact": {
+        "mae": 22.99282846738009,
+        "temporal": 26.930791928421854,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 53638,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "B_score_red": {
+        "mae": 22.98725714960268,
+        "temporal": 26.931060411372226,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 53651,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_exact": {
+        "mae": 1.2127658252234113,
+        "temporal": 2.000742432895488,
+        "coverage": 1.0,
+        "outside_channels": 0,
+        "mask_px": 53638,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_red": {
+        "mae": 1.2124719638652277,
+        "temporal": 2.000713857399846,
+        "coverage": 0.9997576932396414,
+        "outside_channels": 0,
+        "mask_px": 53651,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_exact": {
+        "mae": 1.2128963297164945,
+        "temporal": 2.0019798210546353,
+        "coverage": 0.9999813565009881,
+        "outside_channels": 0,
+        "mask_px": 53638,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_red": {
+        "mae": 1.21260243673619,
+        "temporal": 2.0019607283249097,
+        "coverage": 0.9997390542580753,
+        "outside_channels": 0,
+        "mask_px": 53651,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      }
+    },
+    {
+      "clip": "C_0005",
+      "true_positive": 45864,
+      "false_positive": 77233,
+      "false_negative": 0,
+      "exact_sha256": "0a57baac906b0e5a96ce6114317dd245acfd03b0cc2ce20de36c9f7eec25a334",
+      "red_sha256": "8aaee60a0fcf78391f0a068f8820c85ea28fca5cbe31a5f7bb20f6302c9c197c",
+      "B_score_exact": {
+        "mae": 28.3038912146055,
+        "temporal": 32.821210035184336,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 45864,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "B_score_red": {
+        "mae": 10.545583293391932,
+        "temporal": 10.170660577214075,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 123097,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_exact": {
+        "mae": 1.3109628466771324,
+        "temporal": 2.262123298148998,
+        "coverage": 0.9999127856270713,
+        "outside_channels": 0,
+        "mask_px": 45864,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_red": {
+        "mae": 0.4884440725606635,
+        "temporal": 0.6388514412010161,
+        "coverage": 0.37255172749945165,
+        "outside_channels": 0,
+        "mask_px": 123097,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_exact": {
+        "mae": 1.500392464678179,
+        "temporal": 2.4222693896282697,
+        "coverage": 0.9998909820338392,
+        "outside_channels": 0,
+        "mask_px": 45864,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_red": {
+        "mae": 0.5590225594449906,
+        "temporal": 0.7083069671041168,
+        "coverage": 0.3725436038246261,
+        "outside_channels": 0,
+        "mask_px": 123097,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      }
+    },
+    {
+      "clip": "C_0006",
+      "true_positive": 33293,
+      "false_positive": 39845,
+      "false_negative": 0,
+      "exact_sha256": "00a51ab705d468d16baf21e0a10473f1d484744186a76780472b31bbf1a18b64",
+      "red_sha256": "6724af4e97b4c075c5731989e251381a029a5ec37a4cdc5e742308abbdbc5fb0",
+      "B_score_exact": {
+        "mae": 42.99370237987966,
+        "temporal": 44.32854367631297,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 33293,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "B_score_red": {
+        "mae": 19.57107568341127,
+        "temporal": 21.198485929095717,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 73138,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_exact": {
+        "mae": 11.074249842309195,
+        "temporal": 17.902096730975348,
+        "coverage": 0.9989787643048088,
+        "outside_channels": 0,
+        "mask_px": 33293,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_red": {
+        "mae": 5.041086712789522,
+        "temporal": 8.380783631987162,
+        "coverage": 0.4547430884082146,
+        "outside_channels": 0,
+        "mask_px": 73138,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_exact": {
+        "mae": 12.749937424283383,
+        "temporal": 20.213323954983924,
+        "coverage": 0.9985282191451657,
+        "outside_channels": 0,
+        "mask_px": 33293,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_red": {
+        "mae": 5.803873043652638,
+        "temporal": 9.819373867047041,
+        "coverage": 0.454537996663841,
+        "outside_channels": 0,
+        "mask_px": 73138,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      }
+    },
+    {
+      "clip": "C_0007",
+      "true_positive": 26494,
+      "false_positive": 0,
+      "false_negative": 0,
+      "exact_sha256": "705a5405c534efda515a9520dc2ec16487f9e6c29fe3a1a83706a08468373904",
+      "red_sha256": "705a5405c534efda515a9520dc2ec16487f9e6c29fe3a1a83706a08468373904",
+      "B_score_exact": {
+        "mae": 37.99096650814021,
+        "temporal": 29.340659681800542,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 26494,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "B_score_red": {
+        "mae": 37.99096650814021,
+        "temporal": 29.340659681800542,
+        "coverage": 0.0,
+        "outside_channels": 0,
+        "mask_px": 26494,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_exact": {
+        "mae": 13.697289952442063,
+        "temporal": 14.30233604967016,
+        "coverage": 0.9931305201177625,
+        "outside_channels": 0,
+        "mask_px": 26494,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "exact_score_red": {
+        "mae": 13.697289952442063,
+        "temporal": 14.30233604967016,
+        "coverage": 0.9931305201177625,
+        "outside_channels": 0,
+        "mask_px": 26494,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_exact": {
+        "mae": 13.697289952442063,
+        "temporal": 14.30233604967016,
+        "coverage": 0.9931305201177625,
+        "outside_channels": 0,
+        "mask_px": 26494,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      },
+      "red_score_red": {
+        "mae": 13.697289952442063,
+        "temporal": 14.30233604967016,
+        "coverage": 0.9931305201177625,
+        "outside_channels": 0,
+        "mask_px": 26494,
+        "scored": 13,
+        "worse": 0,
+        "worse_over_one": 0
+      }
+    }
+  ],
+  "summary": {
+    "true_positive": 277238,
+    "false_positive": 311351,
+    "false_negative": 1469,
+    "precision": 0.47102137484730433,
+    "recall": 0.9947292317738701,
+    "iou": 0.4698487267353379,
+    "B_score_exact": {
+      "mae": 27.29487699712504,
+      "mae_defined": 8,
+      "temporal": 30.019554869021576,
+      "temporal_defined": 8,
+      "coverage": 0.0,
+      "coverage_defined": 8,
+      "outside_channels": 0,
+      "worse": 0,
+      "worse_over_one": 0,
+      "scored": 104,
+      "mask_px": 278707
+    },
+    "B_score_red": {
+      "mae": 15.080841183467992,
+      "mae_defined": 8,
+      "temporal": 15.787446307083744,
+      "temporal_defined": 8,
+      "coverage": 0.0,
+      "coverage_defined": 8,
+      "outside_channels": 0,
+      "worse": 0,
+      "worse_over_one": 0,
+      "scored": 104,
+      "mask_px": 588589
+    },
+    "exact_score_exact": {
+      "mae": 5.463921567650951,
+      "mae_defined": 8,
+      "temporal": 7.722510757558497,
+      "temporal_defined": 8,
+      "coverage": 0.9442657973559395,
+      "coverage_defined": 8,
+      "outside_channels": 0,
+      "worse": 0,
+      "worse_over_one": 0,
+      "scored": 104,
+      "mask_px": 278707
+    },
+    "exact_score_red": {
+      "mae": 3.3234694187945095,
+      "mae_defined": 8,
+      "temporal": 4.312282262239557,
+      "temporal_defined": 8,
+      "coverage": 0.5361222967326903,
+      "coverage_defined": 8,
+      "outside_channels": 3554,
+      "worse": 0,
+      "worse_over_one": 0,
+      "scored": 104,
+      "mask_px": 588589
+    },
+    "red_score_exact": {
+      "mae": 6.511840147853794,
+      "mae_defined": 8,
+      "temporal": 9.029119612769325,
+      "temporal_defined": 8,
+      "coverage": 0.9201814468665742,
+      "coverage_defined": 8,
+      "outside_channels": 0,
+      "worse": 0,
+      "worse_over_one": 0,
+      "scored": 104,
+      "mask_px": 278707
+    },
+    "red_score_red": {
+      "mae": 3.5216627650657975,
+      "mae_defined": 8,
+      "temporal": 4.6608779442381305,
+      "temporal_defined": 8,
+      "coverage": 0.5358186941801769,
+      "coverage_defined": 8,
+      "outside_channels": 0,
+      "worse": 0,
+      "worse_over_one": 0,
+      "scored": 104,
+      "mask_px": 588589
+    }
+  }
+}

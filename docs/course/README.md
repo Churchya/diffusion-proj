@@ -15,7 +15,7 @@ Yuyang Liu · Leon (Churchya)
 | 技术报告 | [PDF](report/report.pdf) | [LaTeX 源码与参考文献](report/) |
 | 项目演示 | [单图对照与视频回放](../../demo/README.md) | [网页和服务端](../../demo/) |
 
-[课程要求与提交清单](requirements.md) · [方法探索与复验](experiments/README.md) · [早期 V2 复核](experiments/eval.md) · [项目说明](../../README.md)
+[课程要求与提交清单](requirements.md) · [SATR 方法与复验](experiments/challengers/README.md) · [早期 V2 复核](experiments/eval.md) · [项目说明](../../README.md)
 
 ## 课堂演示
 
@@ -35,4 +35,4 @@ DEMO_PRELOAD=0 .venv/bin/python demo/server.py
 - **单图** · [CORNE-Val，218 对图像](../../examples/corne_comparison4.json)。只圈物体时，OSOR + Alpha 相比原版 OSOR，全图 PSNR 从 28.22 提至 33.17 dB，物体区却只从 22.83 提至 22.88 dB。这两项要分开看，不能把全图的提升都归因于物体擦得更干净。
 - **视频** · [PROVE-M，80 段视频](../../examples/prove_m_summary.json)。相比逐帧 OSOR，Video-OSOR 的擦除区平均对齐误差降低 41.1%。它衡量对齐后相邻帧的差异，不能直接换算成肉眼看到的闪烁。与全图融合相比，Video-OSOR 的对齐误差相近，背景改动更小，但时序感知误差（tLPIPS）更高。
 
-上述两组数字来自仓库中的历史评测。**SATR-G 是单独的探索性后处理**：九段压缩存档中，估计遮罩内的 RGB 平均绝对误差从 9.703 降至 8.489（12.51%）。另有按素材来源隔离的 24 段合成确认，已知遮罩内的误差为 V2 7.559、SATR-G 3.404。两组都不能替代在原始视频上重跑模型；移动阴影和缺失遮罩仍会造成错误，默认 Video-OSOR 不变。见[复现记录](experiments/README.md)。
+上述两组数字来自仓库中的历史评测。**SATR-G 是单独的探索性后处理**：九段压缩存档中，估计遮罩内的 RGB 平均绝对误差从 9.703 降至 8.489（12.51%）。另有按素材来源隔离的 24 段合成确认，已知遮罩内的误差为 V2 7.559、SATR-G 3.404。两组都不能替代在原始视频上重跑模型；移动阴影和缺失遮罩仍会造成错误，默认 Video-OSOR 不变。见[复现记录](experiments/challengers/README.md)。

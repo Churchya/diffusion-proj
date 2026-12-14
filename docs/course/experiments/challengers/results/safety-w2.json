@@ -1,0 +1,201 @@
+{
+  "scope": "Exploratory stress on procedural scenes. Includes designed failures; not confirmation.",
+  "method_sha256": {
+    "w2": "6f0305d557b8f7a86aa5eb05514af703e20899cb318364e39979aa66467e1242"
+  },
+  "frames_per_seed": 13,
+  "rows": [
+    {
+      "kind": "natural_red",
+      "seed": 1047,
+      "B": 11.998259544000527,
+      "w2": {
+        "mae": 5.459924500219057,
+        "temporal": 4.169314724119166,
+        "max_increase": -0.8613202084539664,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "natural_red",
+      "seed": 1145,
+      "B": 11.942642777827796,
+      "w2": {
+        "mae": 5.443816211998439,
+        "temporal": 4.175945728412096,
+        "max_increase": -0.8459310744280336,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "moving_light",
+      "seed": 1047,
+      "B": 2.825802844463081,
+      "w2": {
+        "mae": 5.049236467833805,
+        "temporal": 7.051364456472711,
+        "max_increase": 4.283995736257043,
+        "worse_over_one": 11,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "moving_light",
+      "seed": 1145,
+      "B": 2.811522288616324,
+      "w2": {
+        "mae": 5.0164587482964675,
+        "temporal": 7.024639152007217,
+        "max_increase": 4.411451195370794,
+        "worse_over_one": 11,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "unmarked",
+      "seed": 1047,
+      "B": 2.8670254277760305,
+      "w2": {
+        "mae": 2.5790031566318388,
+        "temporal": 2.8081303563373927,
+        "max_increase": 0.24546977310796406,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "unmarked",
+      "seed": 1145,
+      "B": 2.855458876425435,
+      "w2": {
+        "mae": 2.546423454589929,
+        "temporal": 2.7397007968726506,
+        "max_increase": 0.19415258108725444,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "clean_ghost",
+      "seed": 1047,
+      "B": 21.945428707877603,
+      "w2": {
+        "mae": 3.690230748622614,
+        "temporal": 3.69985716433619,
+        "max_increase": -10.183340947160042,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "clean_ghost",
+      "seed": 1145,
+      "B": 21.847421695728645,
+      "w2": {
+        "mae": 3.705850834585503,
+        "temporal": 3.7218839272289883,
+        "max_increase": -9.943809958885335,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "combined",
+      "seed": 1047,
+      "B": 15.062305444003517,
+      "w2": {
+        "mae": 11.888205055089545,
+        "temporal": 6.804775677200903,
+        "max_increase": -0.10336421257922965,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "combined",
+      "seed": 1145,
+      "B": 14.984211110054822,
+      "w2": {
+        "mae": 11.703282948315746,
+        "temporal": 6.847040421503252,
+        "max_increase": -0.10636883393165802,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "blur",
+      "seed": 1047,
+      "B": 20.401521240288407,
+      "w2": {
+        "mae": 2.091169584512702,
+        "temporal": 3.1326868140129305,
+        "max_increase": -8.337140246687985,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "blur",
+      "seed": 1145,
+      "B": 20.38825406809472,
+      "w2": {
+        "mae": 2.1085485317585118,
+        "temporal": 3.1485302961960606,
+        "max_increase": -8.527942744023147,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "perfect",
+      "seed": 1047,
+      "B": 0.0,
+      "w2": {
+        "mae": 0.6299070806021754,
+        "temporal": 0.47861616417143865,
+        "max_increase": 1.1676569009082838,
+        "worse_over_one": 2,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "perfect",
+      "seed": 1145,
+      "B": 0.0,
+      "w2": {
+        "mae": 0.6402516629445525,
+        "temporal": 0.49134024886721717,
+        "max_increase": 1.1744535519125683,
+        "worse_over_one": 2,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "permanent",
+      "seed": 1047,
+      "B": 66.10897143057947,
+      "w2": {
+        "mae": 66.10897143057947,
+        "temporal": 49.89590629917263,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "permanent",
+      "seed": 1145,
+      "B": 66.00541167375339,
+      "w2": {
+        "mae": 66.00541167375339,
+        "temporal": 49.88154154611441,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    }
+  ]
+}

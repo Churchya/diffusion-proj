@@ -49,7 +49,7 @@ python -m pip install fastapi uvicorn python-multipart Pillow
 DEMO_PRELOAD=0 python demo/server.py
 ```
 
-打开 [本地展示页](http://127.0.0.1:7860)。现场推理与端口转发见 [展示说明](demo/README.md)；主分支的扩展结果见 [四种图像方法对照](examples/corne_comparison4.json) 和 [视频评测](examples/prove_m_summary.json)。
+打开 [本地展示页](http://127.0.0.1:7860)，或直接看 [跨帧回填](http://127.0.0.1:7860/#recovery) 的成功与失败例。SATR-G 只在独立后处理实验中评估，不会改变上传推理。其[方法与复现实验](docs/course/experiments/challengers/README.md)可在 CPU 上运行。现场推理与端口转发见 [展示说明](demo/README.md)；主分支的扩展结果见 [四种图像方法对照](examples/corne_comparison4.json) 和 [视频评测](examples/prove_m_summary.json)。
 
 ## 评测记录
 

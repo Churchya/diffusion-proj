@@ -1,0 +1,386 @@
+[
+  {
+    "kind": "natural_red",
+    "seed": 1047,
+    "B": {
+      "mae": 11.998259544000527,
+      "temporal": 4.273267266024388,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 21.946477035794576,
+      "false_positive_mae": 1.4244911603030754,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 4.570461460902757,
+      "temporal": 4.260452354126907,
+      "coverage": 0.4087610954069966,
+      "outside_channels": 0,
+      "occ_mae": 7.513505957996995,
+      "false_positive_mae": 1.4423562620710146,
+      "peak_regression": -3.168886315383131,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "natural_red",
+    "seed": 1145,
+    "B": {
+      "mae": 11.942642777827796,
+      "temporal": 4.26864436012418,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 21.847340159112882,
+      "false_positive_mae": 1.412784506030661,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 4.600972359773116,
+      "temporal": 4.286719558468437,
+      "coverage": 0.40840911137120733,
+      "outside_channels": 0,
+      "occ_mae": 7.582614063901411,
+      "false_positive_mae": 1.4311365381281422,
+      "peak_regression": -3.0545419442031085,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "moving_light",
+    "seed": 1047,
+    "B": {
+      "mae": 2.825802844463081,
+      "temporal": 2.3052924372274846,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 2.825802844463081,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 2.8232519131984484,
+      "temporal": 2.3057247030521726,
+      "coverage": 0.03347660481531956,
+      "outside_channels": 0,
+      "occ_mae": 2.8232519131984484,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "moving_light",
+    "seed": 1145,
+    "B": {
+      "mae": 2.811522288616324,
+      "temporal": 2.289993985866787,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 2.811522288616324,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 2.8055468194895807,
+      "temporal": 2.2913095775071417,
+      "coverage": 0.03078589649509033,
+      "outside_channels": 0,
+      "occ_mae": 2.8055468194895807,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "unmarked",
+    "seed": 1047,
+    "B": {
+      "mae": 2.8670254277760305,
+      "temporal": 2.300988573146895,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 2.8670254277760305,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 2.9579038100895736,
+      "temporal": 2.418790407457525,
+      "coverage": 0.21567599678512772,
+      "outside_channels": 0,
+      "occ_mae": 2.9579038100895736,
+      "false_positive_mae": null,
+      "peak_regression": 1.5868417081635733,
+      "frames_worse_one": 1
+    }
+  },
+  {
+    "kind": "unmarked",
+    "seed": 1145,
+    "B": {
+      "mae": 2.855458876425435,
+      "temporal": 2.2857840926176514,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 2.855458876425435,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 2.8915795972091183,
+      "temporal": 2.375225529995489,
+      "coverage": 0.12471607785581997,
+      "outside_channels": 0,
+      "occ_mae": 2.8915795972091183,
+      "false_positive_mae": null,
+      "peak_regression": 0.8091142296665158,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "clean_ghost",
+    "seed": 1047,
+    "B": {
+      "mae": 21.945428707877603,
+      "temporal": 3.581792211697489,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 21.945428707877603,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 4.882424200067559,
+      "temporal": 4.179070816418584,
+      "coverage": 0.8023552433867981,
+      "outside_channels": 0,
+      "occ_mae": 4.882424200067559,
+      "false_positive_mae": null,
+      "peak_regression": -8.50723313537384,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "clean_ghost",
+    "seed": 1145,
+    "B": {
+      "mae": 21.847421695728645,
+      "temporal": 3.5816794466997446,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 21.847421695728645,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 4.896017518724301,
+      "temporal": 4.25095850248083,
+      "coverage": 0.8027046860257888,
+      "outside_channels": 0,
+      "occ_mae": 4.896017518724301,
+      "false_positive_mae": null,
+      "peak_regression": -8.235724074920055,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "combined",
+    "seed": 1047,
+    "B": {
+      "mae": 15.062305444003517,
+      "temporal": 4.355118980436418,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 21.468218191983787,
+      "false_positive_mae": 1.448908361800089,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 15.02397642753606,
+      "temporal": 4.356894281414597,
+      "coverage": 0.02815863888030796,
+      "outside_channels": 0,
+      "occ_mae": 21.411794853874735,
+      "false_positive_mae": 1.4490321303034803,
+      "peak_regression": 0.028137726767863754,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "combined",
+    "seed": 1145,
+    "B": {
+      "mae": 14.984211110054822,
+      "temporal": 4.337896482376601,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 21.36222059148991,
+      "false_positive_mae": 1.4230626346682518,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 14.966663497797636,
+      "temporal": 4.3381081748579895,
+      "coverage": 0.03008841144595494,
+      "outside_channels": 0,
+      "occ_mae": 21.336408428556453,
+      "false_positive_mae": 1.4230874012432821,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "blur",
+    "seed": 1047,
+    "B": {
+      "mae": 20.401521240288407,
+      "temporal": 7.551439633137874,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 20.401521240288407,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 2.988037413658548,
+      "temporal": 3.7581378740039093,
+      "coverage": 0.9205017996295908,
+      "outside_channels": 0,
+      "occ_mae": 2.988037413658548,
+      "false_positive_mae": null,
+      "peak_regression": -6.487284909395462,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "blur",
+    "seed": 1145,
+    "B": {
+      "mae": 20.38825406809472,
+      "temporal": 7.610509697789806,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 20.38825406809472,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 3.001176456884602,
+      "temporal": 3.8017967222973987,
+      "coverage": 0.9268616556592235,
+      "outside_channels": 0,
+      "occ_mae": 3.001176456884602,
+      "false_positive_mae": null,
+      "peak_regression": -6.673214557636668,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "perfect",
+    "seed": 1047,
+    "B": {
+      "mae": 0.0,
+      "temporal": 0.0,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 0.0,
+      "false_positive_mae": 0.0,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 0.4186835218132488,
+      "temporal": 0.6738342187368244,
+      "coverage": 0.1212994309587265,
+      "outside_channels": 0,
+      "occ_mae": 0.7948072823845965,
+      "false_positive_mae": 0.01877515635643074,
+      "peak_regression": 1.6286144862013752,
+      "frames_worse_one": 1
+    }
+  },
+  {
+    "kind": "perfect",
+    "seed": 1145,
+    "B": {
+      "mae": 0.0,
+      "temporal": 0.0,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 0.0,
+      "false_positive_mae": 0.0,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 0.4287575342794707,
+      "temporal": 0.6883869632219335,
+      "coverage": 0.12167711259995677,
+      "outside_channels": 0,
+      "occ_mae": 0.8141780526726538,
+      "false_positive_mae": 0.018842680343405062,
+      "peak_regression": 1.6608269756051615,
+      "frames_worse_one": 1
+    }
+  },
+  {
+    "kind": "permanent",
+    "seed": 1047,
+    "B": {
+      "mae": 66.10897143057947,
+      "temporal": 49.89590629917263,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 66.10897143057947,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 66.10897143057947,
+      "temporal": 49.89590629917263,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 66.10897143057947,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "permanent",
+    "seed": 1145,
+    "B": {
+      "mae": 66.00541167375339,
+      "temporal": 49.88154154611441,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 66.00541167375339,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "witness_residual": {
+      "mae": 66.00541167375339,
+      "temporal": 49.88154154611441,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 66.00541167375339,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    }
+  }
+]

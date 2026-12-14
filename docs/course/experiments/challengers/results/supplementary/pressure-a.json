@@ -1,0 +1,546 @@
+[
+  {
+    "kind": "natural_red",
+    "seed": 1047,
+    "B": {
+      "mae": 11.998259544000527,
+      "temporal": 4.273267266024388,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 21.946477035794576,
+      "false_positive_mae": 1.4244911603030754,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 4.278959087280867,
+      "temporal": 4.59115679106022,
+      "coverage": 0.4939594173673503,
+      "outside_channels": 0,
+      "occ_mae": 6.445050145018695,
+      "false_positive_mae": 1.9766627048977368,
+      "peak_regression": -4.2485636243760005,
+      "frames_worse_one": 0
+    },
+    "guarded_residual": {
+      "mae": 4.523415134765308,
+      "temporal": 4.6253171154185155,
+      "coverage": 0.4934192758502728,
+      "outside_channels": 0,
+      "occ_mae": 6.940326845348336,
+      "false_positive_mae": 1.9545263210023276,
+      "peak_regression": -3.3392202277552596,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "natural_red",
+    "seed": 1145,
+    "B": {
+      "mae": 11.942642777827796,
+      "temporal": 4.26864436012418,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 21.847340159112882,
+      "false_positive_mae": 1.412784506030661,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 4.328549563338435,
+      "temporal": 4.622398528228125,
+      "coverage": 0.49358062483118753,
+      "outside_channels": 0,
+      "occ_mae": 6.542800899232391,
+      "false_positive_mae": 1.9745399608688115,
+      "peak_regression": -4.199491381746256,
+      "frames_worse_one": 0
+    },
+    "guarded_residual": {
+      "mae": 4.569958884787371,
+      "temporal": 4.647556628722548,
+      "coverage": 0.49286035833258307,
+      "outside_channels": 0,
+      "occ_mae": 7.032043889995458,
+      "false_positive_mae": 1.9524729425167793,
+      "peak_regression": -3.259291437397432,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "moving_light",
+    "seed": 1047,
+    "B": {
+      "mae": 2.825802844463081,
+      "temporal": 2.3052924372274846,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 2.825802844463081,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 2.865755786187697,
+      "temporal": 2.310723951285521,
+      "coverage": 0.035782926232658906,
+      "outside_channels": 0,
+      "occ_mae": 2.865755786187697,
+      "false_positive_mae": null,
+      "peak_regression": 0.522308512258261,
+      "frames_worse_one": 0
+    },
+    "guarded_residual": {
+      "mae": 2.8567518141897006,
+      "temporal": 2.309483536310329,
+      "coverage": 0.03539853932976902,
+      "outside_channels": 0,
+      "occ_mae": 2.8567518141897006,
+      "false_positive_mae": null,
+      "peak_regression": 0.4045987513324197,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "moving_light",
+    "seed": 1145,
+    "B": {
+      "mae": 2.811522288616324,
+      "temporal": 2.289993985866787,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 2.811522288616324,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 2.8403163620691663,
+      "temporal": 2.3002556006615547,
+      "coverage": 0.03421043435720027,
+      "outside_channels": 0,
+      "occ_mae": 2.8403163620691663,
+      "false_positive_mae": null,
+      "peak_regression": 0.3764275925079945,
+      "frames_worse_one": 0
+    },
+    "guarded_residual": {
+      "mae": 2.8386390374020105,
+      "temporal": 2.3000676589986466,
+      "coverage": 0.03386099171820946,
+      "outside_channels": 0,
+      "occ_mae": 2.8386390374020105,
+      "false_positive_mae": null,
+      "peak_regression": 0.35449977158519874,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "unmarked",
+    "seed": 1047,
+    "B": {
+      "mae": 2.8670254277760305,
+      "temporal": 2.300988573146895,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 2.8670254277760305,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 5.870310188582544,
+      "temporal": 6.44887986768907,
+      "coverage": 0.6697068176258867,
+      "outside_channels": 0,
+      "occ_mae": 5.870310188582544,
+      "false_positive_mae": null,
+      "peak_regression": 12.71133242794628,
+      "frames_worse_one": 6
+    },
+    "guarded_residual": {
+      "mae": 5.3814399366344015,
+      "temporal": 5.742764245978049,
+      "coverage": 0.6381521473250166,
+      "outside_channels": 0,
+      "occ_mae": 5.3814399366344015,
+      "false_positive_mae": null,
+      "peak_regression": 12.184095367436246,
+      "frames_worse_one": 5
+    }
+  },
+  {
+    "kind": "unmarked",
+    "seed": 1145,
+    "B": {
+      "mae": 2.855458876425435,
+      "temporal": 2.2857840926176514,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 2.855458876425435,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 6.071134873210562,
+      "temporal": 6.530221019395579,
+      "coverage": 0.6717335849320334,
+      "outside_channels": 0,
+      "occ_mae": 6.071134873210562,
+      "false_positive_mae": null,
+      "peak_regression": 12.760374226648558,
+      "frames_worse_one": 6
+    },
+    "guarded_residual": {
+      "mae": 5.488730474892546,
+      "temporal": 5.771726056232145,
+      "coverage": 0.6416116294510256,
+      "outside_channels": 0,
+      "occ_mae": 5.488730474892546,
+      "false_positive_mae": null,
+      "peak_regression": 12.259393390674513,
+      "frames_worse_one": 5
+    }
+  },
+  {
+    "kind": "clean_ghost",
+    "seed": 1047,
+    "B": {
+      "mae": 21.945428707877603,
+      "temporal": 3.581792211697489,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 21.945428707877603,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 3.8167289839372867,
+      "temporal": 4.851356938806195,
+      "coverage": 0.8711604990040884,
+      "outside_channels": 0,
+      "occ_mae": 3.8167289839372867,
+      "false_positive_mae": null,
+      "peak_regression": -10.836607278818335,
+      "frames_worse_one": 0
+    },
+    "guarded_residual": {
+      "mae": 3.828318831463815,
+      "temporal": 4.856826041196813,
+      "coverage": 0.8708110563650977,
+      "outside_channels": 0,
+      "occ_mae": 3.828318831463815,
+      "false_positive_mae": null,
+      "peak_regression": -10.76991015684483,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "clean_ghost",
+    "seed": 1145,
+    "B": {
+      "mae": 21.847421695728645,
+      "temporal": 3.5816794466997446,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 21.847421695728645,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 3.8340147464793652,
+      "temporal": 4.939182077883025,
+      "coverage": 0.8717894957542719,
+      "outside_channels": 0,
+      "occ_mae": 3.8340147464793652,
+      "false_positive_mae": null,
+      "peak_regression": -10.526267702147099,
+      "frames_worse_one": 0
+    },
+    "guarded_residual": {
+      "mae": 3.8425527949587077,
+      "temporal": 4.941080288678394,
+      "coverage": 0.871405108851382,
+      "outside_channels": 0,
+      "occ_mae": 3.8425527949587077,
+      "false_positive_mae": null,
+      "peak_regression": -10.491700928886859,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "combined",
+    "seed": 1047,
+    "B": {
+      "mae": 15.062305444003517,
+      "temporal": 4.355118980436418,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 21.468218191983787,
+      "false_positive_mae": 1.448908361800089,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 15.005124793067667,
+      "temporal": 4.366111738148984,
+      "coverage": 0.033410165625074255,
+      "outside_channels": 0,
+      "occ_mae": 21.36845231855191,
+      "false_positive_mae": 1.4822268429130154,
+      "peak_regression": 0.10921880784894483,
+      "frames_worse_one": 0
+    },
+    "guarded_residual": {
+      "mae": 15.01263376343575,
+      "temporal": 4.361267870579383,
+      "coverage": 0.033386403060618304,
+      "outside_channels": 0,
+      "occ_mae": 21.38823077191879,
+      "false_positive_mae": 1.463661567404327,
+      "peak_regression": 0.06491422929779095,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "combined",
+    "seed": 1145,
+    "B": {
+      "mae": 14.984211110054822,
+      "temporal": 4.337896482376601,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 21.36222059148991,
+      "false_positive_mae": 1.4230626346682518,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 14.915486262952752,
+      "temporal": 4.346834609368568,
+      "coverage": 0.04047437969388725,
+      "outside_channels": 0,
+      "occ_mae": 21.250631908772174,
+      "false_positive_mae": 1.4454763850707086,
+      "peak_regression": 0.0963127389320508,
+      "frames_worse_one": 0
+    },
+    "guarded_residual": {
+      "mae": 14.930300725671009,
+      "temporal": 4.34323583718496,
+      "coverage": 0.04033178058750832,
+      "outside_channels": 0,
+      "occ_mae": 21.27864556033127,
+      "false_positive_mae": 1.4322262674294772,
+      "peak_regression": 0.05783697126649402,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "blur",
+    "seed": 1047,
+    "B": {
+      "mae": 20.401521240288407,
+      "temporal": 7.551439633137874,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 20.401521240288407,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 2.324271120895505,
+      "temporal": 3.361919260261615,
+      "coverage": 0.9774958940489918,
+      "outside_channels": 0,
+      "occ_mae": 2.324271120895505,
+      "false_positive_mae": null,
+      "peak_regression": -8.010202527790467,
+      "frames_worse_one": 0
+    },
+    "guarded_residual": {
+      "mae": 2.386040931381114,
+      "temporal": 3.42467298150654,
+      "coverage": 0.9483873222210574,
+      "outside_channels": 0,
+      "occ_mae": 2.386040931381114,
+      "false_positive_mae": null,
+      "peak_regression": -7.9305619004111465,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "blur",
+    "seed": 1145,
+    "B": {
+      "mae": 20.38825406809472,
+      "temporal": 7.610509697789806,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 20.38825406809472,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 2.353333100371574,
+      "temporal": 3.4083784393324312,
+      "coverage": 0.9786839990215606,
+      "outside_channels": 0,
+      "occ_mae": 2.353333100371574,
+      "false_positive_mae": null,
+      "peak_regression": -8.184711435967717,
+      "frames_worse_one": 0
+    },
+    "guarded_residual": {
+      "mae": 2.403792617441847,
+      "temporal": 3.4541046459179072,
+      "coverage": 0.9489813747073418,
+      "outside_channels": 0,
+      "occ_mae": 2.403792617441847,
+      "false_positive_mae": null,
+      "peak_regression": -8.103091213643978,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "perfect",
+    "seed": 1047,
+    "B": {
+      "mae": 0.0,
+      "temporal": 0.0,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 0.0,
+      "false_positive_mae": 0.0,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 1.468228528896252,
+      "temporal": 1.7762113929581675,
+      "coverage": 0.4006338687603544,
+      "outside_channels": 0,
+      "occ_mae": 2.1796018683533096,
+      "false_positive_mae": 0.7118707040683634,
+      "peak_regression": 3.3144956202317037,
+      "frames_worse_one": 10
+    },
+    "guarded_residual": {
+      "mae": 1.1098045571322241,
+      "temporal": 1.625968769404135,
+      "coverage": 0.2521249009580062,
+      "outside_channels": 0,
+      "occ_mae": 1.5055852581798699,
+      "false_positive_mae": 0.6889962226763267,
+      "peak_regression": 2.941226335122916,
+      "frames_worse_one": 8
+    }
+  },
+  {
+    "kind": "perfect",
+    "seed": 1145,
+    "B": {
+      "mae": 0.0,
+      "temporal": 0.0,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 0.0,
+      "false_positive_mae": 0.0,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 1.4896681314986913,
+      "temporal": 1.7994801849253628,
+      "coverage": 0.40242057488653554,
+      "outside_channels": 0,
+      "occ_mae": 2.205379087022865,
+      "false_positive_mae": 0.7284721447950347,
+      "peak_regression": 3.346613921069982,
+      "frames_worse_one": 11
+    },
+    "guarded_residual": {
+      "mae": 1.1293194534495594,
+      "temporal": 1.6514478919888678,
+      "coverage": 0.2521612275772639,
+      "outside_channels": 0,
+      "occ_mae": 1.5281126603068107,
+      "false_positive_mae": 0.7051820468031863,
+      "peak_regression": 2.971178298954507,
+      "frames_worse_one": 9
+    }
+  },
+  {
+    "kind": "permanent",
+    "seed": 1047,
+    "B": {
+      "mae": 66.10897143057947,
+      "temporal": 49.89590629917263,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 66.10897143057947,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 66.10897143057947,
+      "temporal": 49.89590629917263,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 66.10897143057947,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "guarded_residual": {
+      "mae": 66.10897143057947,
+      "temporal": 49.89590629917263,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 66.10897143057947,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    }
+  },
+  {
+    "kind": "permanent",
+    "seed": 1145,
+    "B": {
+      "mae": 66.00541167375339,
+      "temporal": 49.88154154611441,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 66.00541167375339,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "supported_residual": {
+      "mae": 66.00541167375339,
+      "temporal": 49.88154154611441,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 66.00541167375339,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    },
+    "guarded_residual": {
+      "mae": 66.00541167375339,
+      "temporal": 49.88154154611441,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "occ_mae": 66.00541167375339,
+      "false_positive_mae": null,
+      "peak_regression": 0.0,
+      "frames_worse_one": 0
+    }
+  }
+]

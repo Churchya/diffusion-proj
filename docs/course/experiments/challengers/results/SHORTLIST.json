@@ -1,0 +1,840 @@
+{
+  "scope": "One-shot synthetic control transfer after exploratory screening; no raw model rerun.",
+  "locked_utc": "2026-12-14T18:20:50.220715+00:00",
+  "eligibility": [
+    {
+      "label": "guard",
+      "sha256": "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d",
+      "archive_checks": {
+        "mean_gain_vs_B_5pct": true,
+        "better_than_V1": true,
+        "five_clips_at_least_1pct": true,
+        "mean_temporal_not_worse_than_B_or_V1": true,
+        "no_clip_regresses_over_5pct": true,
+        "per_clip_over_one_at_most_10pct": true,
+        "unchanged_outside": true,
+        "mean_gain_vs_V2_2pct": true,
+        "mean_temporal_not_worse_than_V2": true,
+        "projection_not_worse_than_V2": true
+      },
+      "archive_mae": 8.489328453150637,
+      "validation": {
+        "mae": 5.463921567650951,
+        "temporal": 7.722510757558497,
+        "fg_projection": 0.041896811082660565,
+        "outside_channels": 0
+      },
+      "validation_screen": true,
+      "passed_archive": true
+    },
+    {
+      "label": "w2",
+      "sha256": "6f0305d557b8f7a86aa5eb05514af703e20899cb318364e39979aa66467e1242",
+      "archive_checks": {
+        "mean_gain_vs_B_5pct": true,
+        "better_than_V1": true,
+        "five_clips_at_least_1pct": true,
+        "mean_temporal_not_worse_than_B_or_V1": true,
+        "no_clip_regresses_over_5pct": true,
+        "per_clip_over_one_at_most_10pct": true,
+        "unchanged_outside": true,
+        "mean_gain_vs_V2_2pct": true,
+        "mean_temporal_not_worse_than_V2": true,
+        "projection_not_worse_than_V2": true
+      },
+      "archive_mae": 8.49142765437834,
+      "validation": {
+        "mae": 5.803078389526535,
+        "temporal": 7.843371098882143,
+        "fg_projection": 0.04472209120096385,
+        "outside_channels": 0
+      },
+      "validation_screen": true,
+      "passed_archive": true
+    },
+    {
+      "label": "witness",
+      "sha256": "29044a85190179826a2301e3d909e972631ad7f9e17a2eb41b1cc8937bfb8494",
+      "archive_checks": {
+        "mean_gain_vs_B_5pct": true,
+        "better_than_V1": true,
+        "five_clips_at_least_1pct": true,
+        "mean_temporal_not_worse_than_B_or_V1": true,
+        "no_clip_regresses_over_5pct": true,
+        "per_clip_over_one_at_most_10pct": true,
+        "unchanged_outside": true,
+        "mean_gain_vs_V2_2pct": true,
+        "mean_temporal_not_worse_than_V2": true,
+        "projection_not_worse_than_V2": true
+      },
+      "archive_mae": 8.62781691761231,
+      "validation": {
+        "mae": 8.749078408492391,
+        "temporal": 11.907667098376791,
+        "fg_projection": 0.06838500698183811,
+        "outside_channels": 0
+      },
+      "validation_screen": true,
+      "passed_archive": true
+    },
+    {
+      "label": "illum",
+      "sha256": "464b0f264db5884b95d3dc5433d4e15bd646782ba763c3f5dfd60f59521266b5",
+      "archive_checks": {
+        "mean_gain_vs_B_5pct": true,
+        "better_than_V1": true,
+        "five_clips_at_least_1pct": true,
+        "mean_temporal_not_worse_than_B_or_V1": true,
+        "no_clip_regresses_over_5pct": true,
+        "per_clip_over_one_at_most_10pct": true,
+        "unchanged_outside": true,
+        "mean_gain_vs_V2_2pct": true,
+        "mean_temporal_not_worse_than_V2": true,
+        "projection_not_worse_than_V2": true
+      },
+      "archive_mae": 8.759425840911419,
+      "validation": {
+        "mae": 5.232777272791498,
+        "temporal": 7.620039963177328,
+        "fg_projection": 0.04004188140259944,
+        "outside_channels": 0
+      },
+      "validation_screen": true,
+      "passed_archive": true
+    },
+    {
+      "label": "held",
+      "sha256": "8040341a4a641da8e7038a944e49e41be18cba7f1c39c98781dcfd66c442c767",
+      "archive_checks": {
+        "mean_gain_vs_B_5pct": true,
+        "better_than_V1": true,
+        "five_clips_at_least_1pct": true,
+        "mean_temporal_not_worse_than_B_or_V1": true,
+        "no_clip_regresses_over_5pct": true,
+        "per_clip_over_one_at_most_10pct": true,
+        "unchanged_outside": true,
+        "mean_gain_vs_V2_2pct": true,
+        "mean_temporal_not_worse_than_V2": true,
+        "projection_not_worse_than_V2": true
+      },
+      "archive_mae": 8.891510306555254,
+      "validation": {
+        "mae": 8.086697474466703,
+        "temporal": 10.819659504957052,
+        "fg_projection": 0.06079918817199968,
+        "outside_channels": 0
+      },
+      "validation_screen": true,
+      "passed_archive": true
+    },
+    {
+      "label": "cascade",
+      "sha256": "5c43062363d3de20888ecf29b4ec2d53b5f760f7c5571e0c7426b82f6ce16d2a",
+      "archive_checks": {
+        "mean_gain_vs_B_5pct": true,
+        "better_than_V1": true,
+        "five_clips_at_least_1pct": true,
+        "mean_temporal_not_worse_than_B_or_V1": true,
+        "no_clip_regresses_over_5pct": true,
+        "per_clip_over_one_at_most_10pct": false,
+        "unchanged_outside": true,
+        "mean_gain_vs_V2_2pct": true,
+        "mean_temporal_not_worse_than_V2": true,
+        "projection_not_worse_than_V2": true
+      },
+      "archive_mae": 7.890104032214357,
+      "validation": {
+        "mae": 4.467382902894187,
+        "temporal": 6.144306121659282,
+        "fg_projection": 0.03400771008937395,
+        "outside_channels": 0
+      },
+      "validation_screen": true,
+      "passed_archive": false
+    },
+    {
+      "label": "donors",
+      "sha256": "f19583ca941fea4357e9e0071920521da5012d7e375e1cf6f39e8623509bf3e3",
+      "archive_checks": {
+        "mean_gain_vs_B_5pct": true,
+        "better_than_V1": true,
+        "five_clips_at_least_1pct": true,
+        "mean_temporal_not_worse_than_B_or_V1": true,
+        "no_clip_regresses_over_5pct": false,
+        "per_clip_over_one_at_most_10pct": false,
+        "unchanged_outside": true,
+        "mean_gain_vs_V2_2pct": true,
+        "mean_temporal_not_worse_than_V2": true,
+        "projection_not_worse_than_V2": true
+      },
+      "archive_mae": 8.225857992525066,
+      "validation": {
+        "mae": 5.131132407087003,
+        "temporal": 6.799445509685417,
+        "fg_projection": 0.03961634290404454,
+        "outside_channels": 0
+      },
+      "validation_screen": true,
+      "passed_archive": false
+    },
+    {
+      "label": "res",
+      "sha256": "ae249151b247b0d036d0b8513fe1b8f82f612911e5920c3c435191548ea592c7",
+      "archive_checks": {
+        "mean_gain_vs_B_5pct": true,
+        "better_than_V1": true,
+        "five_clips_at_least_1pct": true,
+        "mean_temporal_not_worse_than_B_or_V1": true,
+        "no_clip_regresses_over_5pct": true,
+        "per_clip_over_one_at_most_10pct": false,
+        "unchanged_outside": true,
+        "mean_gain_vs_V2_2pct": true,
+        "mean_temporal_not_worse_than_V2": true,
+        "projection_not_worse_than_V2": true
+      },
+      "archive_mae": 8.47794146956314,
+      "validation": {
+        "mae": 5.022462587456403,
+        "temporal": 7.374373242182731,
+        "fg_projection": 0.03891147617091671,
+        "outside_channels": 0
+      },
+      "validation_screen": true,
+      "passed_archive": false
+    },
+    {
+      "label": "atlas2",
+      "sha256": "bbed9b8fc2bd9ba14fc1f49f900afad5aca24851c224de896c943b3847998e98",
+      "archive_checks": {
+        "mean_gain_vs_B_5pct": true,
+        "better_than_V1": true,
+        "five_clips_at_least_1pct": true,
+        "mean_temporal_not_worse_than_B_or_V1": true,
+        "no_clip_regresses_over_5pct": true,
+        "per_clip_over_one_at_most_10pct": false,
+        "unchanged_outside": true,
+        "mean_gain_vs_V2_2pct": true,
+        "mean_temporal_not_worse_than_V2": true,
+        "projection_not_worse_than_V2": false
+      },
+      "archive_mae": 8.732339389712331,
+      "validation": {
+        "mae": 5.299955781766384,
+        "temporal": 7.004015523798783,
+        "fg_projection": 0.04106509082401357,
+        "outside_channels": 0
+      },
+      "validation_screen": true,
+      "passed_archive": false
+    },
+    {
+      "label": "consensus",
+      "sha256": "113acb8ffa8ffe200f51804a0959d8e481e13ea32d5af2f5e4769c8f962fb971",
+      "archive_checks": {
+        "mean_gain_vs_B_5pct": true,
+        "better_than_V1": true,
+        "five_clips_at_least_1pct": true,
+        "mean_temporal_not_worse_than_B_or_V1": true,
+        "no_clip_regresses_over_5pct": true,
+        "per_clip_over_one_at_most_10pct": false,
+        "unchanged_outside": true,
+        "mean_gain_vs_V2_2pct": true,
+        "mean_temporal_not_worse_than_V2": true,
+        "projection_not_worse_than_V2": true
+      },
+      "archive_mae": 8.780071759184276,
+      "validation": {
+        "mae": 10.506284984568918,
+        "temporal": 13.509625877752306,
+        "fg_projection": 0.08492362641583787,
+        "outside_channels": 0
+      },
+      "validation_screen": true,
+      "passed_archive": false
+    },
+    {
+      "label": "photo",
+      "sha256": "e7e723b7a64097547cd117fe88c4daefe2fc1088d88f4d0246c18e4f4be635a6",
+      "archive_checks": {
+        "mean_gain_vs_B_5pct": true,
+        "better_than_V1": true,
+        "five_clips_at_least_1pct": true,
+        "mean_temporal_not_worse_than_B_or_V1": true,
+        "no_clip_regresses_over_5pct": false,
+        "per_clip_over_one_at_most_10pct": true,
+        "unchanged_outside": true,
+        "mean_gain_vs_V2_2pct": true,
+        "mean_temporal_not_worse_than_V2": true,
+        "projection_not_worse_than_V2": true
+      },
+      "archive_mae": 8.934268456390392,
+      "validation": {
+        "mae": 8.086697474466703,
+        "temporal": 10.819659504957052,
+        "fg_projection": 0.06079918817199968,
+        "outside_channels": 0
+      },
+      "validation_screen": true,
+      "passed_archive": false
+    },
+    {
+      "label": "base",
+      "sha256": "71117dae85846d6d4e1d641fc9dc8399a1efe16b1c676cc267a18caf8fd9432c",
+      "archive_checks": {
+        "mean_gain_vs_B_5pct": true,
+        "better_than_V1": true,
+        "five_clips_at_least_1pct": true,
+        "mean_temporal_not_worse_than_B_or_V1": true,
+        "no_clip_regresses_over_5pct": true,
+        "per_clip_over_one_at_most_10pct": false,
+        "unchanged_outside": true,
+        "mean_gain_vs_V2_2pct": true,
+        "mean_temporal_not_worse_than_V2": true,
+        "projection_not_worse_than_V2": true
+      },
+      "archive_mae": 8.980345297421577,
+      "validation": {
+        "mae": 7.990124647132477,
+        "temporal": 10.58489062234431,
+        "fg_projection": 0.05871491840749519,
+        "outside_channels": 0
+      },
+      "validation_screen": true,
+      "passed_archive": false
+    },
+    {
+      "label": "traj",
+      "sha256": "f2dc66396a2bcb0806cd30ecfee50b7a07efb9af2f673496d473fe16d725ba2d",
+      "archive_checks": {
+        "mean_gain_vs_B_5pct": true,
+        "better_than_V1": true,
+        "five_clips_at_least_1pct": true,
+        "mean_temporal_not_worse_than_B_or_V1": true,
+        "no_clip_regresses_over_5pct": true,
+        "per_clip_over_one_at_most_10pct": false,
+        "unchanged_outside": true,
+        "mean_gain_vs_V2_2pct": true,
+        "mean_temporal_not_worse_than_V2": true,
+        "projection_not_worse_than_V2": true
+      },
+      "archive_mae": 8.98357635803628,
+      "validation": {
+        "mae": 8.131069385888061,
+        "temporal": 10.782911718629922,
+        "fg_projection": 0.0602547508612773,
+        "outside_channels": 0
+      },
+      "validation_screen": true,
+      "passed_archive": false
+    },
+    {
+      "label": "occ",
+      "sha256": "a83b505f9d03bbba1e23e5d6593cc5e9727eb6a45059b2619617508a6dd67375",
+      "archive_checks": {
+        "mean_gain_vs_B_5pct": false,
+        "better_than_V1": false,
+        "five_clips_at_least_1pct": false,
+        "mean_temporal_not_worse_than_B_or_V1": false,
+        "no_clip_regresses_over_5pct": false,
+        "per_clip_over_one_at_most_10pct": false,
+        "unchanged_outside": true,
+        "mean_gain_vs_V2_2pct": false,
+        "mean_temporal_not_worse_than_V2": false,
+        "projection_not_worse_than_V2": false
+      },
+      "archive_mae": 11.342444062666374,
+      "validation": {
+        "mae": 6.724952326169232,
+        "temporal": 9.067214682963645,
+        "fg_projection": 0.05098684028498057,
+        "outside_channels": 0
+      },
+      "validation_screen": true,
+      "passed_archive": false
+    }
+  ],
+  "primary": "guard",
+  "shortlist": [
+    "guard",
+    "w2",
+    "witness",
+    "illum",
+    "held"
+  ],
+  "jobs": [
+    {
+      "method": "v1",
+      "split": "confirmation",
+      "out": "v1-confirmation",
+      "command": [
+        "python",
+        "-B",
+        "docs/course/experiments/run_candidate.py",
+        "--module",
+        "docs/course/experiments/visible_background.py",
+        "--fn",
+        "recover_visible_background",
+        "--sha256",
+        "8dc99f989bc561f1c9b1598d6124500ae163addfca1ffa41fe496116ea11b219",
+        "--corne",
+        "assets/corne",
+        "--split",
+        "confirmation",
+        "--out",
+        "v1-confirmation"
+      ]
+    },
+    {
+      "method": "v2",
+      "split": "confirmation",
+      "out": "v2-confirmation",
+      "command": [
+        "python",
+        "-B",
+        "docs/course/experiments/run_candidate.py",
+        "--module",
+        "docs/course/experiments/aligned_background.py",
+        "--fn",
+        "recover_aligned_background",
+        "--sha256",
+        "dc9b09a3fc5eb739b29a8928f1b2dd0f7519ce13e773710a43991e7caeeead04",
+        "--corne",
+        "assets/corne",
+        "--split",
+        "confirmation",
+        "--out",
+        "v2-confirmation"
+      ]
+    },
+    {
+      "method": "guard",
+      "split": "confirmation",
+      "out": "guard-confirmation",
+      "command": [
+        "python",
+        "-B",
+        "docs/course/experiments/run_candidate.py",
+        "--module",
+        "docs/course/experiments/challengers/guarded_residual.py",
+        "--fn",
+        "recover",
+        "--sha256",
+        "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d",
+        "--corne",
+        "assets/corne",
+        "--split",
+        "confirmation",
+        "--out",
+        "guard-confirmation",
+        "--save"
+      ]
+    },
+    {
+      "method": "guard",
+      "split": "permanent",
+      "out": "guard-permanent",
+      "command": [
+        "python",
+        "-B",
+        "docs/course/experiments/run_candidate.py",
+        "--module",
+        "docs/course/experiments/challengers/guarded_residual.py",
+        "--fn",
+        "recover",
+        "--sha256",
+        "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d",
+        "--corne",
+        "assets/corne",
+        "--split",
+        "permanent",
+        "--out",
+        "guard-permanent",
+        "--save"
+      ]
+    },
+    {
+      "method": "w2",
+      "split": "confirmation",
+      "out": "w2-confirmation",
+      "command": [
+        "python",
+        "-B",
+        "docs/course/experiments/run_candidate.py",
+        "--module",
+        "docs/course/experiments/challengers/visibility_witness.py",
+        "--fn",
+        "recover_witness",
+        "--sha256",
+        "6f0305d557b8f7a86aa5eb05514af703e20899cb318364e39979aa66467e1242",
+        "--corne",
+        "assets/corne",
+        "--split",
+        "confirmation",
+        "--out",
+        "w2-confirmation",
+        "--save"
+      ]
+    },
+    {
+      "method": "w2",
+      "split": "permanent",
+      "out": "w2-permanent",
+      "command": [
+        "python",
+        "-B",
+        "docs/course/experiments/run_candidate.py",
+        "--module",
+        "docs/course/experiments/challengers/visibility_witness.py",
+        "--fn",
+        "recover_witness",
+        "--sha256",
+        "6f0305d557b8f7a86aa5eb05514af703e20899cb318364e39979aa66467e1242",
+        "--corne",
+        "assets/corne",
+        "--split",
+        "permanent",
+        "--out",
+        "w2-permanent",
+        "--save"
+      ]
+    },
+    {
+      "method": "witness",
+      "split": "confirmation",
+      "out": "witness-confirmation",
+      "command": [
+        "python",
+        "-B",
+        "docs/course/experiments/run_candidate.py",
+        "--module",
+        "docs/course/experiments/challengers/witness_occlusion.py",
+        "--fn",
+        "recover_witness",
+        "--sha256",
+        "29044a85190179826a2301e3d909e972631ad7f9e17a2eb41b1cc8937bfb8494",
+        "--corne",
+        "assets/corne",
+        "--split",
+        "confirmation",
+        "--out",
+        "witness-confirmation",
+        "--save"
+      ]
+    },
+    {
+      "method": "witness",
+      "split": "permanent",
+      "out": "witness-permanent",
+      "command": [
+        "python",
+        "-B",
+        "docs/course/experiments/run_candidate.py",
+        "--module",
+        "docs/course/experiments/challengers/witness_occlusion.py",
+        "--fn",
+        "recover_witness",
+        "--sha256",
+        "29044a85190179826a2301e3d909e972631ad7f9e17a2eb41b1cc8937bfb8494",
+        "--corne",
+        "assets/corne",
+        "--split",
+        "permanent",
+        "--out",
+        "witness-permanent",
+        "--save"
+      ]
+    },
+    {
+      "method": "illum",
+      "split": "confirmation",
+      "out": "illum-confirmation",
+      "command": [
+        "python",
+        "-B",
+        "docs/course/experiments/run_candidate.py",
+        "--module",
+        "docs/course/experiments/challengers/witness_residual.py",
+        "--fn",
+        "recover",
+        "--sha256",
+        "464b0f264db5884b95d3dc5433d4e15bd646782ba763c3f5dfd60f59521266b5",
+        "--corne",
+        "assets/corne",
+        "--split",
+        "confirmation",
+        "--out",
+        "illum-confirmation",
+        "--save"
+      ]
+    },
+    {
+      "method": "illum",
+      "split": "permanent",
+      "out": "illum-permanent",
+      "command": [
+        "python",
+        "-B",
+        "docs/course/experiments/run_candidate.py",
+        "--module",
+        "docs/course/experiments/challengers/witness_residual.py",
+        "--fn",
+        "recover",
+        "--sha256",
+        "464b0f264db5884b95d3dc5433d4e15bd646782ba763c3f5dfd60f59521266b5",
+        "--corne",
+        "assets/corne",
+        "--split",
+        "permanent",
+        "--out",
+        "illum-permanent",
+        "--save"
+      ]
+    },
+    {
+      "method": "held",
+      "split": "confirmation",
+      "out": "held-confirmation",
+      "command": [
+        "python",
+        "-B",
+        "docs/course/experiments/run_candidate.py",
+        "--module",
+        "docs/course/experiments/challengers/heldout.py",
+        "--fn",
+        "stabilize",
+        "--sha256",
+        "8040341a4a641da8e7038a944e49e41be18cba7f1c39c98781dcfd66c442c767",
+        "--corne",
+        "assets/corne",
+        "--split",
+        "confirmation",
+        "--out",
+        "held-confirmation",
+        "--save"
+      ]
+    },
+    {
+      "method": "held",
+      "split": "permanent",
+      "out": "held-permanent",
+      "command": [
+        "python",
+        "-B",
+        "docs/course/experiments/run_candidate.py",
+        "--module",
+        "docs/course/experiments/challengers/heldout.py",
+        "--fn",
+        "stabilize",
+        "--sha256",
+        "8040341a4a641da8e7038a944e49e41be18cba7f1c39c98781dcfd66c442c767",
+        "--corne",
+        "assets/corne",
+        "--split",
+        "permanent",
+        "--out",
+        "held-permanent",
+        "--save"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "visible_background.py": "8dc99f989bc561f1c9b1598d6124500ae163addfca1ffa41fe496116ea11b219",
+    "aligned_background.py": "dc9b09a3fc5eb739b29a8928f1b2dd0f7519ce13e773710a43991e7caeeead04",
+    "challengers/compositor.py": "71117dae85846d6d4e1d641fc9dc8399a1efe16b1c676cc267a18caf8fd9432c",
+    "challengers/occlusion.py": "a83b505f9d03bbba1e23e5d6593cc5e9727eb6a45059b2619617508a6dd67375",
+    "challengers/donor_atlas.py": "f19583ca941fea4357e9e0071920521da5012d7e375e1cf6f39e8623509bf3e3",
+    "challengers/supported_residual.py": "ae249151b247b0d036d0b8513fe1b8f82f612911e5920c3c435191548ea592c7",
+    "challengers/trajectory.py": "f2dc66396a2bcb0806cd30ecfee50b7a07efb9af2f673496d473fe16d725ba2d",
+    "challengers/geometry_consensus.py": "113acb8ffa8ffe200f51804a0959d8e481e13ea32d5af2f5e4769c8f962fb971",
+    "challengers/guarded_residual.py": "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d",
+    "challengers/witness_occlusion.py": "29044a85190179826a2301e3d909e972631ad7f9e17a2eb41b1cc8937bfb8494",
+    "challengers/photometry.py": "e7e723b7a64097547cd117fe88c4daefe2fc1088d88f4d0246c18e4f4be635a6",
+    "challengers/witness_residual.py": "464b0f264db5884b95d3dc5433d4e15bd646782ba763c3f5dfd60f59521266b5",
+    "challengers/guarded_donor_atlas.py": "bbed9b8fc2bd9ba14fc1f49f900afad5aca24851c224de896c943b3847998e98",
+    "challengers/support_cascade.py": "5c43062363d3de20888ecf29b4ec2d53b5f760f7c5571e0c7426b82f6ce16d2a",
+    "challengers/visibility_witness.py": "6f0305d557b8f7a86aa5eb05514af703e20899cb318364e39979aa66467e1242",
+    "challengers/heldout.py": "8040341a4a641da8e7038a944e49e41be18cba7f1c39c98781dcfd66c442c767",
+    "check_visible_background.py": "67de3fef17606feb48a56b59e077249030a407be58bcfd58e63ff7da541e8350",
+    "paired_study.py": "851460c374f4d43f3478095141e1628e0156705abbc08150092e3e2277339807",
+    "archived_clips.py": "e376ac5bb817be71e9f5da1b427f6e3dfe31a6e82b93e209a0c3238a49185649",
+    "decode_yuv.mjs": "556f5a8af07c88cc5fc08bd5a730b05f83a611e9340a8675efee8f02669e69f4",
+    "control_sequences.py": "08679eb312fca7a3584f36db1e4e0672575dd21e2278615da5111902f3532ecd",
+    "run_candidate.py": "fa2241bc23591498eaa25c96461888baa03439c02afc43b0a2d302ecaaafe70c",
+    "assess_candidates.py": "a61ebfee162c0e187b1a1e1a52bda63c6c7b0be8e2cf24dbd7fb611e7ccc88eb",
+    "test_controlled_eval.py": "2f1b59da53b602a4a57734ea6b115011c29429f8d8845a0c15468348ffb23fc4",
+    "mask_sensitivity.py": "eb024f9ab0d7de1b67980b0ca8a60d90ef49a10e744c4bcb2858a521aba9f1c9",
+    "EVAL_PROTOCOL.md": "173eb3f374805d090f94cd57c9d457e27bfd004a01cf9eb39c570414b72ed3e7",
+    "EVAL_EXCLUSIONS.md": "9c4fc8f6624457c7e24633204d9ad13538552ec6aacf364d45c72b7a58a5ae92",
+    "MASK_SENSITIVITY.md": "ff3fab1890e926e3619cea3704309f60489ef21cfc9600c76b715895338ce772",
+    "CONSENSUS_PROTOCOL.md": "1ec57151a71894669c055c3e5204abd78c6588897dd2463beb7df87b3eed1626",
+    "challenge.py": "c282cd4a4dafacb6fecd1a71be77844a117d11a7393a7a05e2dedcfb0b63363f",
+    "safety_cases.py": "a0fcd7a111af4112d5333d4fe497564bbb7bb6b3abc48f8121124b8f11c498c5",
+    "challengers/pressure.py": "e8fdaf972c9d96ef3048b2829a0a6a3af6a690b592130b53452e85d97b283a96",
+    "challengers/CASCADE_PROTOCOL.md": "abff0cda74ee0f2ef1c92c3b863db8df27c0161bb2e2161e4359386a098410ae"
+  },
+  "decision_plan_sha256": "f9ffc189a8338a00a09807c55b28f66085fb2a30e908729492288a5bf903f8e2",
+  "addendum_sha256": "ecbc661ce3c1fa91b94b7087b350ec2cdd61eb9c7020b2a976912784ab31cc22",
+  "screen_sha256": "dc67a5599c28fe00bcfb264e0f077be2ca0220d20e6902f7c6dda5bd84f6ba2c",
+  "command_sha256": "676cf4f3425a2ba623a409ffcd86d6a775619c01954d5f822fe5beafb76b53b9",
+  "source_pairs": [
+    [
+      "000170.png",
+      "000076.png"
+    ],
+    [
+      "000097.png",
+      "000190.png"
+    ],
+    [
+      "000215.png",
+      "000080.png"
+    ],
+    [
+      "000094.png",
+      "000075.png"
+    ],
+    [
+      "000210.png",
+      "000139.png"
+    ],
+    [
+      "000086.png",
+      "000104.png"
+    ],
+    [
+      "000021.png",
+      "000197.png"
+    ],
+    [
+      "000102.png",
+      "000026.png"
+    ],
+    [
+      "000060.png",
+      "000107.png"
+    ],
+    [
+      "000023.png",
+      "000206.png"
+    ],
+    [
+      "000016.png",
+      "000049.png"
+    ],
+    [
+      "000175.png",
+      "000068.png"
+    ],
+    [
+      "000027.png",
+      "000000.png"
+    ],
+    [
+      "000124.png",
+      "000041.png"
+    ],
+    [
+      "000150.png",
+      "000042.png"
+    ],
+    [
+      "000165.png",
+      "000062.png"
+    ],
+    [
+      "000146.png",
+      "000095.png"
+    ],
+    [
+      "000158.png",
+      "000033.png"
+    ],
+    [
+      "000174.png",
+      "000106.png"
+    ],
+    [
+      "000214.png",
+      "000079.png"
+    ],
+    [
+      "000209.png",
+      "000043.png"
+    ],
+    [
+      "000200.png",
+      "000096.png"
+    ],
+    [
+      "000054.png",
+      "000192.png"
+    ],
+    [
+      "000147.png",
+      "000035.png"
+    ],
+    [
+      "000187.png",
+      "000046.png"
+    ],
+    [
+      "000143.png",
+      "000155.png"
+    ],
+    [
+      "000180.png",
+      "000119.png"
+    ],
+    [
+      "000114.png",
+      "000047.png"
+    ],
+    [
+      "000202.png",
+      "000019.png"
+    ],
+    [
+      "000216.png",
+      "000053.png"
+    ],
+    [
+      "000085.png",
+      "000098.png"
+    ],
+    [
+      "000118.png",
+      "000132.png"
+    ],
+    [
+      "000109.png",
+      "000063.png"
+    ],
+    [
+      "000065.png",
+      "000004.png"
+    ]
+  ],
+  "outputs": {
+    "result.json": [
+      "split",
+      "candidate",
+      "sha256",
+      "evaluation",
+      "records",
+      "evaluator_sha256"
+    ],
+    "per_frame.csv": [
+      "clip",
+      "frame",
+      "mask_pixels",
+      "adjacent_overlap",
+      "B_l1",
+      "B_reused",
+      "B_temporal_l1",
+      "X_l1",
+      "X_reused",
+      "X_temporal_l1"
+    ],
+    "controls": "assess_candidates.controls(v1, v2, challenger, permanent); no post-hoc candidate switch"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "candidate": "guarded_residual.py:recover",
+  "sha256": "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d",
+  "recorded_utc": "2026-12-14T18:06:57.885165+00:00",
+  "scope": "Provisional first eligible challenger. Post hoc on archive; confirmation still unopened. Eventual primary follows EVAL_PROTOCOL.md among all frozen eligible challengers.",
+  "archive": {
+    "method": "guarded_residual.py:recover",
+    "sha256": "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d",
+    "gain_vs_B_pct": 12.512075993474925,
+    "improved_by_1pct": 9,
+    "worst_frame": {
+      "clip": "M_0002",
+      "frame": 8,
+      "mask_pixels": 360,
+      "delta": 2.026851851851852,
+      "B": 3.990740740740741,
+      "X": 6.017592592592592
+    },
+    "best_frame": {
+      "clip": "M_0003",
+      "frame": 25,
+      "mask_pixels": 112,
+      "delta": -9.369047619047619,
+      "B": 11.571428571428571,
+      "X": 2.2023809523809526
+    },
+    "violations": [],
+    "mae": 8.489328453150637,
+    "temporal": 3.583216759504705,
+    "coverage": 0.6206951975527597,
+    "fg_projection": 0.05364657788225649,
+    "outside_mae": 5.037097032011096,
+    "better": 533,
+    "tied": 68,
+    "worse": 60,
+    "worse_over_one": 6,
+    "outside_channels": 0,
+    "outside_changed_pixels": 0,
+    "fg_support": 5267771,
+    "min_leave_one_out_gain_pct": 8.032831775486182,
+    "gain_by_clip_pct": {
+      "M_0001": 3.7944705366844356,
+      "M_0002": 7.672748243682504,
+      "M_0003": 54.88474032327502,
+      "M_0004": 8.168893170627278,
+      "M_0005": 10.85921719294024,
+      "M_0006": 3.525626489305389,
+      "M_0007": 1.7148612792153295,
+      "M_0013": 17.72715060841318,
+      "M_0038": 8.377598249463015
+    },
+    "support_clips": 9,
+    "gain_vs_V2_pct": 9.748058137410132,
+    "checks": {
+      "mean_gain_vs_B_5pct": true,
+      "better_than_V1": true,
+      "five_clips_at_least_1pct": true,
+      "mean_temporal_not_worse_than_B_or_V1": true,
+      "no_clip_regresses_over_5pct": true,
+      "per_clip_over_one_at_most_10pct": true,
+      "unchanged_outside": true,
+      "mean_gain_vs_V2_2pct": true,
+      "mean_temporal_not_worse_than_V2": true,
+      "projection_not_worse_than_V2": true
+    },
+    "passed_archive": true
+  },
+  "validation": {
+    "method": "guarded_residual.py:recover",
+    "results": {
+      "all": {
+        "mae": 5.463921567650952,
+        "temporal": 7.722510757558497,
+        "fg_projection": 0.041896811082660565,
+        "fg_supported": 8
+      },
+      "pan": {
+        "mae": 0.9783047201770776,
+        "temporal": 1.541717370293898,
+        "fg_projection": 0.0044423233406391295,
+        "fg_supported": 2
+      },
+      "zoom": {
+        "mae": 2.0888556732021777,
+        "temporal": 3.349031093743483,
+        "fg_projection": 0.011511273463781042,
+        "fg_supported": 2
+      },
+      "parallax": {
+        "mae": 11.042286685742974,
+        "temporal": 17.54538061696021,
+        "fg_projection": 0.0847129502152216,
+        "fg_supported": 2
+      },
+      "limited": {
+        "mae": 7.746239191481577,
+        "temporal": 8.4539139492364,
+        "fg_projection": 0.0669206973110005,
+        "fg_supported": 2
+      }
+    }
+  }
+}

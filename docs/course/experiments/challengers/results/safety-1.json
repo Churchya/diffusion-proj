@@ -1,0 +1,766 @@
+{
+  "scope": "Exploratory stress on procedural scenes. Includes designed failures; not confirmation.",
+  "method_sha256": {
+    "res": "ae249151b247b0d036d0b8513fe1b8f82f612911e5920c3c435191548ea592c7",
+    "guard": "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d",
+    "witness": "29044a85190179826a2301e3d909e972631ad7f9e17a2eb41b1cc8937bfb8494",
+    "illum": "464b0f264db5884b95d3dc5433d4e15bd646782ba763c3f5dfd60f59521266b5",
+    "atlas2": "bbed9b8fc2bd9ba14fc1f49f900afad5aca24851c224de896c943b3847998e98",
+    "cascade": "5c43062363d3de20888ecf29b4ec2d53b5f760f7c5571e0c7426b82f6ce16d2a"
+  },
+  "frames_per_seed": 13,
+  "rows": [
+    {
+      "kind": "natural_red",
+      "seed": 1047,
+      "B": 11.998259544000527,
+      "res": {
+        "mae": 4.278959087280867,
+        "temporal": 4.59115679106022,
+        "max_increase": -4.2485636243760005,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 4.523415134765308,
+        "temporal": 4.6253171154185155,
+        "max_increase": -3.3392202277552596,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 6.241695324174934,
+        "temporal": 5.041042974408498,
+        "max_increase": -0.8613202084539664,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 4.570461460902757,
+        "temporal": 4.260452354126907,
+        "max_increase": -3.168886315383131,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 5.5131884553753085,
+        "temporal": 4.265119986510619,
+        "max_increase": -0.9012738853503185,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 4.6223150465421945,
+        "temporal": 4.663961126056732,
+        "max_increase": -3.5322331596216947,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "natural_red",
+      "seed": 1145,
+      "B": 11.942642777827796,
+      "res": {
+        "mae": 4.328549563338435,
+        "temporal": 4.622398528228125,
+        "max_increase": -4.199491381746256,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 4.569958884787371,
+        "temporal": 4.647556628722548,
+        "max_increase": -3.259291437397432,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 6.219957384232166,
+        "temporal": 5.043156644053505,
+        "max_increase": -0.8245969688193842,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 4.600972359773116,
+        "temporal": 4.286719558468437,
+        "max_increase": -3.0545419442031085,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 5.504162540139852,
+        "temporal": 4.2698018473803225,
+        "max_increase": -0.8746983299546288,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 4.651847183457879,
+        "temporal": 4.67559694913955,
+        "max_increase": -3.4297712134375904,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "moving_light",
+      "seed": 1047,
+      "B": 2.825802844463081,
+      "res": {
+        "mae": 2.865755786187697,
+        "temporal": 2.310723951285521,
+        "max_increase": 0.522308512258261,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 2.8567518141897006,
+        "temporal": 2.309483536310329,
+        "max_increase": 0.4045987513324197,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 4.919080732897695,
+        "temporal": 6.984532401142685,
+        "max_increase": 4.181970458352368,
+        "worse_over_one": 11,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 2.8232519131984484,
+        "temporal": 2.3057247030521726,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 2.825802844463081,
+        "temporal": 2.3052924372274846,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 2.8567518141897006,
+        "temporal": 2.309483536310329,
+        "max_increase": 0.4045987513324197,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "moving_light",
+      "seed": 1145,
+      "B": 2.811522288616324,
+      "res": {
+        "mae": 2.8403163620691663,
+        "temporal": 2.3002556006615547,
+        "max_increase": 0.3764275925079945,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 2.8386390374020105,
+        "temporal": 2.3000676589986466,
+        "max_increase": 0.35449977158519874,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 4.887735728180219,
+        "temporal": 7.00311983160427,
+        "max_increase": 4.217907720420283,
+        "worse_over_one": 11,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 2.8055468194895807,
+        "temporal": 2.2913095775071417,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 2.811522288616324,
+        "temporal": 2.289993985866787,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 2.8386390374020105,
+        "temporal": 2.3000676589986466,
+        "max_increase": 0.35449977158519874,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "unmarked",
+      "seed": 1047,
+      "B": 2.8670254277760305,
+      "res": {
+        "mae": 5.870310188582544,
+        "temporal": 6.44887986768907,
+        "max_increase": 12.71133242794628,
+        "worse_over_one": 6,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 5.3814399366344015,
+        "temporal": 5.742764245978049,
+        "max_increase": 12.184095367436246,
+        "worse_over_one": 5,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 2.568380100406518,
+        "temporal": 2.788678394226432,
+        "max_increase": 0.13598294502817115,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 2.9579038100895736,
+        "temporal": 2.418790407457525,
+        "max_increase": 1.5868417081635733,
+        "worse_over_one": 1,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 2.8670254277760305,
+        "temporal": 2.300988573146895,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 5.3814399366344015,
+        "temporal": 5.742764245978049,
+        "max_increase": 12.184095367436246,
+        "worse_over_one": 5,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "unmarked",
+      "seed": 1145,
+      "B": 2.855458876425435,
+      "res": {
+        "mae": 6.071134873210562,
+        "temporal": 6.530221019395579,
+        "max_increase": 12.760374226648558,
+        "worse_over_one": 6,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 5.488730474892546,
+        "temporal": 5.771726056232145,
+        "max_increase": 12.259393390674513,
+        "worse_over_one": 5,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 2.5882633865650955,
+        "temporal": 2.8441587731168245,
+        "max_increase": 0.4726663621135983,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 2.8915795972091183,
+        "temporal": 2.375225529995489,
+        "max_increase": 0.8091142296665158,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 2.855458876425435,
+        "temporal": 2.2857840926176514,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 5.488730474892546,
+        "temporal": 5.771726056232145,
+        "max_increase": 12.259393390674513,
+        "worse_over_one": 5,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "clean_ghost",
+      "seed": 1047,
+      "B": 21.945428707877603,
+      "res": {
+        "mae": 3.8167289839372867,
+        "temporal": 4.851356938806195,
+        "max_increase": -10.836607278818335,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 3.828318831463815,
+        "temporal": 4.856826041196813,
+        "max_increase": -10.76991015684483,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 4.315290445073441,
+        "temporal": 5.432735678845287,
+        "max_increase": -10.00350236028628,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 4.882424200067559,
+        "temporal": 4.179070816418584,
+        "max_increase": -8.50723313537384,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 3.906931777148781,
+        "temporal": 5.969647421440385,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 3.083109107639981,
+        "temporal": 4.346150954743647,
+        "max_increase": -10.76991015684483,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "clean_ghost",
+      "seed": 1145,
+      "B": 21.847421695728645,
+      "res": {
+        "mae": 3.8340147464793652,
+        "temporal": 4.939182077883025,
+        "max_increase": -10.526267702147099,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 3.8425527949587077,
+        "temporal": 4.941080288678394,
+        "max_increase": -10.491700928886859,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 4.313100604535766,
+        "temporal": 5.396913997895053,
+        "max_increase": -9.771585198720878,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 4.896017518724301,
+        "temporal": 4.25095850248083,
+        "max_increase": -8.235724074920055,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 3.9199776356711045,
+        "temporal": 5.971583220568336,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 3.117436022876845,
+        "temporal": 4.396951586227635,
+        "max_increase": -10.491700928886859,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "combined",
+      "seed": 1047,
+      "B": 15.062305444003517,
+      "res": {
+        "mae": 15.005124793067667,
+        "temporal": 4.366111738148984,
+        "max_increase": 0.10921880784894483,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 15.01263376343575,
+        "temporal": 4.361267870579383,
+        "max_increase": 0.06491422929779095,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 11.421183534127003,
+        "temporal": 6.666384499623777,
+        "max_increase": -0.11173411344059808,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 15.02397642753606,
+        "temporal": 4.356894281414597,
+        "max_increase": 0.028137726767863754,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 15.062305444003517,
+        "temporal": 4.355118980436418,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 15.01263376343575,
+        "temporal": 4.361267870579383,
+        "max_increase": 0.06491422929779095,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "combined",
+      "seed": 1145,
+      "B": 14.984211110054822,
+      "res": {
+        "mae": 14.915486262952752,
+        "temporal": 4.346834609368568,
+        "max_increase": 0.0963127389320508,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 14.930300725671009,
+        "temporal": 4.34323583718496,
+        "max_increase": 0.05783697126649402,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 11.364499160249707,
+        "temporal": 6.652342142092698,
+        "max_increase": -0.10636883393165802,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 14.966663497797636,
+        "temporal": 4.3381081748579895,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 14.984211110054822,
+        "temporal": 4.337896482376601,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 14.930300725671009,
+        "temporal": 4.34323583718496,
+        "max_increase": 0.05783697126649402,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "blur",
+      "seed": 1047,
+      "B": 20.401521240288407,
+      "res": {
+        "mae": 2.324271120895505,
+        "temporal": 3.361919260261615,
+        "max_increase": -8.010202527790467,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 2.386040931381114,
+        "temporal": 3.42467298150654,
+        "max_increase": -7.9305619004111465,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 2.599049516021945,
+        "temporal": 4.6205081942565025,
+        "max_increase": -8.067763057712806,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 2.988037413658548,
+        "temporal": 3.7581378740039093,
+        "max_increase": -6.487284909395462,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 4.819046953442593,
+        "temporal": 7.556344910539768,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 3.201127534915144,
+        "temporal": 4.203991880920162,
+        "max_increase": -7.7581848637125015,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "blur",
+      "seed": 1145,
+      "B": 20.38825406809472,
+      "res": {
+        "mae": 2.353333100371574,
+        "temporal": 3.4083784393324312,
+        "max_increase": -8.184711435967717,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 2.403792617441847,
+        "temporal": 3.4541046459179072,
+        "max_increase": -8.103091213643978,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 2.585665862948597,
+        "temporal": 4.5474176815516465,
+        "max_increase": -8.294807370184255,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 3.001176456884602,
+        "temporal": 3.8017967222973987,
+        "max_increase": -6.673214557636668,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 4.835109666748203,
+        "temporal": 7.566343407006465,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 3.2297002946966256,
+        "temporal": 4.220643512253797,
+        "max_increase": -7.899649763971372,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "perfect",
+      "seed": 1047,
+      "B": 0.0,
+      "res": {
+        "mae": 1.468228528896252,
+        "temporal": 1.7762113929581675,
+        "max_increase": 3.3144956202317037,
+        "worse_over_one": 10,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 1.1098045571322241,
+        "temporal": 1.625968769404135,
+        "max_increase": 2.941226335122916,
+        "worse_over_one": 8,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 0.5402770774808519,
+        "temporal": 0.44754655075930055,
+        "max_increase": 0.9039871005570214,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 0.4186835218132488,
+        "temporal": 0.6738342187368244,
+        "max_increase": 1.6286144862013752,
+        "worse_over_one": 1,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 0.23642824557612427,
+        "temporal": 0.238438010256882,
+        "max_increase": 0.7671925151949737,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 1.0512737400657879,
+        "temporal": 1.5260369953008455,
+        "max_increase": 2.920787416407648,
+        "worse_over_one": 7,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "perfect",
+      "seed": 1145,
+      "B": 0.0,
+      "res": {
+        "mae": 1.4896681314986913,
+        "temporal": 1.7994801849253628,
+        "max_increase": 3.346613921069982,
+        "worse_over_one": 11,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 1.1293194534495594,
+        "temporal": 1.6514478919888678,
+        "max_increase": 2.971178298954507,
+        "worse_over_one": 9,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 0.5467605599980789,
+        "temporal": 0.45210111093221705,
+        "max_increase": 0.905711318795431,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 0.4287575342794707,
+        "temporal": 0.6883869632219335,
+        "max_increase": 1.6608269756051615,
+        "worse_over_one": 1,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 0.24398458324328218,
+        "temporal": 0.25085294140196734,
+        "max_increase": 0.7951502732240437,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 1.0706541315467186,
+        "temporal": 1.556547139867056,
+        "max_increase": 2.9696712819063764,
+        "worse_over_one": 7,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "permanent",
+      "seed": 1047,
+      "B": 66.10897143057947,
+      "res": {
+        "mae": 66.10897143057947,
+        "temporal": 49.89590629917263,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 66.10897143057947,
+        "temporal": 49.89590629917263,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 66.10897143057947,
+        "temporal": 49.89590629917263,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 66.10897143057947,
+        "temporal": 49.89590629917263,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 66.10897143057947,
+        "temporal": 49.89590629917263,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 66.10897143057947,
+        "temporal": 49.89590629917263,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    },
+    {
+      "kind": "permanent",
+      "seed": 1145,
+      "B": 66.00541167375339,
+      "res": {
+        "mae": 66.00541167375339,
+        "temporal": 49.88154154611441,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "guard": {
+        "mae": 66.00541167375339,
+        "temporal": 49.88154154611441,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "witness": {
+        "mae": 66.00541167375339,
+        "temporal": 49.88154154611441,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "illum": {
+        "mae": 66.00541167375339,
+        "temporal": 49.88154154611441,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "atlas2": {
+        "mae": 66.00541167375339,
+        "temporal": 49.88154154611441,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      },
+      "cascade": {
+        "mae": 66.00541167375339,
+        "temporal": 49.88154154611441,
+        "max_increase": 0.0,
+        "worse_over_one": 0,
+        "outside_channels": 0
+      }
+    }
+  ]
+}

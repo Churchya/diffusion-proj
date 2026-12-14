@@ -1,0 +1,153 @@
+{
+  "files": {
+    "visible_background.py": "8dc99f989bc561f1c9b1598d6124500ae163addfca1ffa41fe496116ea11b219",
+    "aligned_background.py": "dc9b09a3fc5eb739b29a8928f1b2dd0f7519ce13e773710a43991e7caeeead04",
+    "challengers/compositor.py": "71117dae85846d6d4e1d641fc9dc8399a1efe16b1c676cc267a18caf8fd9432c",
+    "challengers/occlusion.py": "a83b505f9d03bbba1e23e5d6593cc5e9727eb6a45059b2619617508a6dd67375",
+    "challengers/donor_atlas.py": "f19583ca941fea4357e9e0071920521da5012d7e375e1cf6f39e8623509bf3e3",
+    "challengers/supported_residual.py": "ae249151b247b0d036d0b8513fe1b8f82f612911e5920c3c435191548ea592c7",
+    "challengers/trajectory.py": "f2dc66396a2bcb0806cd30ecfee50b7a07efb9af2f673496d473fe16d725ba2d",
+    "challengers/geometry_consensus.py": "113acb8ffa8ffe200f51804a0959d8e481e13ea32d5af2f5e4769c8f962fb971",
+    "challengers/guarded_residual.py": "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d",
+    "challengers/witness_occlusion.py": "29044a85190179826a2301e3d909e972631ad7f9e17a2eb41b1cc8937bfb8494",
+    "challengers/photometry.py": "e7e723b7a64097547cd117fe88c4daefe2fc1088d88f4d0246c18e4f4be635a6",
+    "challengers/witness_residual.py": "464b0f264db5884b95d3dc5433d4e15bd646782ba763c3f5dfd60f59521266b5",
+    "challengers/guarded_donor_atlas.py": "bbed9b8fc2bd9ba14fc1f49f900afad5aca24851c224de896c943b3847998e98",
+    "challengers/support_cascade.py": "5c43062363d3de20888ecf29b4ec2d53b5f760f7c5571e0c7426b82f6ce16d2a",
+    "challengers/visibility_witness.py": "6f0305d557b8f7a86aa5eb05514af703e20899cb318364e39979aa66467e1242",
+    "challengers/heldout.py": "8040341a4a641da8e7038a944e49e41be18cba7f1c39c98781dcfd66c442c767",
+    "check_visible_background.py": "67de3fef17606feb48a56b59e077249030a407be58bcfd58e63ff7da541e8350",
+    "paired_study.py": "851460c374f4d43f3478095141e1628e0156705abbc08150092e3e2277339807",
+    "archived_clips.py": "e376ac5bb817be71e9f5da1b427f6e3dfe31a6e82b93e209a0c3238a49185649",
+    "decode_yuv.mjs": "556f5a8af07c88cc5fc08bd5a730b05f83a611e9340a8675efee8f02669e69f4",
+    "control_sequences.py": "08679eb312fca7a3584f36db1e4e0672575dd21e2278615da5111902f3532ecd",
+    "run_candidate.py": "fa2241bc23591498eaa25c96461888baa03439c02afc43b0a2d302ecaaafe70c",
+    "assess_candidates.py": "a61ebfee162c0e187b1a1e1a52bda63c6c7b0be8e2cf24dbd7fb611e7ccc88eb",
+    "test_controlled_eval.py": "2f1b59da53b602a4a57734ea6b115011c29429f8d8845a0c15468348ffb23fc4",
+    "mask_sensitivity.py": "eb024f9ab0d7de1b67980b0ca8a60d90ef49a10e744c4bcb2858a521aba9f1c9",
+    "EVAL_PROTOCOL.md": "173eb3f374805d090f94cd57c9d457e27bfd004a01cf9eb39c570414b72ed3e7",
+    "EVAL_EXCLUSIONS.md": "9c4fc8f6624457c7e24633204d9ad13538552ec6aacf364d45c72b7a58a5ae92",
+    "MASK_SENSITIVITY.md": "ff3fab1890e926e3619cea3704309f60489ef21cfc9600c76b715895338ce772",
+    "CONSENSUS_PROTOCOL.md": "1ec57151a71894669c055c3e5204abd78c6588897dd2463beb7df87b3eed1626",
+    "challenge.py": "c282cd4a4dafacb6fecd1a71be77844a117d11a7393a7a05e2dedcfb0b63363f",
+    "safety_cases.py": "a0fcd7a111af4112d5333d4fe497564bbb7bb6b3abc48f8121124b8f11c498c5",
+    "challengers/pressure.py": "e8fdaf972c9d96ef3048b2829a0a6a3af6a690b592130b53452e85d97b283a96",
+    "challengers/CASCADE_PROTOCOL.md": "abff0cda74ee0f2ef1c92c3b863db8df27c0161bb2e2161e4359386a098410ae",
+    "challengers/results/PRIMARY_GUARD.json": "9305176a3d7ef3cac245fcf51387b1182d5d7ddf6928f1691473549580b9db22",
+    "paired/heldout.json": "15720f750b1a229e74aa1342204fc451986dbf7329ae6a0110dde675789afcfb",
+    "challengers/controls.json": "123a2c743521b90bd5cdfb2501146d6e1b22cea2cdbcd2c4becdfcf914a94091",
+    "challengers/SATR_NOTES.md": "dd7851d5c2f31c9317e66c6a0adb0103c1d98ce4639562ca123b8b7fa5b2c408",
+    "challengers/doorway_stress.py": "ec3a194d243728f0fd093be29102c5f17a332516cb198cb8e4ee21b423428106",
+    "challengers/proxy_audit.py": "a55a586c0d29f8445b41e16c4ab7d7af7b4aaf4b6199050a57fe748c7af38ef9",
+    "challengers/witness_audit.py": "08cea67c026c211ce17bd995e5b151e9b6119abda6a373becdcd814c08b737f8",
+    "challengers/input_audit.py": "c8d6fba46d598a4cc83584900a4f6631ad0e5a71349df57e9df294c1a56393ae",
+    "challengers/ablate_guard.py": "7f6c328a262e67dd9042482d5fa6147df479d5db8539aaf8499d77be0d9ca1aa",
+    "challengers/mixed_guard.py": "6d1410dfef5a522447d53d0793968ad6cb01aedd803cb27619788e4200e0c993"
+  },
+  "methods": {
+    "v1": {
+      "source": "visible_background.py",
+      "function": "recover_visible_background",
+      "sha256": "8dc99f989bc561f1c9b1598d6124500ae163addfca1ffa41fe496116ea11b219"
+    },
+    "v2": {
+      "source": "aligned_background.py",
+      "function": "recover_aligned_background",
+      "sha256": "dc9b09a3fc5eb739b29a8928f1b2dd0f7519ce13e773710a43991e7caeeead04"
+    },
+    "base": {
+      "source": "challengers/compositor.py",
+      "function": "stabilize",
+      "sha256": "71117dae85846d6d4e1d641fc9dc8399a1efe16b1c676cc267a18caf8fd9432c"
+    },
+    "occ": {
+      "source": "challengers/occlusion.py",
+      "function": "recover_occlusion",
+      "sha256": "a83b505f9d03bbba1e23e5d6593cc5e9727eb6a45059b2619617508a6dd67375"
+    },
+    "donors": {
+      "source": "challengers/donor_atlas.py",
+      "function": "recover",
+      "sha256": "f19583ca941fea4357e9e0071920521da5012d7e375e1cf6f39e8623509bf3e3"
+    },
+    "res": {
+      "source": "challengers/supported_residual.py",
+      "function": "recover",
+      "sha256": "ae249151b247b0d036d0b8513fe1b8f82f612911e5920c3c435191548ea592c7"
+    },
+    "traj": {
+      "source": "challengers/trajectory.py",
+      "function": "stabilize",
+      "sha256": "f2dc66396a2bcb0806cd30ecfee50b7a07efb9af2f673496d473fe16d725ba2d"
+    },
+    "consensus": {
+      "source": "challengers/geometry_consensus.py",
+      "function": "recover",
+      "sha256": "113acb8ffa8ffe200f51804a0959d8e481e13ea32d5af2f5e4769c8f962fb971"
+    },
+    "guard": {
+      "source": "challengers/guarded_residual.py",
+      "function": "recover",
+      "sha256": "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d"
+    },
+    "witness": {
+      "source": "challengers/witness_occlusion.py",
+      "function": "recover_witness",
+      "sha256": "29044a85190179826a2301e3d909e972631ad7f9e17a2eb41b1cc8937bfb8494"
+    },
+    "photo": {
+      "source": "challengers/photometry.py",
+      "function": "stabilize",
+      "sha256": "e7e723b7a64097547cd117fe88c4daefe2fc1088d88f4d0246c18e4f4be635a6"
+    },
+    "illum": {
+      "source": "challengers/witness_residual.py",
+      "function": "recover",
+      "sha256": "464b0f264db5884b95d3dc5433d4e15bd646782ba763c3f5dfd60f59521266b5"
+    },
+    "atlas2": {
+      "source": "challengers/guarded_donor_atlas.py",
+      "function": "recover",
+      "sha256": "bbed9b8fc2bd9ba14fc1f49f900afad5aca24851c224de896c943b3847998e98"
+    },
+    "cascade": {
+      "source": "challengers/support_cascade.py",
+      "function": "recover",
+      "sha256": "5c43062363d3de20888ecf29b4ec2d53b5f760f7c5571e0c7426b82f6ce16d2a"
+    },
+    "w2": {
+      "source": "challengers/visibility_witness.py",
+      "function": "recover_witness",
+      "sha256": "6f0305d557b8f7a86aa5eb05514af703e20899cb318364e39979aa66467e1242"
+    },
+    "held": {
+      "source": "challengers/heldout.py",
+      "function": "stabilize",
+      "sha256": "8040341a4a641da8e7038a944e49e41be18cba7f1c39c98781dcfd66c442c767"
+    }
+  },
+  "method_dependencies": {
+    "held": [
+      "photo",
+      "traj"
+    ],
+    "witness": [
+      "occ"
+    ],
+    "photo": [
+      "traj"
+    ],
+    "atlas2": [
+      "donors"
+    ],
+    "consensus": [
+      "base",
+      "donors"
+    ],
+    "cascade": [
+      "atlas2",
+      "guard",
+      "donors"
+    ]
+  }
+}

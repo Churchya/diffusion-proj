@@ -1,0 +1,19 @@
+{
+  "sha256": "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d",
+  "records": [
+    {
+      "moving_occluder_also_present": false,
+      "static_candidates": 13113,
+      "changed_static": 0,
+      "changed_moving": 0,
+      "outside": 0
+    },
+    {
+      "moving_occluder_also_present": true,
+      "static_candidates": 13113,
+      "changed_static": 13102,
+      "changed_moving": 8883,
+      "outside": 0
+    }
+  ]
+}

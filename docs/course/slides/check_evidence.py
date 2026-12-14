@@ -1,4 +1,4 @@
-"""Check numeric claims against the archived tables, RGB crop and held-out experiment.
+"""Check deck claims against archived tables, pixel crops and the frozen controls.
 
 Uses only the standard library and Pillow. Does not execute a model or modify
 slides. The checks follow the formatting conventions of this Beamer source.
@@ -78,7 +78,6 @@ def check_crop():
 
 
 def check_heldout(paired=HERE.parent / "experiments" / "paired"):
-    page = (HERE / "closing.tex").read_text(encoding="utf-8-sig")
     held = json.loads((paired / "heldout.json").read_text(encoding="utf-8"))
     clips = held["records"]
     check(held["split"] == "heldout" and len(clips) == 9, "Held-out split")
@@ -88,23 +87,51 @@ def check_heldout(paired=HERE.parent / "experiments" / "paired"):
     gain = 100 * (1 - after / before)
     passed = sum(c["V2"]["mae"] <= 0.99 * c["B"]["mae"] for c in clips)
     check(gain < 5 and passed < 5 and not held["evaluation"]["passed"], "Held-out outcome")
-    garage = next(c for c in clips if c["clip"] == "M_0038")
-    for number in [before, after, garage["B"]["mae"], garage["V2"]["mae"]]:
-        check(f"{number:.2f}" in page, f"Missing held-out MAE: {number}")
-    check(f"{gain:.2f}\\%" in page and f"{{{passed} 段}}" in page, "Held-out gates")
-    print(f"p9: held-out MAE change {gain:.2f}% lower; {passed}/9 improved at least 1%.")
+    print(f"V2 history: held-out MAE change {gain:.2f}% lower; {passed}/9 improved at least 1%.")
     door_file = paired / "door.json"
     door = json.loads(door_file.read_text(encoding="utf-8"))
     check(door["clip"] == "M_0017" and door["frame"] == 60, "Wrong development example")
     offsets = [(rec["V1_median_absolute_px"], rec["V2_median_absolute_px"])
                for rec in door["donors"]]
     check(offsets == [(3, 0)] * 5, "Door edge diagnostic")
-    check("5 个候选帧" in page and "3 像素降至 0" in page, "Door labels")
     crops = json.loads((paired / "comparison.json").read_text(encoding="utf-8"))
     check(crops[1]["clip"] == "M_0017" and crops[1]["frame"] == 60, "Wrong crop row")
     with Image.open(paired / "comparison.png") as panel:
         check(panel.size == (1600, 2020), "Unexpected paired montage size")
-    print("p9: checked doorway montage, all five development-frame edge medians 3 to 0 px.")
+    print("V2 history: checked doorway montage, all five development-frame edge medians 3 to 0 px.")
+
+
+def check_recovery():
+    experiment = HERE.parent / "experiments" / "challengers" / "results"
+    load_result = lambda name: json.loads((experiment / name / "result.json").read_text(encoding="utf-8"))
+    archive = load_result("guard-archive")
+    v2, g = (load_result(name) for name in ("v2-confirmation", "guard-confirmation"))
+    permanent = load_result("guard-permanent")
+    ae = archive["evaluation"]
+    b, x = ae["means"]["B"], ae["means"]["X"]
+    check(len(archive["records"]) == 9 and ae["at_least_1pct"] == 9, "Archive scope")
+    check(len(v2["records"]) == len(g["records"]) == 24, "Synthetic confirmation scope")
+    check(x["outside_channels"] == 0, "Staged method changed exterior in archive")
+    pe = permanent["evaluation"]["means"]
+    check(len(permanent["records"]) == 2 and pe["B"]["mae"] == pe["X"]["mae"]
+          and pe["X"]["outside_channels"] == 0, "Permanent controls")
+    demo = DATA.parent / "demo" / "site" / "img"
+    manifest = json.loads((demo / "recovery.json").read_text(encoding="utf-8"))
+    lamp = manifest["gallery"]["lamp"]
+    check((lamp["clip"], lamp["first"], lamp["shown"], lamp["last"])
+          == ("M_0008", 53, 60, 68), "Incorrect development image row")
+    with Image.open(demo / "recovery-lamp.png") as sheet:
+        check(sheet.size == (640, 2048), "Wrong replay sprite geometry")
+    page = (HERE / "closing.tex").read_text(encoding="utf-8-sig")
+    notes = (HERE / "speaker-notes.md").read_text(encoding="utf-8-sig")
+    for number in [b["mae"], x["mae"], v2["evaluation"]["means"]["X"]["mae"],
+                   g["evaluation"]["means"]["X"]["mae"]]:
+        check(f"{number:.2f}" in page, f"Missing recovery MAE: {number}")
+    check(f'{ae["gain_pct"]:.2f}\\%' in page and str(x["worse_over_one"]) + " 帧" in page,
+          "Archive improvement or adverse frame count")
+    check("压缩存档" in page and "合成确认" in page and "默认不变" in page, "Wrong display scope")
+    check("12.51%" in notes and "3.404" in notes and "一点六" not in notes, "Narration is stale")
+    print("p9: frozen 9 archive and 24 simulated scenes, permanent controls, source pixels and narration verified.")
 
 
 if __name__ == "__main__":
@@ -112,3 +139,4 @@ if __name__ == "__main__":
     check_video()
     check_crop()
     check_heldout()
+    check_recovery()
