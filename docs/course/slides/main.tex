@@ -1,0 +1,221 @@
+% !TeX program = xelatex
+% Compile twice from this directory. All photographs are clipped directly from
+% tracked examples, so keep the source paths intact. No model is loaded.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[UTF8,scheme=plain,fontset=none]{ctex}
+\usepackage{fontspec}
+\setCJKmainfont{FandolSong-Regular.otf}[Script=Default,
+  BoldFont=FandolSong-Bold.otf, ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[Script=Default,
+  BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}[Script=Default]
+\usepackage{amsmath}
+\usepackage{xfp}
+\setmainfont{texgyrepagella-regular.otf}[
+  BoldFont=texgyrepagella-bold.otf,
+  ItalicFont=texgyrepagella-italic.otf,
+  BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[
+  BoldFont=texgyreheros-bold.otf,
+  ItalicFont=texgyreheros-italic.otf,
+  BoldItalicFont=texgyreheros-bolditalic.otf]
+\usetheme{FudanPaper}
+
+\newcommand{\firstauthor}{Yuyang Liu}
+\newcommand{\secondauthor}{Leon (Churchya)}
+\title[Out of the Mask]{Out of the Mask}
+\subtitle{一步扩散擦除中的背景保真与跨帧一致性}
+\author{\texorpdfstring{\firstauthor\enspace ·\enspace \secondauthor}{\firstauthor, \secondauthor}}
+\institute{复旦大学}
+\date{2026 年 12 月}
+\hypersetup{pdfauthor={\firstauthor, \secondauthor},pdftitle={Out of the Mask},
+  pdfsubject={一步扩散擦除中的背景保真与跨帧一致性},pdfpagemode=UseNone}
+
+\newcommand{\corne}{../../../examples/corne_comparison4.jpg}
+\newcommand{\garagefile}{../../../examples/prove_m/M_0038_advantage_preview.png}
+\newcommand{\garageframes}{../../../examples/prove_m/M_0038_filmstrip.png}
+\newcommand{\hallfile}{../../../examples/prove_m/M_0017_filmstrip.png}
+\newcommand{\exitfile}{../../../examples/prove_m/M_0017_advantage_preview.png}
+\newcommand{\difficult}{../../../examples/prove_m/M_0006_filmstrip.png}
+
+% One analytical statement per page. Numerical sources in README.md.
+\newcommand{\imrow}[7]{%
+  \txt{.74}{#1}{#2}{\sansface{8.8}}{#3}
+  \txtr{6.56}{#1}{#2}{\sansface{9.6}}{#4}
+  \txtr{9.35}{#1}{#2}{\sansface{9.6}}{#5}
+  \txtr{12.64}{#1}{#2}{\sansface{9.6}}{#6}
+  \txtr{15.19}{#1}{#2}{\sansface{9.6}}{#7}}
+\newcommand{\vidrow}[7]{%
+  \txt{.74}{#1}{#2}{\sansface{8.6}}{#3}
+  \fill[#2] (4.28,\fpeval{#1-.088}) rectangle (\fpeval{4.28+#4*.166},\fpeval{#1+.088});
+  \txtr{8.53}{#1}{#2}{\sansface{8.6}}{#5}
+  \txtr{12.10}{#1}{#2}{\sansface{8.6}}{#6}
+  \txtr{15.17}{#1}{#2}{\sansface{8.6}}{#7}}
+\begin{document}
+
+% 01 / cold open
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+% 02 / effect-aware removal
+\begin{frame}[plain]
+\begin{sheet}
+\heading{任务 · 从物体到阴影}{擦掉西瓜，桌面上还应该留下什么？}
+\foreach \pos/\col in {.70/0,5.64/1,10.58/3}{
+  \shot{\pos}{2.26}{4.72}{\corne}{1920}{320*\col+40}{508}{280}{205}}
+\txt{.70}{6.08}{Ink}{\lead{9.3}}{输入 \quad 只圈西瓜}
+\txt{5.64}{6.08}{Ink}{\lead{9.3}}{SDXL Inpainting}
+\txt{10.58}{6.08}{Ink}{\lead{9.3}}{OSOR}
+\printnote{.70}{6.58}{Muted}{注意右下方的投影。}
+\printnote{5.64}{6.58}{Muted}{书堆延长，暗影仍在。}
+\printnote{10.58}{6.58}{Muted}{西瓜和它的投影一起消失。}
+\lineat{.70}{15.30}{7.03}
+\txt{.70}{7.59}{Rust}{\lead{9.6}}{原版 OSOR}
+\txt{3.05}{7.59}{Ink}{\romanface{9.6}}{一步去噪，同时预测物体和阴影、反射影响的范围。}
+\folio{CORNE-Val · 仅标物体 \quad / \quad Zhou 等，OSOR，2026，arXiv:2606.28094}
+\end{sheet}
+\end{frame}
+
+% 03 / method
+\begin{frame}[plain]
+\begin{sheet}
+\heading{单图 · 推理改造}{只擦掉一个坐垫，为什么远处的拼图也会变？}
+\room{.70}{2.28}{4.00}{0}
+\room{11.30}{2.28}{4.00}{4}
+\txt{.70}{5.27}{Muted}{\sansface{7.6}}{输入：保留地毯上的拼图}
+\txt{11.30}{5.27}{Muted}{\sansface{7.6}}{输出：坐垫原处露出地毯}
+\txt{5.22}{2.58}{Muted}{\sansface{7.5}}{原版}
+\txt{5.22}{3.09}{Ink}{\romanface{8.7}}{潜空间混合后，整张图都要解码。}
+\lineat{5.22}{10.77}{3.52}
+\txt{5.22}{3.91}{Rust}{\sansface{7.5}}{我们的改动}
+\txt{5.22}{4.44}{Ink}{\romanface{8.7}}{VAE 编码取众数，解码后再按}
+\txt{5.22}{4.90}{Ink}{\romanface{8.7}}{原有的软掩码 $\alpha$ 逐像素合成。}
+\lineat{.70}{15.30}{5.86}
+\txt{.70}{6.91}{Ink}{\romanface{15.0}}{%
+  $I_{\mathrm{out}} = {\color{Rust}\alpha I_{\mathrm{dec}}} +
+     {\color{Sage}(1-\alpha) I_{\mathrm{in}}}$}
+\draw[Hair,line width=.4pt] (8.29,6.28)--(8.29,7.60);
+\txt{8.75}{6.58}{Rust}{\sansface{8.4}}{$\alpha$ 接近 1：更多采用生成结果。}
+\txt{8.75}{7.23}{Sage}{\sansface{8.4}}{$\alpha$ 接近 0：更多保留输入像素。}
+\folio{OSOR-SDXL Phase II · 权重不变，未重新训练 \quad / \quad 取众数只消除编码采样的随机性}
+\end{sheet}
+\end{frame}
+
+% 04 / static image evidence
+\begin{frame}[plain]
+\begin{sheet}
+\heading{单图 · CORNE-Val，218 张}{提升主要来自保住背景}
+\txt{.70}{2.68}{Rust}{\romanface{22}}{+4.95\,dB}
+\txt{4.72}{2.48}{Ink}{\lead{9.5}}{全图 PSNR 的提升}
+\txt{4.72}{2.98}{Muted}{\sansface{7.8}}{物体区只提高 0.05\,dB。}
+\draw[Hair,line width=.4pt] (9.03,2.18)--(9.03,3.24);
+\txt{9.50}{2.54}{Sage}{\romanface{15.5}}{0.01799\enspace$\rightarrow$\enspace0.00042}
+\txt{9.53}{3.04}{Muted}{\sansface{7.8}}{背景误改降至原版的约 1/43。}
+\lineat{.7}{15.3}{3.69}
+\printnote{.74}{4.05}{Muted}{方法}
+\txtr{6.56}{4.05}{Muted}{\sansface{7.6}}{全图 PSNR $\uparrow$}
+\txtr{9.35}{4.05}{Muted}{\sansface{7.6}}{物体 PSNR $\uparrow$}
+\txtr{12.64}{4.05}{Muted}{\sansface{7.6}}{背景 MAE $\downarrow$}
+\txtr{15.19}{4.05}{Muted}{\sansface{7.6}}{耗时 / 秒}
+\lineat{.7}{15.3}{4.40}
+\imrow{4.83}{Muted}{SDXL Inpainting}{16.13}{10.11}{0.14119}{1.13}
+\imrow{5.53}{Muted}{ObjectClear}{31.67}{21.14}{0.00572}{1.36}
+\imrow{6.23}{Ink}{OSOR 原版}{28.22}{22.83}{0.01799}{0.17}
+\imrow{6.93}{Rust}{OSOR + Alpha}{33.17}{22.88}{0.00042}{0.18}
+\lineat{.7}{15.3}{7.36}
+\printnote{.74}{7.77}{Muted}{PSNR 对照干净参考图；背景 MAE 对照输入图，只统计物体和附带效果以外的区域。}
+\folio{仅标物体 · PSNR 单位 dB · 耗时为各自运行配置下的单图中位数，不同方法精度有别}
+\end{sheet}
+\end{frame}
+
+% 05 / temporal extension
+\begin{frame}[plain]
+\begin{sheet}
+\heading{短视频 · 背景运动}{行人向右走，墙面纹理不能跟着走}
+\corridor{.7}{2.22}{4.72}{1}
+\corridor{5.64}{2.22}{4.72}{3}
+\corridor{10.58}{2.22}{4.72}{4}
+\foreach \pos/\num in {.70/20,5.64/60,10.58/80}{
+  \txt{\pos}{4.84}{Muted}{\sansface{7.0}}{f\,\num}}
+\lineat{.7}{15.3}{5.23}
+\txt{.7}{5.78}{Rust}{\lead{9.4}}{先对齐背景}
+\txt{5.64}{5.78}{Rust}{\lead{9.4}}{再对齐生成过程}
+\txt{10.58}{5.78}{Rust}{\lead{9.4}}{只在影响区融合}
+\txt{.70}{6.92}{Ink}{\romanface{8.6}}{用 RAFT 估计光流。遮挡处\\改用可见背景拟合的运动，\\不沿用行人的运动。}
+\txt{5.64}{6.92}{Ink}{\romanface{8.6}}{按背景运动对齐前一帧的\\噪声，再加入新噪声。用\\前后两帧平滑当前的 $\alpha$。}
+\txt{10.58}{6.92}{Ink}{\romanface{8.6}}{把上一帧的输出移到当前\\位置。按 $\alpha$ 和对齐有效性\\决定复用多少。}
+\folio{PROVE-M · M\_0017，间隔抽帧 \quad / \quad 输入需要逐帧掩码；使用后一帧，适用于离线短视频}
+\end{sheet}
+\end{frame}
+
+% 06 / complete video ablation
+\begin{frame}[plain]
+\begin{sheet}
+\heading{短视频 · PROVE-M，80 段}{跨帧误差比逐帧处理低 41.1\%}
+\txt{.70}{2.38}{Muted}{\sansface{8.7}}{先用参考视频的光流对齐相邻输出，再量出擦除区内像素相差多少。}
+\lineat{.7}{15.3}{2.94}
+\printnote{.74}{3.32}{Muted}{方法}
+\printnote{4.28}{3.32}{Muted}{擦除区跨帧误差 $\times\,1000$ $\downarrow$}
+\txtr{12.10}{3.32}{Muted}{\sansface{7.6}}{背景 MAE 中位数 $\downarrow$}
+\txtr{15.17}{3.32}{Muted}{\sansface{7.6}}{tLPIPS $\downarrow$}
+\lineat{.7}{15.3}{3.66}
+\vidrow{4.11}{Muted}{逐帧 OSOR}{19.91}{19.91}{0.01306}{0.05291}
+\vidrow{4.84}{Muted}{仅加单图改造}{19.08}{19.08}{0.00384}{0.04709}
+\vidrow{5.57}{DeepBlue}{全图融合 PixelFlow}{11.77}{11.77}{0.01305}{0.03034}
+\vidrow{6.30}{Rust}{Video-OSOR}{11.72}{11.72}{0.00376}{0.03922}
+\lineat{.7}{15.3}{6.74}
+\txt{.70}{7.21}{Ink}{\lead{9.7}}{和全图融合相比，跨帧误差几乎持平。}
+\txt{.70}{7.74}{Muted}{\sansface{8.3}}{我们对背景的改动更小，但感知时序误差 tLPIPS 更高。}
+\folio{历史评测 · 跨帧误差与 tLPIPS 取均值，三项均越低越好 · 前景保护更新后未重跑全量评测}
+\end{sheet}
+\end{frame}
+
+% 07 / one matched RGB crop
+\begin{frame}[plain]
+\begin{sheet}
+\heading{局部对照 · M\_0017，第 60 帧}{别看行人，先看右下角的出口灯}
+\shot{.70}{2.22}{6.93}{\exitfile}{2280}{0}{32}{456}{224}
+\marker{6.67}{3.94}{7.54}{4.46}
+\txt{.70}{6.03}{Muted}{\sansface{7.6}}{输入画面。右图放大四个版本的同一位置。}
+\exitlight{8.07}{2.22}{3.47}{1}
+\exitlight{11.83}{2.22}{3.47}{2}
+\exitlight{8.07}{5.15}{3.47}{3}
+\exitlight{11.83}{5.15}{3.47}{4}
+\txt{8.07}{4.64}{Ink}{\sansface{7.6}}{逐帧 OSOR}
+\txtr{11.54}{4.64}{Ink}{\sansface{8.6}}{7.07}
+\txt{11.83}{4.64}{Ink}{\sansface{7.6}}{PixelFlow}
+\txtr{15.3}{4.64}{Ink}{\sansface{8.6}}{6.22}
+\txt{8.07}{7.57}{Rust}{\sansface{7.6}}{Video-OSOR}
+\txtr{11.54}{7.57}{Rust}{\sansface{8.6}\bfseries}{3.03}
+\txt{11.83}{7.57}{Ink}{\sansface{7.6}}{干净参考帧}
+\lineat{.70}{7.63}{6.57}
+\txt{.70}{7.07}{Ink}{\lead{9.2}}{这一帧，行人没有挡住灯牌。}
+\txt{.70}{7.60}{Muted}{\sansface{7.9}}{这里检验的是背景保留，而非遮挡重建。}
+\folio{选例 · 归档预览图中 57 × 34 像素的 RGB 平均绝对误差，相对干净参考帧，量程 0–255}
+\end{sheet}
+\end{frame}
+
+% 08 / revisit the opening shot
+\begin{frame}[plain]
+\begin{sheet}
+\heading{失败案例 · M\_0038}{回到开场，墙边的灭火器去哪了？}
+\shot{.70}{2.23}{3.46}{\garageframes}{1280}{512}{78}{256}{294}
+\shot{4.41}{2.23}{3.46}{\garagefile}{1280}{0}{78}{256}{294}
+\shot{8.12}{2.23}{3.46}{\garagefile}{1280}{768}{78}{256}{294}
+\shot{11.83}{2.23}{3.46}{\garagefile}{1280}{1024}{78}{256}{294}
+\marker{3.10}{4.20}{3.36}{4.69}
+\marker{10.83}{4.20}{11.16}{4.72}
+\marker{14.54}{4.20}{14.87}{4.72}
+\txt{.70}{6.63}{Ink}{\sansface{8.5}}{f\,40 \quad 输入}
+\txt{4.41}{6.63}{Ink}{\sansface{8.5}}{f\,60 \quad 输入}
+\txt{8.12}{6.63}{Rust}{\sansface{8.5}}{f\,60 \quad 本文输出}
+\txt{11.83}{6.63}{Ink}{\sansface{8.5}}{f\,60 \quad 干净参考帧}
+\lineat{.70}{15.30}{7.03}
+\txt{.70}{7.58}{Ink}{\lead{9.4}}{模型补出一面平整的墙，却没有找回曾经露出的细节。}
+\folio{PROVE-M · 输入与参考为配对画面，叠加了模拟镜头运动 \quad / \quad 参考帧只用于评测和对照}
+\end{sheet}
+\end{frame}
+
+\input{closing.tex}
+\end{document}
