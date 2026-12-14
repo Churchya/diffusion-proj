@@ -46,10 +46,10 @@ a { text-decoration: none }
 <svg id="sheet" viewBox="0 0 3364 2376" xmlns="http://www.w3.org/2000/svg" role="img"
      aria-labelledby="title description">
 <title id="title">Out of the Mask · 一步扩散擦除中的背景保真与跨帧一致性</title>
-<desc id="description">复旦大学课程海报。使用已归档的两段 PROVE-M 视频展示出口标志与灭火器的差别，并按图像与视频分别报告结果。</desc>
+<desc id="description">复旦大学课程海报。车灯回填和扶手缺失的同帧对照；九段压缩存档上的后处理独立于图像和视频历史评测。</desc>
 <defs>
-  <image id="scene17" href="../../../examples/prove_m/M_0017_advantage_preview.png" width="2280" height="512"/>
-  <image id="scene38" href="../../../examples/prove_m/M_0038_advantage_preview.png" width="1280" height="912"/>
+  <image id="lamp" href="../../../demo/site/img/recovery-lamp.png" width="640" height="2048"/>
+  <image id="seat" href="../../../demo/site/img/recovery-seat.png" width="640" height="2048"/>
 </defs>
 <rect width="3364" height="2376" class="paper"/>
 
@@ -60,58 +60,54 @@ a { text-decoration: none }
 <path class="rule" d="M108 148H3256"/>
 <text x="100" y="353" class="lead">Out of <tspan class="italic red">the Mask</tspan></text>
 <text x="1690" y="248" class="h1">一步扩散擦除中的背景保真与跨帧一致性</text>
-<text x="1693" y="320">只圈住人，墙上的影子也该一起消失。逐帧运行单图模型 OSOR 时，</text>
-<text x="1693" y="372">填补的纹理可能前后跳变，连远处的标志也会受影响。</text>
+<text x="1693" y="320">一帧帧擦掉人物，背景可能闪动。即便画面稳定了，</text>
+<text x="1693" y="372">被挡住的细节就回来了吗？我们从同一段视频的其他帧寻找答案。</text>
 <path class="rule" d="M108 429H3256"/>
 
-<!-- Each viewBox is a window onto an unaltered archive sheet, not a regenerated sample. -->
-<g aria-label="可见背景的对比">
-  <text x="108" y="502" class="h2">可见的背景：出口标志</text>
-  <text x="2012" y="501" class="mono small gray right">PROVE-M / M_0017 · t = 60</text>
-  <svg x="108" y="541" width="944" height="463.72" viewBox="0 32 456 224"><use href="#scene17"/></svg>
-  <svg x="1068" y="541" width="944" height="463.72" viewBox="1368 32 456 224"><use href="#scene17"/></svg>
-  <rect class="focus" x="921.58" y="774.93" width="118" height="70.39"/>
-  <rect class="focus" x="1881.58" y="774.93" width="118" height="70.39"/>
-  <text x="108" y="1051" class="small strong">输入 · 红色为物体掩码</text>
-  <text x="1068" y="1051" class="small green strong">Video-OSOR · 本方法</text>
-
-  <!-- Selected 57 × 34 window: [393,450) × [145,179) in each 456-px-wide column. -->
-  <g transform="translate(108,1098)">
-    <svg width="279.3" height="166.6" viewBox="849 145 57 34"><use href="#scene17"/></svg>
-    <svg x="315" width="279.3" height="166.6" viewBox="1305 145 57 34"><use href="#scene17"/></svg>
-    <svg x="630" width="279.3" height="166.6" viewBox="1761 145 57 34"><use href="#scene17"/></svg>
-    <svg x="945" width="279.3" height="166.6" viewBox="2217 145 57 34"><use href="#scene17"/></svg>
-    <text y="210" class="small">逐帧 OSOR</text><text x="279" y="210" class="mono right small">7.07</text>
-    <text x="315" y="210" class="small">PixelFlow</text><text x="594" y="210" class="mono right small">6.22</text>
-    <text x="630" y="210" class="small green strong">本方法</text><text x="909" y="210" class="green mono right small strong">3.03</text>
-    <text x="945" y="210" class="small">参考背景</text>
-    <text x="1281" y="36" class="h3">放大白框，看人形和箭头</text>
-    <text x="1281" y="97" class="small">数字为白框内相对参考背景的</text>
-    <text x="1281" y="148" class="small">RGB 平均绝对误差（0–255）。</text>
-    <text x="1281" y="207" class="small gray">单帧局部选例，不代表全片表现。</text>
-  </g>
+<!-- Frames share one clock and one 128 × 128 crop. Row 7 of each 16-frame sprite. -->
+<g transform="translate(108,0)" aria-label="能补回的车灯">
+  <text y="502" class="h2">能补回的车灯</text>
+  <text x="1536" y="501" class="mono small gray right">M_0008 · 帧 60 · 开发示例</text>
+  <svg x="0" y="539" width="372" height="372" viewBox="0 896 128 128"><use href="#lamp"/></svg>
+  <svg x="388" y="539" width="372" height="372" viewBox="128 896 128 128"><use href="#lamp"/></svg>
+  <svg x="776" y="539" width="372" height="372" viewBox="384 896 128 128"><use href="#lamp"/></svg>
+  <svg x="1164" y="539" width="372" height="372" viewBox="512 896 128 128"><use href="#lamp"/></svg>
+  <text x="0" y="962" class="small">输入与遮罩</text>
+  <text x="388" y="962" class="small">Video-OSOR</text>
+  <text x="776" y="962" class="small green strong">SATR-G</text>
+  <text x="1164" y="962" class="small">离线参考帧</text>
+  <text y="1043" class="h3">看正中的圆灯和两侧支架。借用其他帧的细节后，轮廓重新连上了。</text>
+  <text y="1102" class="small gray">帧 53–68，整块裁片的 RGB 平均绝对误差从 15.58 降至 6.86。早期方案 V2 为 6.89。</text>
 </g>
-
-<g aria-label="遮挡区域的失败案例">
-  <text x="2076" y="502" class="h2">被遮挡的细节：灭火器</text>
-  <text x="3256" y="501" class="mono small gray right">PROVE-M / M_0038 · t = 60</text>
-  <svg x="2076" y="541" width="384" height="636" viewBox="0 32 256 424"><use href="#scene38"/></svg>
-  <svg x="2474" y="541" width="384" height="636" viewBox="768 32 256 424"><use href="#scene38"/></svg>
-  <svg x="2872" y="541" width="384" height="636" viewBox="1024 32 256 424"><use href="#scene38"/></svg>
-  <rect class="focus" x="2373" y="814" width="50" height="81"/>
-  <rect class="focus" x="2771" y="814" width="50" height="81"/>
-  <rect class="focus" x="3169" y="814" width="50" height="81"/>
-  <text x="2076" y="1224" class="small strong">输入与掩码</text>
-  <text x="2474" y="1224" class="small strong green">Video-OSOR</text>
-  <text x="2872" y="1224" class="small strong">参考背景</text>
-  <text x="2076" y="1306">人物和大片阴影已去除，但墙边的灭火器未复原，局部仍显模糊。</text>
+<g transform="translate(1720,0)" aria-label="仍然缺失的扶手">
+  <text y="502" class="h2">仍然缺失的扶手</text>
+  <text x="1536" y="501" class="mono small gray right">M_0006 · 帧 68 · 局限示例</text>
+  <svg x="0" y="539" width="372" height="372" viewBox="0 896 128 128"><use href="#seat"/></svg>
+  <svg x="388" y="539" width="372" height="372" viewBox="128 896 128 128"><use href="#seat"/></svg>
+  <svg x="776" y="539" width="372" height="372" viewBox="384 896 128 128"><use href="#seat"/></svg>
+  <svg x="1164" y="539" width="372" height="372" viewBox="512 896 128 128"><use href="#seat"/></svg>
+  <text x="0" y="962" class="small">输入与遮罩</text>
+  <text x="388" y="962" class="small">Video-OSOR</text>
+  <text x="776" y="962" class="small green strong">SATR-G</text>
+  <text x="1164" y="962" class="small">离线参考帧</text>
+  <text y="1043" class="h3">两把椅子之间仍然空着。误差略有下降，扶手的弧线却没有回来。</text>
+  <text y="1102" class="small gray">帧 61–76，整块裁片的 RGB 平均绝对误差从 12.30 降至 12.11。</text>
 </g>
+<path class="hair" d="M108 1151H3256"/>
+<text x="108" y="1304" class="metric green">−12.51<tspan font-size="78">%</tspan></text>
+<text x="615" y="1222" class="h3">9 段压缩存档，估计遮罩内 RGB 平均绝对误差从 9.703 降至 8.489</text>
+<text x="615" y="1280" class="small">SATR-G 对齐其他帧，用露出的背景和稳定的邻帧输出校正残影。证据太少时保留原结果。</text>
+<text x="615" y="1331" class="small gray">对压缩存档输出做后处理，非重跑模型。九段等权，红色实物可能被误计为遮罩。开发示例不计分。</text>
+<path class="hair" d="M2334 1180V1334"/>
+<text x="2394" y="1222" class="h3">独立合成对照 · 24 段</text>
+<text x="2394" y="1280">V2  7.56<tspan class="green strong">  →  SATR-G  3.40</tspan></text>
+<text x="2394" y="1331" class="small gray">已知遮罩内 RGB 平均绝对误差，非实拍验证。</text>
 <path class="rule" d="M108 1368H3256"/>
 
 <!-- Three aligned columns: inference, paired images and complete video benchmark. -->
 <path class="hair" d="M1138 1430V2055 M2226 1430V2055"/>
 <g transform="translate(108,0)">
-  <text y="1466" class="h2">方法</text>
+  <text y="1466" class="h2">Video-OSOR</text>
   <text x="972" y="1465" class="small right gray">沿用 OSOR 权重，无需重训</text>
   <text y="1550" class="h3">单图：按像素决定保留多少原图</text>
   <text y="1610">原版在潜空间混合。我们采用确定性 VAE 编码，</text>
@@ -150,7 +146,7 @@ a { text-decoration: none }
 
 <g transform="translate(2284,0)" aria-label="视频评测">
   <text y="1466" class="h2">视频结果</text>
-  <text x="972" y="1465" class="small right gray">PROVE-M · 80 段 · 逐视频取均值</text>
+  <text x="972" y="1465" class="small right gray">PROVE-M · 80 段 · 历史评测</text>
   <text y="1610" class="metric green">−41.1<tspan font-size="78">%</tspan></text>
   <text x="972" y="1554" class="h3 right">编辑区帧间对齐误差</text>
   <text x="972" y="1608" class="small right gray">相对逐帧 OSOR</text>
@@ -164,16 +160,16 @@ a { text-decoration: none }
   <text x="972" y="1854" class="mono right">0.01177</text>
   <text y="1921" class="green strong">Video-OSOR</text><rect x="236" y="1894" width="287.20" height="26" class="green"/>
   <text x="972" y="1921" class="mono right green strong">0.01172</text>
-  <text y="2000" class="small">本方法与全图光流融合（PixelFlow）的对齐误差接近。</text>
-  <text y="2048" class="small">全图感知差异 tLPIPS ↓：本方法 0.03922，PixelFlow 0.03034。</text>
+  <text y="2000" class="small">Video-OSOR 与 PixelFlow 的对齐误差接近。</text>
+  <text y="2048" class="small">全图 tLPIPS ↓：Video-OSOR 0.03922，PixelFlow 0.03034。</text>
 </g>
 <path class="rule" d="M108 2110H3256"/>
 <text x="108" y="2178" class="h2 red">结论</text>
-<text x="261" y="2178" class="h2">全图增益主要来自背景保护。帧间误差能衡量连续性，却不能告诉我们墙边的灭火器还在不在。</text>
-<text x="108" y="2245" class="h3 red">探索</text>
-<text x="261" y="2245">9 段压缩视频中，用邻帧回填后，估计掩码内的平均误差下降 <tspan class="strong">3.06%</tspan>，未达预设门槛。上表的 80 段评测不含这一步。</text>
+<text x="261" y="2178" class="h2">保护背景能减少改动，跨帧回填还需要可见证据。画面更连贯，不代表被遮挡的结构一定正确。</text>
+<text x="108" y="2245" class="h3 red">取舍</text>
+<text x="261" y="2245">661 帧的估计遮罩非空。相对原结果，SATR-G 有 6 帧误差增加超过 1（0–255）；检测光照变化的 SATR-W 有 1 帧，平均误差降幅较小（9.73%）。</text>
 <text x="108" y="2312" class="note gray">Zhou 等，OSOR · arXiv:2606.28094　 /　 Li 等，PROVE · arXiv:2605.14534</text>
-<text x="3256" y="2312" class="note right gray">上表视频指标来自时序 α 修正前的 80 段评测，修正后尚未全量复测。</text>
+<text x="3256" y="2312" class="note right gray">80 段历史评测早于时序 α 修正，不包含上述回填实验。</text>
 </svg>
 </body>
 </html>

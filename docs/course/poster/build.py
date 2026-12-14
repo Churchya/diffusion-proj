@@ -23,9 +23,15 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "poster.html"
 EXAMPLES = HERE.parents[2] / "examples"
 WIDTH_MM, HEIGHT_MM = 841, 594
+GALLERY = HERE.parents[2] / "demo/site/img"
+RESULTS = HERE.parent / "experiments/challengers/results"
+METHODS = {
+    "guard": "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d",
+    "illum": "464b0f264db5884b95d3dc5433d4e15bd646782ba763c3f5dfd60f59521266b5",
+}
 SHEETS = {
-    "0017": "b87a85fdcb6ce26ba264ed052c8d65889c0b4c261a16b8b63882a43e9c0e0185",
-    "0038": "1a7444e74309089f6625c7b698230be6b5c27e1f30712bd803ff7667efd4de45",
+    "lamp": ("M_0008", 60, "fcb0954f9895b0c474855102a81cb613db333d6b3a7eb95949e97ae23a216458"),
+    "seat": ("M_0006", 68, "474a450c8891fb7590c1a885d69bcd6b10eea5939ba6c073f99b913f2e370d45"),
 }
 
 
@@ -35,39 +41,101 @@ def require(condition, message):
 
 
 def verify_exploration(html):
-    # This separate postprocessor is not one of the 80-video benchmark rows.
-    heldout = HERE.parent / "experiments" / "paired" / "heldout.json"
-    require(heldout.is_file(), "Missing experiments/paired/heldout.json: cannot verify poster.")
-    data = json.loads(heldout.read_text(encoding="utf-8"))
-    rows = data["records"]
-    require(len(rows) == len({r["clip"] for r in rows}) == 9, "Review the held-out clip count.")
-    portrait = {"M_0005", "M_0013", "M_0038"}
-    require(all(r["panel_hw_after_trim"] == ([423, 256] if r["clip"] in portrait else [223, 456])
-                for r in rows), "Check MP4 orientation and post-trim geometry.")
-    baseline = sum(r["B"]["mae"] for r in rows)
-    candidate = sum(r["V2"]["mae"] for r in rows)
-    relative = 1 - candidate / baseline  # ratio of clip means, not mean of the ratios
-    n_improved = sum(r["V2"]["mae"] <= .99 * r["B"]["mae"] for r in rows)
-    require(f"{relative:.2%}" in html and f"{relative:.2%}" == "3.06%" and relative < .05,
-            "Review the separate mean-MAE change and decision.")
-    require(n_improved == 4 and not data["evaluation"]["passed"], "Review the activation gate.")
-    print(f"Verified independent exploration: MAE {baseline/9:.3f} to {candidate/9:.3f}, "
-          f"down {relative:.2%}; {n_improved}/9 clips at least 1% better, not enabled.")
+    """Two posterior diagnostics, not rows in the 80-video benchmark."""
+    manifest = json.loads((GALLERY / "recovery.json").read_text(encoding="utf-8"))
+    clips = manifest["clips"]
+    roster = {name for name, row in clips.items() if not row["development"]}
+    require(len(roster) == 9 and "M_0008" not in roster and "M_0017" not in roster,
+            "Check replay/development split.")
+    require(manifest["code_sha256"]["candidate"] == METHODS["guard"], "Unexpected gallery variant.")
+    terms = []
+    for name, method in METHODS.items():
+        data = json.loads((RESULTS / f"{name}-archive/result.json").read_text(encoding="utf-8"))
+        require(data["sha256"] == method, "Changed postprocessor.")
+        rows = data["records"]
+        require(len(rows) == 9 and {r["clip"] for r in rows} == roster, "Mismatched archive clips.")
+        for row in rows:
+            entry = clips[row["clip"]]
+            require(entry["blob"] == row["blob"] and entry["yuv_sha256"] == row["yuv_sha256"]
+                    and entry["mask_pixels"] == row["mask_pixels"] and row["frames"] == 76,
+                    "Mismatched decode or mask.")
+            if name == "guard":
+                require(row["prediction_sha256"] == entry["candidate_sha256"], "Output hash mismatch.")
+        base = sum(r["B"]["mae"] for r in rows) / len(rows)
+        test = sum(r["X"]["mae"] for r in rows) / len(rows)
+        gain = 1 - test / base
+        scored = sum(r["scored"] for r in rows)
+        worse = sum(r["X"]["worse_over_one"] for r in rows)
+        require(scored == 661 and worse == (6 if name == "guard" else 1), "Review frame totals.")
+        if name == "guard":
+            terms.extend([f"{base:.3f}", f"{test:.3f}", f"−{gain:.2%}"])
+        else:
+            terms.append(f"{gain:.2%}")
+        print(f"Verified {name}: estimated-mask RGB MAE {base:.3f} to {test:.3f}, "
+              f"gain {gain:.2%}, rises over 1 on {worse}/{scored} frames.")
+    require(all(t in re.sub(r"<[^>]+>", "", html) for t in terms), "Review aggregate values.")
+    require("估计遮罩内 RGB 平均绝对误差" in html and "非重跑模型" in html
+            and "661 帧的估计遮罩非空" in html and "6 帧误差增加超过 1" in html,
+            "Review the denominator and caveat next to the results.")
+
+
+def verify_controls(html):
+    """Read only the separately scored controls, with their own known masks."""
+    data = json.loads((RESULTS / "guard-controls.json").read_text(encoding="utf-8"))
+    require(data["split"] == "confirmation" and data["passed_controls"] and all(data["checks"].values()),
+            "Review the independent control decision.")
+    summary = {r["method"]: r["results"]["all"]["mae"] for r in data["runs"]}
+    ids = None
+    for label in ("v2", "guard"):
+        source = RESULTS / f"{label}-confirmation/result.json"
+        run = json.loads(source.read_text(encoding="utf-8"))
+        rows = run["records"]
+        names = {r["clip"] for r in rows}
+        require(len(rows) == len(names) == 24 and all(r["frames"] == 13 for r in rows),
+                "Check the synthetic sequence count.")
+        if label == "guard":
+            require(ids == names and run["sha256"] == METHODS["guard"], "Mismatched confirmation run.")
+        ids = names
+        avg = sum(r["X"]["mae"] for r in rows) / len(rows)
+        require(abs(summary[run["candidate"]] - avg) < 1e-9 and f"{avg:.2f}" in html,
+                "Review synthetic control MAE.")
+        print(f"Verified {label}: synthetic known-mask RGB MAE {avg:.2f} across 24 scenes.")
+
+
+def gallery_terms(html):
+    manifest = json.loads((GALLERY / "recovery.json").read_text(encoding="utf-8"))
+    require(manifest["columns"] == ["input", "B", "prior", "candidate", "reference"],
+            "Unexpected column order.")
+    terms = []
+    for name, (clip, frame, digest) in SHEETS.items():
+        row = manifest["gallery"][name]
+        require(row["clip"] == clip and row["shown"] == frame == row["first"] + 7,
+                "Review frame selection.")
+        require(f'{clip} · 帧 {frame}' in html and f'帧 {row["first"]}–{row["last"]}' in html,
+                "Incorrect frame labels.")
+        offsets = re.findall(r'viewBox="(\d+) 896 128 128"><use href="#' + name + r'"', html)
+        require(offsets == ["0", "128", "384", "512"], "Review same-time SVG windows.")
+        with Image.open(GALLERY / f"recovery-{name}.png") as im:
+            require(im.size == (640, 2048) and im.mode == "RGB"
+                    and sha256(im.tobytes()).hexdigest() == digest == manifest["sheet_rgb_sha256"][name],
+                    "Changed RGB sprite.")
+            patches = [im.crop((128*i, 0, 128*(i+1), 2048)) for i in range(5)]
+            for column, key in enumerate(("B", "prior", "candidate"), 1):
+                score = sum(ImageStat.Stat(ImageChops.difference(patches[column], patches[4])).mean)/3
+                require(abs(score - row["methods"][key]["whole_crop_mae"]) < 1e-9,
+                        f"Metric does not match pixels: {name}/{key}")
+                if key != "prior" or name == "lamp":
+                    terms.append(f"{score:.2f}")
+    return terms
 
 
 def verify_source():
     html = SOURCE.read_text(encoding="utf-8")
     require("<script" not in html.lower() and "url(" not in html.lower(), "Expected a static page.")
     refs = re.findall(r'href="([^"]+)"', html)
-    expected = {f"../../../examples/prove_m/M_{n}_advantage_preview.png" for n in SHEETS}
+    expected = {f"../../../demo/site/img/recovery-{name}.png" for name in SHEETS}
     require({x for x in refs if not x.startswith("#")} == expected, "Unexpected image references.")
-    for n, signature in SHEETS.items():
-        file = EXAMPLES / "prove_m" / f"M_{n}_advantage_preview.png"
-        require(sha256(file.read_bytes()).hexdigest() == signature, f"Review changed crop bounds in {file.name}")
-    with Image.open(EXAMPLES / "prove_m" / "M_0017_advantage_preview.png") as preview:
-        img = preview.convert("RGB")
-        patches = [img.crop((456 * i + 393, 145, 456 * i + 450, 179)) for i in range(1, 5)]
-        errors = [sum(ImageStat.Stat(ImageChops.difference(p, patches[3])).mean) / 3 for p in patches[:3]]
+    local = gallery_terms(html)
     still = json.loads((EXAMPLES / "corne_comparison4.json").read_text())["mask_conditions"]["object"]
     video = json.loads((EXAMPLES / "prove_m_summary.json").read_text())
     keys = ("vanilla", "pixel_flow", "ours")
@@ -76,7 +144,7 @@ def verify_source():
             "PROVE-M counts have changed.")
     warp = [video[k]["warp_err_edit"]["mean"] for k in keys]
     gain = still["psnr_full"]["osor_alpha"] - still["psnr_full"]["osor"]
-    terms = [f"{x:.2f}" for x in errors] + [f"{gain:+.2f}", f"−{1 - warp[2]/warp[0]:.1%}"]
+    terms = local + [f"{gain:+.2f}", f"−{1 - warp[2]/warp[0]:.1%}"]
     for key, digits in (("psnr_full", 2), ("psnr_object", 2), ("outside_mae", 5)):
         terms.extend(f"{still[key][model]:.{digits}f}" for model in ("osor", "osor_alpha"))
     terms += [f"{x:.5f}" for x in warp] + [f"{video[k]['tlpips']['mean']:.5f}" for k in keys[1:]]
@@ -86,6 +154,7 @@ def verify_source():
             "Recheck the zero-based alignment-error bars.")
     print("Verified archive figures:", ", ".join(terms).replace("−", "-"))
     verify_exploration(html)
+    verify_controls(html)
 
 
 def browser_path(browser):
@@ -113,7 +182,7 @@ def validate_and_preview(pdf, png):
         w, h = map(float, size.groups())
         text = subprocess.check_output(["pdftotext", "-raw", pdf, "-"]).decode("utf-8")
         imgs = subprocess.check_output(["pdfimages", "-list", pdf]).decode()
-        require(all(re.search(fr"{a}\s+{b}\s+", imgs) for a, b in [(2280, 512), (1280, 912)]),
+        require(len(re.findall(r"image\s+640\s+2048\s", imgs)) >= 2,
                 "Missing archive image sheet.")
         subprocess.run(["pdftoppm", "-scale-to", "2400", "-singlefile", "-png", pdf, png.with_suffix("")],
                        check=True)
@@ -123,13 +192,15 @@ def validate_and_preview(pdf, png):
             page = doc[0]
             w, h = page.rect.width, page.rect.height
             text = page.get_text()
-            require({(2280, 512), (1280, 912)} <= {x[2:4] for x in page.get_images()}, "Missing archive image sheet.")
+            require(len({x[0] for x in page.get_images() if x[2:4] == (640, 2048)}) >= 2,
+                    "Missing archive image sheet.")
             scale = 2400 / w
             page.get_pixmap(matrix=pymupdf.Matrix(scale, scale)).save(png)
     require(abs(w*25.4/72 - WIDTH_MM) < .6 and abs(h*25.4/72 - HEIGHT_MM) < .6, "Expected A1 landscape.")
     compact = "".join(text.split())
-    for label in ["OutoftheMask", "一步扩散擦除中的背景保真与跨帧一致性", "出口标志", "灭火器",
-                  "0.01172", "0.03034", "0.03922", "4.95", "41.1", "结论", "PROVE", "探索", "3.06%", "未达预设门槛"]:
+    for label in ["OutoftheMask", "一步扩散擦除中的背景保真与跨帧一致性", "车灯", "扶手", "SATR-G", "SATR-W",
+                  "0.01172", "0.03034", "0.03922", "4.95", "41.1", "结论", "PROVE", "取舍", "12.51%", "9.73%", "估计遮罩内",
+                  "独立合成对照", "7.56", "3.40", "已知遮罩内", "非实拍验证"]:
         require(label in compact, f"Missing PDF text: {label}")
     print(f"One searchable A1 page: {w*25.4/72:.2f} × {h*25.4/72:.2f} mm")
 
@@ -147,6 +218,7 @@ def main():
         pdf, png = Path(work) / "poster.pdf", Path(work) / "poster.png"
         command = [browser_path(args.browser), "--headless", "--disable-gpu", "--disable-background-networking",
                    "--disable-extensions", "--disable-sync", "--disable-component-update",
+                   "--host-resolver-rules=MAP * ~NOTFOUND",
                    "--no-first-run", "--no-default-browser-check", "--no-pdf-header-footer",
                    f"--user-data-dir={work}/profile", f"--print-to-pdf={pdf}"]
         if args.no_sandbox:
