@@ -102,6 +102,29 @@ def index():
     return FileResponse(SITE / "index.html", media_type="text/html")
 
 
+# Publish individual course artifacts, never an arbitrary path or the examples tree.
+_ARCHIVE = {
+    name: ROOT / "examples" / name
+    for name in ("corne_comparison4.jpg", "corne_comparison4.json", "prove_m_summary.json")
+}
+_ARCHIVE.update({
+    name: ROOT / "examples" / "prove_m" / name
+    for name in (
+        "M_0038_advantage.mp4", "M_0038_advantage_preview.png",
+        "M_0017_advantage.mp4", "M_0017_advantage_preview.png",
+    )
+})
+
+
+@app.api_route("/archive/{name}", methods=["GET", "HEAD"])
+def archive(name: str):
+    path = _ARCHIVE.get(name)
+    if path is None or not path.is_file() or path.resolve() != path:
+        raise HTTPException(status_code=404, detail="Unknown archive asset")
+    # FileResponse handles byte ranges, including seeking in the MP4s.
+    return FileResponse(path)
+
+
 @app.get("/api/status")
 def status():
     return {

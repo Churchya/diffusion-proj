@@ -2,7 +2,8 @@
 
 课程项目的展示网页 + 实时交互 demo：
 
-- **静态叙事**：任务、问题、两种方法、实验设置、结果、结论与边界、复现信息
+- [**单图对照**](http://localhost:7860/#results)：切换四个场景，比较 SDXL、ObjectClear、原版 OSOR、OSOR + Alpha 与干净参考图。
+- [**视频回放**](http://localhost:7860/#video)：拖动车库片段的时间轴，切换右侧对照，查看走廊出口灯的同位置原色放大。视频与指标来自仓库归档，不是现场推理或最新代码重跑。
 - **实时 demo**：上传图片、画笔 mask，运行 OSOR-SDXL 与 SDXL-Inpainting，并排查看结果和耗时
 
 ![Demo screenshot](screenshot.jpg)
@@ -29,7 +30,15 @@ ssh -L 7860:127.0.0.1:7860 <host>
 DEMO_PRELOAD=0 .venv/bin/python demo/server.py
 ```
 
-可用环境变量：
+预览模式下，单图对照和短视频均可直接查看。现场单图推理按钮停用；不需要下载额外媒体。若浏览器不支持 MP4，默认显示帧号 60 的静图。点击「五路原片」或「第 60 帧」可核对完整对照。
+
+## 结果来源
+
+- 单图来自 [CORNE-Val 联系表](../examples/corne_comparison4.jpg)，表格取 [四种方法统计](../examples/corne_comparison4.json) 的 `mask_conditions.object`（218 对，不混入其他掩码条件）。PSNR 以干净参考图为准，背景改动以输入图为准；改进幅度相对原版 OSOR 计算。
+- 视频来自 [PROVE-M](../examples/prove_m/)。以 16 fps 回放 81 帧（编号 0–80）；这是播放帧率，不是推理速度。表格取 [80 段历史评测](../examples/prove_m_summary.json) 中的 `warp_err_edit.mean`、`outside_mae.median`、`tlpips.mean`。41.1% 是相对逐帧 OSOR 的擦除区对齐误差降幅，不是主观闪烁率。
+- [M_0017 的帧 60](../examples/prove_m/M_0017_advantage_preview.png) 上排每列宽 456 像素。取各列内同一区域 `x=[393,450), y=[145,179)`，与第 5 列干净参考帧逐通道做绝对差再取均值（RGB 0–255）。该局部仅演示背景保真，不代表整段视频。
+
+## 环境变量
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -42,10 +51,12 @@ DEMO_PRELOAD=0 .venv/bin/python demo/server.py
 
 ```text
 demo/
-├── server.py          # FastAPI：静态页 + /api/remove + /api/status + /samples
+├── server.py          # FastAPI：静态页、/archive 白名单、推理和样例 API
 ├── site/
 │   ├── index.html     # 展示页
 │   ├── style.css      # 视觉系统
+│   ├── showcase.css   # 单图与视频对照排版
+│   ├── showcase.js    # 联系表切换、同步回放、静图回退
 │   ├── app.js         # compare slider / canvas mask / live demo
 │   └── img/           # hero 对比图和结果图
 ├── app.py             # 早期 Gradio 原型（legacy，不是展示入口）
