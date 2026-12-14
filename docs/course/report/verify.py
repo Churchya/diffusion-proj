@@ -111,7 +111,7 @@ def data():
     directory = EXP / "paired"
     for name, digest in (
         ("comparison.png", "0b5f7f6f77395bf8508cd8405610f9c140dd0e1cae67c3533957f7d18bcb3f63"),
-        ("heldout.json", "8d4f741b0e5e28fab22782deb5475ae3a46f8d8e4d5c8f076bbcd4c323682c56"),
+        ("heldout.json", "15720f750b1a229e74aa1342204fc451986dbf7329ae6a0110dde675789afcfb"),
     ):
         path = directory / name
         data_bytes = path.read_bytes() if name.endswith(".png") else path.read_text(encoding="utf-8").encode()

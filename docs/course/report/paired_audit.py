@@ -93,14 +93,14 @@ def heldout_macros(directory: Path):
         all(r["V2"]["worse_over_one"] <= .1*r["scored"] for r in clips),
         sum(r["V2"]["outside_channels"] for r in clips) == 0,
     )
-    check(checks == (False, True, False, True, True, True, True) and hits == 3 and
+    check(checks == (False, True, False, False, False, False, True) and hits == 4 and
           not doc["evaluation"]["passed"], "Unexpected held-out decision; revise the report")
     rest = [r for r in clips if r["clip"] != "M_0003"]
     drop = 100*(1-second["mae"]/b["mae"])
     reduced = 100*(1-sum(r["V2"]["mae"] for r in rest)/sum(r["B"]["mae"] for r in rest))
     share = 100*gains["M_0003"]/sum(gains.values())
-    check((first["worse_over_one"], second["worse_over_one"]) == (60, 5)
-          and round(drop, 2) == 1.57 and round(reduced, 2) == .09 and round(share, 1) == 94.4,
+    check((first["worse_over_one"], second["worse_over_one"]) == (53, 18)
+          and round(drop, 2) == 3.06 and -.22 < reduced < -.20 and share > 100,
           "Unexpected concentration or frame count; revise the report")
     return dict(HeldRows="\n".join(table), HeldDrop=f"{drop:.2f}"+r"\%",
                 HeldShare=f"{share:.1f}"+r"\%", HeldOther=f"{reduced:.2f}"+r"\%")

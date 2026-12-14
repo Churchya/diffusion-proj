@@ -56,8 +56,8 @@ def _panel_rows(base, directory):
                 yy, xx = np.where(mask[ix] & (prototype != base_image).any(axis=2))
                 if not len(yy):
                     yy, xx = np.where(mask[ix])
-                x = int(np.clip(np.median(xx)-72, 0, 456-144))
-                y = int(np.clip(np.median(yy)-87, 0, 223-175))
+                x = int(np.clip(np.median(xx)-72, 0, base_image.shape[1]-144))
+                y = int(np.clip(np.median(yy)-87, 0, base_image.shape[0]-175))
             samples = [data["overlay"][ix], base_image, predictions["V1"][0][ix],
                        prototype, data["reference"][ix]]
             scores = [row[k+"_l1"]/(3*row["mask_pixels"]) for k in ("B", "V1", "V2")]

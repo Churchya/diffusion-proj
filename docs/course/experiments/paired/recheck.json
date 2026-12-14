@@ -1,0 +1,120 @@
+{
+  "note": "Compressed archive regression. Geometric correction for 5,13,38; all frames rerun. Original thresholds unchanged.",
+  "scores": {
+    "B": {
+      "mae": 9.703428844096791,
+      "temporal": 4.070825020063764,
+      "coverage": 0.0,
+      "outside_channels": 0,
+      "better": 0,
+      "tied": 661,
+      "worse": 0,
+      "worse_over_one": 0
+    },
+    "V1": {
+      "mae": 9.762431922716708,
+      "temporal": 4.22739127365571,
+      "coverage": 0.11104949377503791,
+      "outside_channels": 0,
+      "better": 116,
+      "tied": 354,
+      "worse": 191,
+      "worse_over_one": 53
+    },
+    "V2": {
+      "mae": 9.40625573029308,
+      "temporal": 4.082205257440917,
+      "coverage": 0.1001753903942885,
+      "outside_channels": 0,
+      "better": 273,
+      "tied": 260,
+      "worse": 128,
+      "worse_over_one": 18
+    }
+  },
+  "scored_frames": 661,
+  "total_frames": 684,
+  "gain_vs_B_pct": 3.0625577677575233,
+  "gain_per_clip_pct": {
+    "M_0001": 2.626713643156453,
+    "M_0002": 0.0,
+    "M_0003": 33.99795773871153,
+    "M_0004": -2.648490687218996,
+    "M_0005": 1.4202881914617493,
+    "M_0006": 1.2122560962373186,
+    "M_0007": 0.0,
+    "M_0013": -1.2394693508584353,
+    "M_0038": -7.27856981422883
+  },
+  "n_at_least_1pct": 4,
+  "leave_one_out_gain_pct": {
+    "M_0001": 3.1182459511010396,
+    "M_0002": 3.1824897924558893,
+    "M_0003": -0.2076451718676875,
+    "M_0004": 3.446946588190969,
+    "M_0005": 3.595523822704283,
+    "M_0006": 3.4496181214972443,
+    "M_0007": 3.2888989450040373,
+    "M_0013": 3.5417460165842574,
+    "M_0038": 4.25382190014364
+  },
+  "largest_contributor": "M_0003",
+  "exclusion_gain_pct": -0.2076451718676875,
+  "best_frame": {
+    "clip": "M_0003",
+    "frame": 25,
+    "mask_pixels": 112,
+    "B": 11.571428571428571,
+    "V1": 2.4464285714285716,
+    "V2": 2.4166666666666665,
+    "V2_delta": -9.154761904761905,
+    "worse_by_over_one": false
+  },
+  "worst_frame": {
+    "clip": "M_0004",
+    "frame": 74,
+    "mask_pixels": 8412,
+    "B": 6.934577587573308,
+    "V1": 32.982445712474245,
+    "V2": 13.659454747186558,
+    "V2_delta": 6.724877159613251,
+    "worse_by_over_one": true
+  },
+  "nearest_to_plus_one": {
+    "clip": "M_0038",
+    "frame": 78,
+    "mask_pixels": 16533,
+    "B": 9.591080465331963,
+    "V1": 10.817294703522249,
+    "V2": 10.615576926954173,
+    "V2_delta": 1.02449646162221,
+    "worse_by_over_one": true
+  },
+  "threshold_sensitivity": [
+    {
+      "clip": "M_0038",
+      "frame": 78,
+      "mask_pixels": 16533,
+      "B": 9.591080465331963,
+      "V1": 10.817294703522249,
+      "V2": 10.615576926954173,
+      "V2_delta": 1.02449646162221,
+      "worse_by_over_one": true
+    }
+  ],
+  "checks": {
+    "mae_at_least_5pct_better_than_B": false,
+    "mae_better_than_V1": true,
+    "clips_improved_1pct_vs_B": false,
+    "temporal_not_worse_than_B_or_V1": false,
+    "no_clip_regresses_over_5pct": false,
+    "per_clip_over_one_at_most_10pct": false,
+    "unchanged_outside": true
+  },
+  "rejected_clips": [
+    "M_0038"
+  ],
+  "pass_stage2": false,
+  "preview_panels": 165,
+  "worst_preview_panel_mae": 2.4915067002333937
+}

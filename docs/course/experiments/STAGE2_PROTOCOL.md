@@ -49,3 +49,11 @@ rectangle. A synthetic nearest-background fill, not OSOR, is the fallback.
 Require V2 to beat or tie V1 on mean MAE over the eight non-translation clips.
 On the independent permanently occluded control, require no reuse and no
 other changes. Synthetic successes cannot compensate for real proxy failures.
+
+**Decoder correction (no threshold or split changes).** Pixel count alone
+cannot identify orientation. Use the pinned MP4 track dimensions and AVC
+sample description, verified against the expected grid shape. M_0005,
+M_0013 and M_0038 are portrait 768 x 912, each panel 256 x 456; the other
+eight grids are 1368 x 512, each panel 456 x 256. Exclude the first 33 rows
+of each panel in either orientation. Recompute B, V1 and V2 on all clips.
+Earlier aggregate figures computed with one shared width are invalid.

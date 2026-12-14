@@ -38,7 +38,7 @@ python verify.py
 - [逐帧复核脚本](paired_audit.py) 从 [开发集](../experiments/paired/development.csv) 与 [留出集](../experiments/paired/heldout.csv) 的逐帧 L1 及掩膜像素数重算结果，检查时点划分、跨时间缺口的排除、每片误差与回填比例、退步帧数、事后选例和 7 项判据。两条开发片段共 162 帧，仅作方法设计与示例；其余 9 段每段剔除已见的 5 帧，留下 684 个时点，其中 23 个时点掩膜为空（均在 M_0003），661 个可评分。它们并非 9 个从未看过的新场景。
 - [冻结方案](../experiments/STAGE2_PROTOCOL.md) 规定存档、V1、V2 统一按整数 BT.601 把 YUV 转成 RGB。按整段累计像素绝对差除以通道数和掩膜面积，未回填像素也计分，再将各段等权平均。同位置残差变化只取相邻时点的掩膜交集，不是光流误差。图 5 来自这次配对比较，不能与早期 PNG 或另一条 RGB 解码路径混用。
 - [开发集门框诊断](../experiments/paired/door.json)：去掉顶部 33 行后，事后选取窗口 `x=47, y=20, w=40, h=100`。在两种方法都能取样的行上测量水平边缘绝对偏差。五个来源帧的中位数分别从 3 像素降为 0；这不是整个画面的误差。
-- 表 4 固定采用项目[归档结果](../experiments/paired/heldout.json)。Linux 和 Windows 重算都得到 V2 的 MAE 约 20.937；M_0038 第 11 号帧的退步幅度在 1 的阈值附近，平台上浮点运算差异会使超过 1 的帧数为 5 或 4。报告采用服务器归档的 5 帧，判定结果不变。
+- 表 4 采用[按横竖布局重解码的结果](../experiments/paired/heldout.json)。旧版把三段竖屏混排，相关聚合结果作废。修正后 V2 的 MAE 从 9.703 降至 9.406，但同位置残差略升，车库片段退步，方案不启用。
 - 图像与视频主表是 [1e9216e](https://github.com/Churchya/diffusion-proj/commit/1e9216e) 归档实验。[d766ffb](https://github.com/Churchya/diffusion-proj/commit/d766ffb) 修改了视频掩膜与采样；`aa29178` 的部分示例已更新。报告不把旧表当作修订版的新测结果。核对 JSON 不等同于重新跑推理，也不能从汇总表恢复逐片分布。
 
 ## 如需重新评测

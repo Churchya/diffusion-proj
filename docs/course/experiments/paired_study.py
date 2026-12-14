@@ -106,14 +106,15 @@ def evaluate(base, out, split):
         label = f"M_{cid:04d}"
         data = decode(base, cid)
         stats, details, _ = compare(data, label)
-        stats.update(blob=data["blob"], yuv_sha256=data["yuv_sha256"])
+        stats.update(panel_hw_after_trim=list(data["overlay"].shape[1:3]),
+                     blob=data["blob"], yuv_sha256=data["yuv_sha256"])
         records.append(stats)
         rows.extend(details)
         print(label, *(f"{k} {stats[k]['mae']:.4f}" if stats[k]['mae'] is not None
                        else f"{k} n/a" for k in METHODS), flush=True)
         del data, _
     files = ("visible_background.py", "aligned_background.py", "archived_clips.py",
-             "check_visible_background.py", "paired_study.py", "STAGE2_PROTOCOL.md")
+             "check_visible_background.py", "paired_study.py", "STAGE2_PROTOCOL.md", "decode_yuv.mjs")
     doc = dict(
         scope="Compressed proxy only. Estimated masks; no new model inference. MAE lower is better.",
         split=split, records=records, total_frames=len(rows),

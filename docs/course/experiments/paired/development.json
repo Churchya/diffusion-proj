@@ -38,6 +38,10 @@
         "worse": 18,
         "worse_over_one": 2
       },
+      "panel_hw_after_trim": [
+        223,
+        456
+      ],
       "blob": "726306ab3ea1c03247777b3b1574cc7cd8ecee24",
       "yuv_sha256": "5c419a1876a7b94119044f1024f22666a20dc3cf667af19d87d29f4e54f8847f"
     },
@@ -77,6 +81,10 @@
         "worse": 2,
         "worse_over_one": 0
       },
+      "panel_hw_after_trim": [
+        223,
+        456
+      ],
       "blob": "c60e93fb29b541e6592a3e62e9d9496ab4be25b1",
       "yuv_sha256": "b75867d031d337440c8c553e1da737de0ffe9d8eeb3d06f6c56bd1719ea14ea7"
     }
@@ -85,9 +93,10 @@
   "code_sha256": {
     "visible_background.py": "8dc99f989bc561f1c9b1598d6124500ae163addfca1ffa41fe496116ea11b219",
     "aligned_background.py": "dc9b09a3fc5eb739b29a8928f1b2dd0f7519ce13e773710a43991e7caeeead04",
-    "archived_clips.py": "033b09b4f276761d8e04369da1225657d2e7e68483f194997f2847bfc8f6c11f",
+    "archived_clips.py": "e376ac5bb817be71e9f5da1b427f6e3dfe31a6e82b93e209a0c3238a49185649",
     "check_visible_background.py": "67de3fef17606feb48a56b59e077249030a407be58bcfd58e63ff7da541e8350",
-    "paired_study.py": "dc6d45352600cdc9a67caaa65186cb3881b7b8f18880c9e91250bac682a7f701",
-    "STAGE2_PROTOCOL.md": "37c7172ae78fd98b30824a8dfdbff94cd8833d4aeeb71f1b25dd185ffd26b24e"
+    "paired_study.py": "851460c374f4d43f3478095141e1628e0156705abbc08150092e3e2277339807",
+    "STAGE2_PROTOCOL.md": "86007009e3a5a87a545353b23ddfb05928a34f21b3241f183a869c36ef3da46f",
+    "decode_yuv.mjs": "556f5a8af07c88cc5fc08bd5a730b05f83a611e9340a8675efee8f02669e69f4"
   }
 }
