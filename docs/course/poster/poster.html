@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Out of the Mask · 一步扩散擦除中的背景保真与跨帧一致性</title>
+<style>
+@page { size: 841mm 594mm; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; padding: 0; background: #f6f2e9 }
+#sheet { display: block; width: 100%; height: auto }
+@media print {
+  html, body, #sheet { width: 841mm; height: 594mm; print-color-adjust: exact }
+}
+text {
+  fill: #171d1b; font: 34px "Liberation Sans", Arial, "Noto Sans CJK SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.serif, .lead, .metric, .formula { font-family: "Liberation Serif", "Times New Roman", serif }
+.mono { font-family: "Liberation Mono", Consolas, monospace }
+.lead { font-size: 222px; letter-spacing: -9px }
+.formula { font-size: 54px; font-style: italic }
+.metric { font-size: 115px; letter-spacing: -3px }
+.kicker { font-size: 31px; letter-spacing: 1.5px }
+.h1 { font-size: 63px; font-weight: 700 }
+.h2 { font-size: 45px; font-weight: 700 }
+.h3 { font-size: 36px; font-weight: 700 }
+.small { font-size: 30px }
+.note { font-size: 27px }
+.strong { font-weight: 700 }
+.italic { font-style: italic }
+.right { text-anchor: end }
+.red { fill: #ad3928 }
+.green { fill: #12604e }
+.gray { fill: #48514f }
+.paper { fill: #f6f2e9 }
+.hair { stroke: #b1afa5; stroke-width: 1.6 }
+.rule { stroke: #242c28; stroke-width: 2.5 }
+.focus { fill: none; stroke: #fff9e9; stroke-width: 3.3 }
+.bar { fill: #89938d }
+a { text-decoration: none }
+</style>
+</head>
+<body>
+<!-- One SVG unit = 0.25 mm. Preserve the viewBox ratio for A-series output. -->
+<svg id="sheet" viewBox="0 0 3364 2376" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-labelledby="title description">
+<title id="title">Out of the Mask · 一步扩散擦除中的背景保真与跨帧一致性</title>
+<desc id="description">复旦大学课程海报。使用已归档的两段 PROVE-M 视频展示出口标志与灭火器的差别，并按图像与视频分别报告结果。</desc>
+<defs>
+  <image id="scene17" href="../../../examples/prove_m/M_0017_advantage_preview.png" width="2280" height="512"/>
+  <image id="scene38" href="../../../examples/prove_m/M_0038_advantage_preview.png" width="1280" height="912"/>
+</defs>
+<rect width="3364" height="2376" class="paper"/>
+
+<!-- Masthead and introduction. -->
+<text x="108" y="110" class="kicker strong">复旦大学</text>
+<text x="290" y="110" class="kicker gray">Diffusion Generative AI for Computer Vision and Science</text>
+<text id="authors" x="3256" y="110" class="right strong">Yuyang Liu · Leon (Churchya)</text>
+<path class="rule" d="M108 148H3256"/>
+<text x="100" y="353" class="lead">Out of <tspan class="italic red">the Mask</tspan></text>
+<text x="1690" y="248" class="h1">一步扩散擦除中的背景保真与跨帧一致性</text>
+<text x="1693" y="320">只圈住人，墙上的影子也该一起消失。逐帧运行单图模型 OSOR 时，</text>
+<text x="1693" y="372">填补的纹理可能前后跳变，连远处的标志也会受影响。</text>
+<path class="rule" d="M108 429H3256"/>
+
+<!-- Each viewBox is a window onto an unaltered archive sheet, not a regenerated sample. -->
+<g aria-label="可见背景的对比">
+  <text x="108" y="502" class="h2">可见的背景：出口标志</text>
+  <text x="2012" y="501" class="mono small gray right">PROVE-M / M_0017 · t = 60</text>
+  <svg x="108" y="541" width="944" height="463.72" viewBox="0 32 456 224"><use href="#scene17"/></svg>
+  <svg x="1068" y="541" width="944" height="463.72" viewBox="1368 32 456 224"><use href="#scene17"/></svg>
+  <rect class="focus" x="921.58" y="774.93" width="118" height="70.39"/>
+  <rect class="focus" x="1881.58" y="774.93" width="118" height="70.39"/>
+  <text x="108" y="1051" class="small strong">输入 · 红色为物体掩码</text>
+  <text x="1068" y="1051" class="small green strong">Video-OSOR · 本方法</text>
+
+  <!-- Selected 57 × 34 window: [393,450) × [145,179) in each 456-px-wide column. -->
+  <g transform="translate(108,1098)">
+    <svg width="279.3" height="166.6" viewBox="849 145 57 34"><use href="#scene17"/></svg>
+    <svg x="315" width="279.3" height="166.6" viewBox="1305 145 57 34"><use href="#scene17"/></svg>
+    <svg x="630" width="279.3" height="166.6" viewBox="1761 145 57 34"><use href="#scene17"/></svg>
+    <svg x="945" width="279.3" height="166.6" viewBox="2217 145 57 34"><use href="#scene17"/></svg>
+    <text y="210" class="small">逐帧 OSOR</text><text x="279" y="210" class="mono right small">7.07</text>
+    <text x="315" y="210" class="small">PixelFlow</text><text x="594" y="210" class="mono right small">6.22</text>
+    <text x="630" y="210" class="small green strong">本方法</text><text x="909" y="210" class="green mono right small strong">3.03</text>
+    <text x="945" y="210" class="small">参考背景</text>
+    <text x="1281" y="36" class="h3">放大白框，看人形和箭头</text>
+    <text x="1281" y="97" class="small">数字为白框内相对参考背景的</text>
+    <text x="1281" y="148" class="small">RGB 平均绝对误差（0–255）。</text>
+    <text x="1281" y="207" class="small gray">单帧局部选例，不代表全片表现。</text>
+  </g>
+</g>
+
+<g aria-label="遮挡区域的失败案例">
+  <text x="2076" y="502" class="h2">被遮挡的细节：灭火器</text>
+  <text x="3256" y="501" class="mono small gray right">PROVE-M / M_0038 · t = 60</text>
+  <svg x="2076" y="541" width="384" height="636" viewBox="0 32 256 424"><use href="#scene38"/></svg>
+  <svg x="2474" y="541" width="384" height="636" viewBox="768 32 256 424"><use href="#scene38"/></svg>
+  <svg x="2872" y="541" width="384" height="636" viewBox="1024 32 256 424"><use href="#scene38"/></svg>
+  <rect class="focus" x="2373" y="814" width="50" height="81"/>
+  <rect class="focus" x="2771" y="814" width="50" height="81"/>
+  <rect class="focus" x="3169" y="814" width="50" height="81"/>
+  <text x="2076" y="1224" class="small strong">输入与掩码</text>
+  <text x="2474" y="1224" class="small strong green">Video-OSOR</text>
+  <text x="2872" y="1224" class="small strong">参考背景</text>
+  <text x="2076" y="1306">人和影子都消失了，但模型没能还原墙边的灭火器。</text>
+</g>
+<path class="rule" d="M108 1368H3256"/>
+
+<!-- Three aligned columns: inference, paired images and complete video benchmark. -->
+<path class="hair" d="M1138 1430V2055 M2226 1430V2055"/>
+<g transform="translate(108,0)">
+  <text y="1466" class="h2">方法</text>
+  <text x="972" y="1465" class="small right gray">沿用 OSOR 权重，无需重训</text>
+  <text y="1550" class="h3">单图：按像素决定保留多少原图</text>
+  <text y="1610">原版在潜空间混合。我们采用确定性 VAE 编码，</text>
+  <text y="1662">再用软掩码 α 合成解码图 G 与原图 I。</text>
+  <text y="1758" class="formula green">Y = α G + (1 − α) I</text>
+  <text y="1754" x="525" class="small gray">α = 0 时，原样保留输入</text>
+  <path class="hair" d="M0 1809H972"/>
+  <text y="1881" class="h3">视频：沿背景运动对齐相邻帧</text>
+  <text y="1941">用可见背景估计遮挡处的运动，沿光流对齐噪声，</text>
+  <text y="1993">再用前后帧平滑 α。只在需要修改的区域，</text>
+  <text y="2045">按对齐可信度混入上一帧的结果。</text>
+</g>
+
+<g transform="translate(1196,0)" aria-label="图像评测">
+  <text y="1466" class="h2">图像结果</text>
+  <text x="972" y="1465" class="small right gray">CORNE-Val · 218 张 · 只圈物体</text>
+  <text y="1610" class="metric green">+4.95<tspan font-size="60"> dB</tspan></text>
+  <text x="972" y="1554" class="h3 right">全图 PSNR</text>
+  <text x="972" y="1608" class="small right gray">相对原版 OSOR</text>
+  <path class="hair" d="M0 1655H972 M0 1730H972 M0 1947H972"/>
+  <text y="1706" class="small gray">区域与指标</text>
+  <text x="660" y="1706" class="small gray right">原版 OSOR</text>
+  <text x="972" y="1706" class="small green right strong">OSOR + α 合成</text>
+  <text y="1787">全图 PSNR ↑</text>
+  <text x="660" y="1787" class="mono right">28.22</text>
+  <text x="972" y="1787" class="mono right green strong">33.17</text>
+  <text y="1854">物体区 PSNR ↑</text>
+  <text x="660" y="1854" class="mono right">22.83</text>
+  <text x="972" y="1854" class="mono right green strong">22.88</text>
+  <text y="1921">背景 MAE ↓</text>
+  <text x="660" y="1921" class="mono right">0.01799</text>
+  <text x="972" y="1921" class="mono right green strong">0.00042</text>
+  <text y="2000" class="small">物体区只提高 0.05 dB。主要变化在背景：</text>
+  <text y="2048" class="small">物体与附带效果之外的像素更接近输入图（0–1）。</text>
+</g>
+
+<g transform="translate(2284,0)" aria-label="视频评测">
+  <text y="1466" class="h2">视频结果</text>
+  <text x="972" y="1465" class="small right gray">PROVE-M · 80 段 · 逐视频取均值</text>
+  <text y="1610" class="metric green">−41.1<tspan font-size="78">%</tspan></text>
+  <text x="972" y="1554" class="h3 right">编辑区帧间对齐误差</text>
+  <text x="972" y="1608" class="small right gray">相对逐帧 OSOR</text>
+  <path class="hair" d="M0 1655H972 M0 1730H972 M0 1947H972"/>
+  <text y="1706" class="small gray">按参考光流对齐 · 掩码外扩 24 像素</text>
+  <text x="972" y="1706" class="small gray right">平均绝对误差 ↓</text>
+  <!-- Linear scale: 0 to .020 mapped to 490 units, no axis truncation. -->
+  <text y="1787">逐帧 OSOR</text><rect x="236" y="1760" width="487.74" height="26" class="bar"/>
+  <text x="972" y="1787" class="mono right">0.01991</text>
+  <text y="1854">PixelFlow</text><rect x="236" y="1827" width="288.29" height="26" class="bar"/>
+  <text x="972" y="1854" class="mono right">0.01177</text>
+  <text y="1921" class="green strong">Video-OSOR</text><rect x="236" y="1894" width="287.20" height="26" class="green"/>
+  <text x="972" y="1921" class="mono right green strong">0.01172</text>
+  <text y="2000" class="small">本方法与全图光流融合（PixelFlow）的对齐误差接近。</text>
+  <text y="2048" class="small">全图感知差异 tLPIPS ↓：本方法 0.03922，PixelFlow 0.03034。</text>
+</g>
+<path class="rule" d="M108 2110H3256"/>
+<text x="108" y="2196" class="h2 red">结论</text>
+<text x="261" y="2196" class="h2">全图增益主要来自背景保护。帧间误差能衡量连续性，却不能告诉我们墙边的灭火器还在不在。</text>
+<text x="108" y="2294" class="note gray">Zhou 等，OSOR · arXiv:2606.28094　 /　 Li 等，PROVE · arXiv:2605.14534</text>
+<text x="3256" y="2294" class="note right gray">视频指标来自时序 α 修正前的 80 段评测，修正后尚未全量复测。</text>
+</svg>
+</body>
+</html>
