@@ -11,7 +11,7 @@
 \newcommand{\Corne}{../../../examples/corne_comparison4.jpg}
 \newcommand{\Garage}{../../../examples/prove_m/M_0038_advantage_preview.png}
 \newcommand{\Sign}{../../../examples/prove_m/M_0017_advantage_preview.png}
-\newcommand{\Pilot}{../experiments/Video-OSOR-prototype-diagnostic.png}
+\newcommand{\Pilot}{../experiments/paired/comparison.png}
 \begin{document}
 \thispagestyle{first}
 \pdfbookmark[1]{Out of the Mask}{title}
@@ -37,14 +37,14 @@
 \end{plate}
 \spread
 \noindent\Accent{摘\quad 要}\quad
-擦除视频中的行人，既要处理身体之外的阴影，又要保留墙上原有的字迹，还要避免每帧生成不同的背景。我们固定单图扩散模型 OSOR 的权重，将其预测的软掩膜复用于像素合成，并沿估计的背景运动对齐噪声、软掩膜和输出。在 CORNE-Val 的 218 个完整配对上，仅标出物体时，相比原版，全图 PSNR 提升 \ImageGain\,dB，物体区仅提升约 0.05\,dB。在 80 段 PROVE-M 归档实验中，编辑区对齐误差较逐帧处理下降 \WarpVsVanilla，与全图光流融合接近。相对后者，局部融合对背景的改动更小，但感知时序误差更高。\par
+擦除视频中的行人，既要处理身体之外的阴影，又要保留墙上原有的字迹，还要避免每帧生成不同的背景。我们固定单图扩散模型 OSOR 的权重，将其预测的软掩膜复用于像素合成，并沿估计的背景运动对齐噪声、软掩膜和输出。在 CORNE-Val 的 218 个完整配对上，仅标出物体时，相比原版，全图 PSNR 提升 \ImageGain\,dB，物体区仅提升约 0.05\,dB。在 80 段 PROVE-M 归档实验中，编辑区对齐误差较逐帧处理下降 \WarpVsVanilla，与全图光流融合接近。相对后者，局部融合更少改动背景，但感知时序误差更高。另在 9 段压缩视频上检验跨帧回填，留出时点的逐段平均误差仅下降 \HeldDrop，未达预设标准。\par
 \smallskip
 \note{\B{关键词}\quad 一步扩散；物体擦除；软掩膜；背景光流；视频修复}
 \spread
 \section{引言}
 图 1 中，两种方法都让人物消失了。若沿着墙缝寻找被人挡住的物件，就能发现两幅输出都与参考画面不同。一个错误的补全也可能在每帧都很稳定。为此，我们将任务拆成三个可分开检验的问题：\B{目标区域是否接近无物体的参考画面，其他位置是否保持原样，相邻帧是否连贯。}
 
-本文以 OSOR Phase II\cite{osor} 为起点。我们先在单图上定位重建误差来自哪里，再把推理过程扩展到具有逐帧掩膜的短视频。最后，用正反两个案例检验一个更直接的想法：被挡住的细节如果在别的帧中出现过，能否直接找回来？
+本文以 OSOR Phase II\cite{osor} 为起点。我们先在单图上定位重建误差来自哪里，再把推理过程扩展到具有逐帧掩膜的短视频。最后，我们尝试借用其他帧中露出的车灯和门框，补全当前画面被挡住的部分，再用开发时没有看过的帧检验这种做法。
 
 \nextsheet{相关工作与单图方法}
 \section{相关工作}
@@ -55,7 +55,7 @@
 ProPainter\cite{propainter} 在图像域和特征域传播可见信息，再利用时空 Transformer 补全。我们不训练视频网络，而是用预训练 RAFT\cite{raft} 估计相邻帧运动，约束单图模型的输入和输出。PROVE\cite{prove} 指出全参考指标与视觉判断可能不一致。我们使用其配对视频做分区评测，下文的光流误差与该论文的 RC 指标不同。
 
 \lead{何时可以直接利用视频中的像素}
-HomoGen\cite{homogen} 通过单应变换把其他帧的可见像素传到待补区域，再将它们作为视频扩散模型的先验。本文主方法传递的是相邻帧的去噪条件和生成结果。第 8 节另做简化试验，只用平移配准取回输入像素，不再用扩散模型修复配准误差。
+HomoGen\cite{homogen} 通过单应变换把其他帧的可见像素传到待补区域，再将它们作为视频扩散模型的先验。本文主方法传递的是相邻帧的去噪条件和生成结果。第 8 节另做简化试验，从前后帧取回可见背景，不再调用生成模型修复配准误差。
 \spread
 \section{单图方法：让未编辑区域保留原像素}
 \subsection{原版 OSOR 的编辑范围}
@@ -138,6 +138,9 @@ $\outmae$ 是输出相对\B{输入}的平均绝对差，单图取 $M\cup S$ 以�
 
 \lead{跨帧变化}
 在干净参考视频上另用 12 次 RAFT 更新估计光流，不做前景补全。将上一输出帧对齐到当前帧，在 $R_t$ 的有效区域内求 RGB 绝对差的均值，再对有效帧对取均值得 $\warperr$。全图版本记为 $E_{\rm all}$。全图 tLPIPS 每隔一对相邻帧计算一次，比较对齐后、无效区域置零的两帧输出。两种时序量都是代理指标，不等同于主观闪烁率。
+
+\lead{回填试验的独立口径}
+第 8 节用压缩对比视频中输入画面的红色叠层估计掩膜，RGB 值取 0 至 255。令残差 $e_t=y_t-g_t$，空间误差取掩膜内 $|e_t|$ 的均值。另在连续两帧掩膜的交集上求 $|e_t-e_{t-1}|$ 的均值，跳过时间缺口。这一项不做光流对齐，只描述同一位置误差的变化。
 
 \nextsheet{实验结果 / CORNE-Val}
 \section{单图结果：增益主要出现在背景}
@@ -231,7 +234,7 @@ $\outmae$ 是输出相对\B{输入}的平均绝对差，单图取 $M\cup S$ 以�
 
 \nextsheet{案例分析 / 探索性实验}
 \section{局部诊断：保留与补全是两件事}
-\subsection{可见背景：出口标志是否仍然清楚？}
+\subsection{可见区域：少改背景能否保住小字？}
 \begin{plate}
 \newcommand{\stile}[2]{\panel{.192\linewidth}{\Sign}{2280}{512}{#1}{145}{#2}{179}}
 \cellname{.192\linewidth}{输入}\hfill
@@ -245,17 +248,15 @@ $\outmae$ 是输出相对\B{输入}的平均绝对差，单图取 $M\cup S$ 以�
 \cellname{.192\linewidth}{\SignFlow}\hfill
 \cellname{.192\linewidth}{\SignVideo}\hfill
 \cellname{.192\linewidth}{参照}
-\captionof{figure}{\C{M_0017} 的第 60 号帧。事后选取走廊右侧的出口标志，放大同一块 $57\times34$ 像素区域。下方为相对干净参考帧的 RGB 平均绝对误差（0 至 255）。}
+\captionof{figure}{\C{M_0017} 第 60 号帧。放大 PNG 中 $57\times34$ 像素的出口标志，下方为相对参考帧的 RGB 平均绝对误差。Video-OSOR 接近输入，说明保留了可见细节，不能据此判断能否补全被挡住的字。}
 \end{plate}
-\noindent
-输入本身的误差为 \SignInput，Video-OSOR 为 \SignVideo，逐帧处理为 \SignOSOR。这里原本就能看到标志，误差下降说明模型少改了背景，不能说明它善于补全被遮挡的字。该裁片来自展示用 PNG，不参与第 7 节统计。
 \spread
 \input{diagnostic.tex}
 
 \nextsheet{复现、结论与文献}
 \section{复现与版本边界}
 \noindent
-从仓库根目录可直接核对下列记录。输入视频、原始权重和逐样本运行目录不随报告分发。为避免混用实验，先复核已有数字，再决定是否重跑推理。
+仓库包含以下可供核对的记录。原始配对视频、模型权重和逐样本运行目录不随报告分发。
 \begin{plate}
 \tabfont
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
@@ -265,19 +266,19 @@ $\outmae$ 是输出相对\B{输入}的平均绝对差，单图取 $M\cup S$ 以�
 单图主表&\sourcecode{examples/corne_comparison4.json}{examples/corne_comparison4.json}，三种掩膜的四方法汇总。\\
 视频主表&\sourcecode{examples/prove_m_summary.json}{examples/prove_m_summary.json}，含四种配置及配对改善比例。\\
 运行版本&\C{1e9216e} 归档主表；\C{d766ffb} 修改时序掩膜和插值。\\
-补充实验&\C{docs/course/experiments/}：估计掩膜、局部裁片和逐帧误差。\\
+回填试验&\C{docs/course/experiments/paired/}，逐帧误差与配对统计。\\
 \bottomrule
 \end{tabular*}
 \end{plate}
 \noindent
-运行 \C{python docs/course/report/verify.py} 可核对主表、图 3 的配对计数、图 4 的裁片与两段压缩视频的误差，无须加载模型。重跑推理则要准备两套数据和各模型权重。项目固定了 OSOR 子模块版本 \C{d5b68e8} 和 ObjectClear 版本 \C{c052d91}。单图运行 \C{run.py} 和 \C{eval_corne_enhanced.py}；视频运行 \C{eval_prove_m.py}。不同版本应分目录运行。
+运行 \C{python docs/course/report/verify.py} 可检查主表、图 3 的配对计数、图 4 的裁片，并由逐帧记录重算表 4，无须加载模型。重跑推理则要准备两套数据和各模型权重。项目固定了 OSOR 子模块版本 \C{d5b68e8} 和 ObjectClear 版本 \C{c052d91}。单图运行 \C{run.py} 和 \C{eval_corne_enhanced.py}；视频运行 \C{eval_prove_m.py}。不同版本应分目录运行。
 
-只有汇总表时，不能还原逐样本分布或计算可信的配对置信区间。图 1、2、4、5 均为事后选取的诊断例，图片与视频的原始输入、掩膜、参考画面分别来自 CORNE-Val 和 PROVE-M。视频个例包含后续导出的展示帧，不用其分数替代归档评测。
+前三张表只有汇总记录，不能还原逐样本分布或配对置信区间。图 1、2、4、5 为事后选取，素材来自 CORNE-Val 和 PROVE-M，部分视频示例在修订后导出。第 8 节的回填试验统一按 BT.601 把 YUV 转成 RGB，不与早期缩略图或旧解码路径的误差混算。
 \spread
 \section{结论}
 在不重新训练的条件下，复用 OSOR 的软掩膜有助于保留已经看得见的纹理。对短视频，引入背景运动约束能减小逐帧独立生成造成的变化，但在全图光流融合已经很平滑的情况下，局部融合主要减少了不必要的背景改动，感知时序误差反而更大。
 
-车灯和门框说明了方法的下一步：先判断有没有可信的可见对应，再决定是否回填。下一轮应在原始配对视频上分别检验掩膜下限、采样方式和可见帧回填，在看结果前固定验收标准，并加入盲评，观察人是否能察觉残影和纹理跳变。
+我们在开发案例 \C{M_0017} 第 60 号帧事后选取门框区域。把 V1 换成 V2 后，五个来源帧的门框边缘水平绝对偏差中位数均从 3 像素降至 0。留出时点中，单帧 MAE 相对存档增量大于 1 的帧数从 60 降到 5，但总收益集中在一段视频，未达到进入原始数据验证的标准，因此默认关闭回填。下一步应分开检验掩膜下限、采样方式与可见来源的可靠性，并让评审在不知道方法名时比较残影和纹理跳变。
 \spread
 \begingroup
 \Small

@@ -2,7 +2,7 @@
 
 **[阅读 8 页 A4 报告](report.pdf)** | [LaTeX 源码](report.tex) | [归档数字](numbers.tex) | [探索性回填实验](../experiments/README.md)
 
-报告回答两个问题：单帧擦除的分数为什么提高，以及视频结果为何有时依然出现残影。第 5、6 页给出四方法的对照；第 7 页用出口标志、车灯和门框说明背景保留与内容补全的区别。
+报告回答两个问题：单帧擦除的分数为什么提高，以及视频结果为何有时依然出现残影。第 5、6 页比较四种方法。第 7 页用出口标志、车灯和门框区分保留与补全，也展示了一个回填后反而出现黑影的反例。9 段压缩视频的留出检验没有达到预先设定的标准，回填仍是探索性方法。
 
 ## 编译
 
@@ -22,7 +22,7 @@ xelatex -no-shell-escape -halt-on-error report.tex
 
 - [单图拼图](../../../examples/corne_comparison4.jpg)，选择第 1、3 行，展示输入和四种方法。
 - [车库预览](../../../examples/prove_m/M_0038_advantage_preview.png)与[走廊预览](../../../examples/prove_m/M_0017_advantage_preview.png)，取同一帧各方法对应区域。
-- [独立回填实验](../experiments/Video-OSOR-prototype-diagnostic.png)，仅取两行四列图像区域；不是 80 段主表的一部分。
+- [回填对照图](../experiments/paired/comparison.png)，选取开发案例两行和留出帧退步最显著的一行；每列裁切坐标一致。图 5 的数值按整帧估计掩膜计，不能作为 80 段主表的新成绩。
 
 ## 复核数字
 
@@ -35,7 +35,10 @@ python verify.py
 脚本只读检查；不运行扩散模型，不下载数据。核对项目[配对清单](../../../assets/corne.tsv)、[单图记录](../../../examples/corne_comparison4.json)与[视频记录](../../../examples/prove_m_summary.json)；由完整精度的均值计算差值和百分比，由配对改善比例还原计数。先检查记录的 SHA-256（文本统一为 LF）。如替换实验，须先核对版本和正文，再更新脚本中归档指纹，最后 `python verify.py --write` 重建表格并重新编译，不能把另一版结果直接沿用到原文。
 
 - 走廊案例用 456 × 256 的每个顶部单元格为坐标系，左上角为原点，包含标题。对半开区间 `[393,450) × [145,179)` 的 57 × 34 个像素逐 RGB 通道求相对最右侧参考帧的平均绝对差，取值范围 0–255。
-- [preview.json](../experiments/preview.json) 汇总 11 组五帧 PNG 的估计掩膜误差。[frame60.json](../experiments/frame60.json) 对应五帧 PNG 实验中的第 60 号帧。脚本检查诊断图哈希并读取整帧估计掩膜内的误差；不把图中裁片当作评分范围。[video.json](../experiments/video.json) 是另一项两段压缩 MP4 实验。按逐帧 L1 总和除以三倍掩膜像素总数，独立重算两段汇总误差。
+- [逐帧复核脚本](paired_audit.py) 从 [开发集](../experiments/paired/development.csv) 与 [留出集](../experiments/paired/heldout.csv) 的逐帧 L1 及掩膜像素数重算结果，检查时点划分、跨时间缺口的排除、每片误差与回填比例、退步帧数、事后选例和 7 项判据。两条开发片段共 162 帧，仅作方法设计与示例；其余 9 段每段剔除已见的 5 帧，留下 684 个时点，其中 23 个时点掩膜为空（均在 M_0003），661 个可评分。它们并非 9 个从未看过的新场景。
+- [冻结方案](../experiments/STAGE2_PROTOCOL.md) 规定存档、V1、V2 统一按整数 BT.601 把 YUV 转成 RGB。按整段累计像素绝对差除以通道数和掩膜面积，未回填像素也计分，再将各段等权平均。同位置残差变化只取相邻时点的掩膜交集，不是光流误差。图 5 来自这次配对比较，不能与早期 PNG 或另一条 RGB 解码路径混用。
+- [开发集门框诊断](../experiments/paired/door.json)：去掉顶部 33 行后，事后选取窗口 `x=47, y=20, w=40, h=100`。在两种方法都能取样的行上测量水平边缘绝对偏差。五个来源帧的中位数分别从 3 像素降为 0；这不是整个画面的误差。
+- 表 4 固定采用项目[归档结果](../experiments/paired/heldout.json)。Linux 和 Windows 重算都得到 V2 的 MAE 约 20.937；M_0038 第 11 号帧的退步幅度在 1 的阈值附近，平台上浮点运算差异会使超过 1 的帧数为 5 或 4。报告采用服务器归档的 5 帧，判定结果不变。
 - 图像与视频主表是 [1e9216e](https://github.com/Churchya/diffusion-proj/commit/1e9216e) 归档实验。[d766ffb](https://github.com/Churchya/diffusion-proj/commit/d766ffb) 修改了视频掩膜与采样；`aa29178` 的部分示例已更新。报告不把旧表当作修订版的新测结果。核对 JSON 不等同于重新跑推理，也不能从汇总表恢复逐片分布。
 
 ## 如需重新评测
