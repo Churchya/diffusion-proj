@@ -1,0 +1,288 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none,scheme=chinese]{ctexart}
+% Course metadata: edit title and display names here.
+\newcommand{\CourseName}{Diffusion Generative AI for Computer Vision and Science}
+\newcommand{\ReportTitle}{一步扩散擦除中的背景保真与跨帧一致性}
+\newcommand{\ReportAuthors}{Yuyang Liu · Leon (Churchya)}
+\usepackage{course-report}
+\input{numbers.tex}
+\hypersetup{pdftitle={Out of the Mask：\ReportTitle},pdfauthor={\ReportAuthors},
+  pdfsubject={复旦大学 · 扩散生成式人工智能课程技术报告}}
+\newcommand{\Corne}{../../../examples/corne_comparison4.jpg}
+\newcommand{\Garage}{../../../examples/prove_m/M_0038_advantage_preview.png}
+\newcommand{\Sign}{../../../examples/prove_m/M_0017_advantage_preview.png}
+\newcommand{\Pilot}{../experiments/Video-OSOR-prototype-diagnostic.png}
+\begin{document}
+\thispagestyle{first}
+\pdfbookmark[1]{Out of the Mask}{title}
+\noindent\includegraphics[width=31mm]{fudan-name.pdf}\hfill
+{\sffamily\Small\color{Gray}生成式人工智能课程项目\quad / \quad 技术报告\quad 2026.12}\par
+\vspace{7pt}
+\noindent{\fontsize{36bp}{40bp}\selectfont Out of the \textit{\color{Rust}Mask}}\par
+\vspace{7pt}
+\noindent{\fontsize{20bp}{26bp}\selectfont\bfseries\ReportTitle}\par
+\smallskip
+\noindent{\sffamily\color{Gray}\ReportAuthors}\par
+\spread
+\begin{plate}
+\panel{.242\linewidth}{\Garage}{1280}{912}{0}{74}{256}{375}\hfill
+\panel{.242\linewidth}{\Garage}{1280}{912}{256}{74}{512}{375}\hfill
+\panel{.242\linewidth}{\Garage}{1280}{912}{768}{74}{1024}{375}\hfill
+\panel{.242\linewidth}{\Garage}{1280}{912}{1024}{74}{1280}{375}\par
+\cellname{.242\linewidth}{输入与掩膜}\hfill
+\cellname{.242\linewidth}{逐帧 OSOR}\hfill
+\cellname{.242\linewidth}{Video-OSOR}\hfill
+\cellname{.242\linewidth}{干净参考帧}
+\captionof{figure}{车库中的两个人与墙上的投影。红色只标出人物。两种方法都消除了大部分黑影，但两幅输出中都看不到参考帧右侧的灭火器。PROVE-M，\C{M_0038}，帧号 60，局部裁切。}
+\end{plate}
+\spread
+\noindent\Accent{摘\quad 要}\quad
+擦除视频中的行人，既要处理身体之外的阴影，又要保留墙上原有的字迹，还要避免每帧生成不同的背景。我们固定单图扩散模型 OSOR 的权重，将其预测的软掩膜复用于像素合成，并沿估计的背景运动对齐噪声、软掩膜和输出。在 CORNE-Val 的 218 个完整配对上，仅标出物体时，相比原版，全图 PSNR 提升 \ImageGain\,dB，物体区仅提升约 0.05\,dB。在 80 段 PROVE-M 归档实验中，编辑区对齐误差较逐帧处理下降 \WarpVsVanilla，与全图光流融合接近。相对后者，局部融合对背景的改动更小，但感知时序误差更高。\par
+\smallskip
+\note{\B{关键词}\quad 一步扩散；物体擦除；软掩膜；背景光流；视频修复}
+\spread
+\section{引言}
+图 1 中，两种方法都让人物消失了。若沿着墙缝寻找被人挡住的物件，就能发现两幅输出都与参考画面不同。一个错误的补全也可能在每帧都很稳定。为此，我们将任务拆成三个可分开检验的问题：\B{目标区域是否接近无物体的参考画面，其他位置是否保持原样，相邻帧是否连贯。}
+
+本文以 OSOR Phase II\cite{osor} 为起点。我们先在单图上定位重建误差来自哪里，再把推理过程扩展到具有逐帧掩膜的短视频。最后，用正反两个案例检验一个更直接的想法：被挡住的细节如果在别的帧中出现过，能否直接找回来？
+
+\nextsheet{相关工作与单图方法}
+\section{相关工作}
+\lead{从掩膜内补全到效应擦除}
+通用的 SDXL Inpainting\cite{sdxl} 根据图像、文本和用户掩膜重建区域内容，并不保证生成结果中没有待删物体。ObjectClear\cite{objectclear} 用目标感知注意力处理对象与其阴影、倒影等附带效应。OSOR\cite{osor} 将去噪压缩为一次前向计算，并在第二阶段学习软掩膜 $\alpha$，允许编辑范围超出用户勾画的轮廓。本文沿用其模型和权重，研究解码后怎样保留已经可见的背景。
+
+\lead{从单帧生成到视频修复}
+ProPainter\cite{propainter} 在图像域和特征域传播可见信息，再利用时空 Transformer 补全。我们不训练视频网络，而是用预训练 RAFT\cite{raft} 估计相邻帧运动，约束单图模型的输入和输出。PROVE\cite{prove} 指出全参考指标与视觉判断可能不一致。我们使用其配对视频做分区评测，下文的光流误差与该论文的 RC 指标不同。
+
+\lead{何时可以直接利用视频中的像素}
+HomoGen\cite{homogen} 通过单应变换把其他帧的可见像素传到待补区域，再将它们作为视频扩散模型的先验。本文主方法传递的是相邻帧的去噪条件和生成结果。第 8 节另做简化试验，只用平移配准取回输入像素，不再用扩散模型修复配准误差。
+\spread
+\section{单图方法：让未编辑区域保留原像素}
+\subsection{原版 OSOR 的编辑范围}
+设输入为 $x\in[0,1]^{H\times W\times3}$，用户掩膜为 $m$。将图像经变分自编码器（VAE）编码为 $z$，在固定扩散时刻 $\tau$ 加入噪声 $\epsilon$。模型同时接收加噪特征、按 $8\times8$ 最大池化得到的掩膜、原特征和固定文本条件。一次去噪得到背景估计 $\hat z$ 及软掩膜 $a=\sigma(\ell)$，其中 $\ell$ 是掩膜头的输出。原版在潜空间混合后统一解码：
+\begin{equation}
+ z_\tau=\sqrt{\bar\alpha_\tau}\,z+\sqrt{1-\bar\alpha_\tau}\,\epsilon,\qquad
+ q=D\big(a\odot\hat z+(1-a)\odot z\big).
+\end{equation}
+$\bar\alpha_\tau$ 是扩散日程系数，和表示编辑范围的 $a$ 含义不同。即使某处 $a=0$，解码器 $D$ 也仍要重建这一带的纹理。窗框、细字和拼图边缘因而可能偏离原图。
+\spread
+\subsection{确定性编码与第二次合成}
+我们把 VAE 后验的随机采样换成众数，保留式（1）的潜空间混合。将 $a$ 双线性上采样为 $A$ 后，在像素域再合成一次：
+\begin{equation}
+   A=\up(a),\qquad b=A\odot q+(1-A)\odot x,\qquad
+   |b-x|=A\odot|q-x|.
+\end{equation}
+最后一个等式解释了保真机制。在未量化的单图合成中，$A=0$ 的像素原样保留；$A$ 越小，解码误差传到输出的幅度越小。但若阴影位置的 $A$ 也偏小，原阴影就会被带回来。单图默认直接用软值，不做阈值化、膨胀或额外模糊。
+
+举例来说，一个像素的某通道原值是 100，解码后是 120。若 $A=0.05$，合成值就是 101。对一面不应修改的墙，误差从 20 降到 1；若这 20 级差异恰好来自需要去掉的阴影，合成结果反而保留了其中的 19 级。这是第 6 节将外区和效应区分开评分的原因。
+
+确定性编码与第二次合成在主实验中一起启用，无法单独量化两者各贡献多少。确定性编码只去掉了从后验采样时的随机性，去噪仍要使用初始噪声。
+
+\nextsheet{推理方法 / 视频}
+\section{短视频方法：沿背景运动传递信息}
+视频输入为逐帧对齐的图像 $x_t$ 和掩膜 $m_t$。如果一位行人从左向右经过停放的车辆，光流会跟着人移动；擦去行人后，车灯却应停留在车上。因而我们先估计被遮挡区域的背景位移，再决定何处可以复用上一帧内容。
+\subsection{背景光流与有效性}
+先用 RAFT-Large 在相邻输入帧上估计双向光流。把当前物体掩膜向外扩张 12 像素，在区域外用最小二乘拟合从图像坐标 $(u,v,1)$ 到位移的仿射映射。剔除残差最大的约 20\% 样本后重拟合，用它替换扩张区内的光流。背景不足 64 点或求解失败时保留原流。
+
+记 $\wop_{s\to t}$ 为按背景流将第 $s$ 帧采样到 $t$ 的操作。越界点禁用。未遮挡处用正反向一致性筛选；在物体掩膜及其外扩 8 像素的范围内，则优先接受补全后的流。这个假设在单平面或小幅镜头运动下较合理。若行人正好从门框前经过，近处门框与远处墙壁的位移不同，一张仿射图无法同时对准两者。
+\spread
+\subsection{对齐噪声和软掩膜}
+把位移场下采样到潜空间并将位移量除以 8。记 $v_{s,t}$ 为对应的有效权重。首帧用新噪声，之后将上一帧噪声变换到当前坐标，逐通道重新标准化为 $\tilde\epsilon_{t-1}$，再与独立噪声 $\eta_t$ 混合：
+\begin{equation}
+ r_t=0.85\,v_{t-1,t},\qquad
+ \epsilon_t=r_t\tilde\epsilon_{t-1}+\sqrt{1-r_t^2}\,\eta_t .
+\end{equation}
+无效位置不复用历史噪声。若变换后的噪声和新噪声独立，二者方差均为 1，则混合方差仍是 $r_t^2+(1-r_t^2)=1$。实际的逐通道标准化只能控制整体尺度，不能保证插值后各位置的方差和独立性。
+
+逐帧去噪后，对齐前后两帧的软掩膜，记邻帧集合为 $N_t=\{t-1,t+1\}$ 中存在的帧：
+\begin{equation}
+ \bar a_t=\frac{0.5a_t+0.25\sum_{s\in N_t}v_{s,t}\,\wop_{s\to t}(a_s)}
+                   {0.5+0.25\sum_{s\in N_t}v_{s,t}} .
+\end{equation}
+这一步需要下一帧的信息。实现先缓存整段的潜变量和掩膜，再解码输出，适用于离线短视频，不是纯实时推流。
+\spread
+\subsection{局部融合与后续修正}
+归档版用 $\bar a_t$ 代入式（1）和（2），得到 $A_t$ 和 $b_t$。在像素域用有效性 $V_t$ 限制历史输出的影响，首帧 $y_0=b_0$，后续为
+\begin{equation}
+ w_t=0.5\,A_t V_t,\qquad
+ y_t=(1-w_t)b_t+w_t\,\wop_{t-1\to t}(y_{t-1}).
+\end{equation}
+快速移动时会发生什么？设某位置当前被行人挡住，$a_t=1$，背景对齐后两侧邻帧都无遮挡，软掩膜均为 0。若两侧均有效，式（4）给出 $\bar a_t=0.5$。若上采样后的权重同为 0.5，式（2）便会把原图中半透明的人混回结果。
+
+修订版改用 $\max(\bar a_t,a_t,\operatorname{Pool}(m_t))$ 作为潜空间掩膜，像素掩膜也不低于 $m_t$。历史图像改用双三次插值并限幅。提高掩膜下限能阻止目标处原像素直接混回，却不保证补全正确。修订版未重跑全部 80 段，后文主表报告归档版。
+\nextsheet{实现与评测协议}
+\section{实验设计与实现}
+\subsection{数据与输入}
+\lead{图像}
+CORNE-Val\cite{osor} 来源于筛选的图像编辑样本。发布说明列出 219 对；本项目清单中 \C{000111} 缺少输入图，输入、参考背景、物体掩膜和效应掩膜四项取交集后为 218 对。每种方法均使用三种输入掩膜：只标物体 $M$，包含阴影等效应的 $S$，以及用 $9\times9$ 最小值滤波腐蚀 $M$ 后的掩膜。每个方法因此有 654 次评测，同一底图在三个条件下重复出现。
+
+\lead{视频}
+PROVE-M\cite{prove} 含 80 段，每段 81 帧。数据集用三脚架在真实场景分别拍摄带目标与不带目标的画面，再对两者及掩膜同步施加平移、缩放等镜头运动。模型接收带目标视频和逐帧掩膜，不自动跟踪目标。干净参考视频只用于评测。固定机位加合成运动不能覆盖手持镜头下的复杂视差。
+\spread
+\subsection{实现和计算条件}
+默认短边上限 512 像素，长宽向上对齐到 16 的倍数，随机种子从 42 起。实现采用 PyTorch、Diffusers 0.32.2、TorchVision RAFT 和 FFmpeg。项目记录的单图离线设备为 RTX 5090，参考环境是 CUDA 12.8、PyTorch 2.7.1 和 TorchVision 0.22.1。SDXL 及 ObjectClear 使用 FP16，OSOR 使用 BF16；速度比较包含精度与实现的差异。
+
+单图计时从预热后开始，GPU 同步，排除文件保存和评分。视频推理用 8 次 RAFT 更新，光流耗时计入使用光流的方法，不计解码视频文件和评分。视频汇总未记录逐次运行的 GPU 型号，不能据此推断另一台设备的现场速度。
+\spread
+\subsection{三类指标和各自的参照}
+\lead{重建质量}
+设输出为 $y$，无目标参考画面为 $g$，像素使用 $[0,1]$ 的 RGB 值。在非空区域 $\Omega$ 内，对通道和像素求平均，再换算为分贝（dB）：
+\begin{equation}
+  \mathrm{MSE}_{\Omega}=\frac{\sum_{p\in\Omega}\lVert y(p)-g(p)\rVert_2^2}{3|\Omega|},\qquad
+  \mathrm{PSNR}_{\Omega}=-10\log_{10}\big(\max(\mathrm{MSE}_{\Omega},10^{-12})\big).
+\end{equation}
+单图效应区为 $S\setminus M$；视频把 $M_t$ 外扩 24 像素形成编辑区 $R_t$，环带 $R_t\setminus M_t$ 只是近似区域，可能遗漏长影。全图 LPIPS\cite{lpips} 采用 AlexNet，比较输出与参考帧。
+
+\lead{外区改动}
+$\outmae$ 是输出相对\B{输入}的平均绝对差，单图取 $M\cup S$ 以外，视频取 $R_t$ 以外。它能检测未遮挡纹理被修改的程度，也可能奖励残留在区域之外的阴影。因此要结合参考图和区域 PSNR 一起读。
+
+\lead{跨帧变化}
+在干净参考视频上另用 12 次 RAFT 更新估计光流，不做前景补全。将上一输出帧对齐到当前帧，在 $R_t$ 的有效区域内求 RGB 绝对差的均值，再对有效帧对取均值得 $\warperr$。全图版本记为 $E_{\rm all}$。全图 tLPIPS 每隔一对相邻帧计算一次，比较对齐后、无效区域置零的两帧输出。两种时序量都是代理指标，不等同于主观闪烁率。
+
+\nextsheet{实验结果 / CORNE-Val}
+\section{单图结果：增益主要出现在背景}
+\noindent
+三种掩膜设置下，OSOR 加入确定性编码与像素合成后，全图 PSNR 比原版高约 4.8 至 5.0\,dB。物体区域的增幅却都小于 0.06\,dB。图 2 中，散落的拼图和相机都在目标之外。保留这些细节会改变全图得分，却不影响物体区的得分。
+\spread
+\begin{plate}
+\captionof{table}{CORNE-Val，每个条件 218 对。PSNR 列为平均值（dB），效应区扣除物体；外区改动为平均绝对差，耗时为单图中位秒数。箭头表示更优的方向。}
+\tabfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+\tblhdr{输入掩膜}&\tblhdr{方法}&\tblhdr{全图 $\uparrow$}&\tblhdr{物体 $\uparrow$}&\tblhdr{效应 $\uparrow$}&\tblhdr{外区改动 $\downarrow$}&\tblhdr{耗时 $\downarrow$}\\
+\midrule
+\ImageRows
+\bottomrule
+\end{tabular*}
+\end{plate}
+\spread
+\begin{plate}
+\newcommand{\ctile}[4]{\panel{.194\linewidth}{\Corne}{1920}{960}{#1}{#2}{#3}{#4}}
+\cellname{.194\linewidth}{输入与掩膜}\hfill
+\cellname{.194\linewidth}{SDXL}\hfill
+\cellname{.194\linewidth}{ObjectClear}\hfill
+\cellname{.194\linewidth}{OSOR}\hfill
+\cellname{.194\linewidth}{OSOR + Alpha}\par
+\ctile{0}{31}{320}{231}\hfill
+\ctile{320}{31}{640}{231}\hfill
+\ctile{640}{31}{960}{231}\hfill
+\ctile{960}{31}{1280}{231}\hfill
+\ctile{1280}{31}{1600}{231}\par
+\ctile{0}{511}{320}{711}\hfill
+\ctile{320}{511}{640}{711}\hfill
+\ctile{640}{511}{960}{711}\hfill
+\ctile{960}{511}{1280}{711}\hfill
+\ctile{1280}{511}{1600}{711}
+\captionof{figure}{物体掩膜下的两例。SDXL 在原位补出了箱体和纸叠；后三列都擦除了主要目标。缩略图中两种 OSOR 结果很像，不能据此说 Alpha 让物体消失得更彻底。}
+\end{plate}
+\spread
+\lead{同一输入下，哪一项改变最大？}
+仅标物体时，全图 PSNR 从 28.22 升至 33.17\,dB，物体区从 22.83 升至 22.88\,dB，效应区从 23.58 升至 23.83\,dB。外区改动降至原来的约 $1/\ImageRatio$。全图均方误差是各区域均方误差按像素数加权的结果，不能把全图增加的分贝数直接归给目标区域。
+
+\lead{更准的掩膜仍然有用}
+把输入由腐蚀掩膜换为效应掩膜，改进版效应区 PSNR 从 23.66 变为 24.31\,dB。仅标物体时，单图中位耗时由 0.17 增至 0.18 秒，仍只做一次去噪；SDXL 和 ObjectClear 分别做 25 步与 20 步。这些数值反映当前配置下的耗时，不能视为只改变步数的实验。
+
+\nextsheet{实验结果 / PROVE-M}
+\section{视频结果：保留背景的代价}
+\noindent
+四组均以 OSOR 为基础。逐帧 OSOR 不传递信息；PixelFlow 用相同的背景补全光流，在全图有效位置以 0.45 的权重融入对齐后的上一输出帧。逐帧 + Alpha 只启用单图改动。Video-OSOR 则加入式（3）至（5）的时序处理。各组均按视频先算分，再对 80 段等权汇总。
+\spread
+\begin{plate}
+\captionof{table}{重建质量和外区改动。前三项为 PSNR（dB）；外区改动分别列出均值和中位数，其他列为均值。采用引入掩膜下限之前的归档版。}
+\tabfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\tblhdr{方法}&\tblhdr{全图 $\uparrow$}&\tblhdr{物体 $\uparrow$}&\tblhdr{环带 $\uparrow$}&\tblhdr{LPIPS $\downarrow$}&\tblhdr{外区均值 $\downarrow$}&\tblhdr{外区中位 $\downarrow$}\\
+\midrule
+\VideoSpatialRows
+\bottomrule
+\end{tabular*}
+\end{plate}
+\spread
+\begin{plate}
+\captionof{table}{相邻帧误差与推理速度。$E_{\rm all}$ 和 $\warperr$ 均在光流对齐后计算，数值未乘倍率。FPS 为逐段推理帧率的算术平均，不是视频的播放帧率。}
+\tabfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\tblhdr{方法}&\tblhdr{$E_{\rm all}\downarrow$}&\tblhdr{$\warperr\downarrow$}&\tblhdr{tLPIPS $\downarrow$}&\tblhdr{FPS $\uparrow$}\\
+\midrule
+\VideoTemporalRows
+\bottomrule
+\end{tabular*}
+\end{plate}
+\spread
+\begin{plate}
+\captionof{figure}{逐段配对：Video-OSOR 严格优于各对照的片段数。每条横线代表 80 段，绿色为改善，灰色为持平或退步。}
+\tabfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\tblhdr{指标}&\tblhdr{对逐帧 OSOR}&\tblhdr{对 PixelFlow}&\tblhdr{对逐帧 + Alpha}\\
+\midrule
+\WinRows
+\bottomrule
+\end{tabular*}
+\end{plate}
+\spread
+\lead{相对逐帧生成}
+编辑区对齐误差从 0.01991 下降至 0.01172，按未舍入均值计算降幅为 \WarpVsVanilla。以逐帧 + Alpha 为参照，加入整套时序处理后仍下降 \WarpVsAlpha，不过全图 LPIPS 从 0.1234 增至 0.1303，单帧感知质量有损失。
+
+\lead{相对全图融合}
+编辑区误差只低 \WarpVsFlow，逐段也仅有 45 段更低。局部融合的主要收益在外区：80 段的改动都更小，全图 LPIPS 有 64 段更低。但 tLPIPS 仅有 1 段更低，物体区平均 PSNR 也低约 0.21\,dB。因此，若关心可见纹理能否保留，优先考虑局部融合；若关心全图时序平滑，PixelFlow 仍有优势。
+
+\nextsheet{案例分析 / 探索性实验}
+\section{局部诊断：保留与补全是两件事}
+\subsection{可见背景：出口标志是否仍然清楚？}
+\begin{plate}
+\newcommand{\stile}[2]{\panel{.192\linewidth}{\Sign}{2280}{512}{#1}{145}{#2}{179}}
+\cellname{.192\linewidth}{输入}\hfill
+\cellname{.192\linewidth}{逐帧 OSOR}\hfill
+\cellname{.192\linewidth}{PixelFlow}\hfill
+\cellname{.192\linewidth}{Video-OSOR}\hfill
+\cellname{.192\linewidth}{干净参考帧}\par
+\stile{393}{450}\hfill\stile{849}{906}\hfill\stile{1305}{1362}\hfill\stile{1761}{1818}\hfill\stile{2217}{2274}\par
+\cellname{.192\linewidth}{\SignInput}\hfill
+\cellname{.192\linewidth}{\SignOSOR}\hfill
+\cellname{.192\linewidth}{\SignFlow}\hfill
+\cellname{.192\linewidth}{\SignVideo}\hfill
+\cellname{.192\linewidth}{参照}
+\captionof{figure}{\C{M_0017} 的第 60 号帧。事后选取走廊右侧的出口标志，放大同一块 $57\times34$ 像素区域。下方为相对干净参考帧的 RGB 平均绝对误差（0 至 255）。}
+\end{plate}
+\noindent
+输入本身的误差为 \SignInput，Video-OSOR 为 \SignVideo，逐帧处理为 \SignOSOR。这里原本就能看到标志，误差下降说明模型少改了背景，不能说明它善于补全被遮挡的字。该裁片来自展示用 PNG，不参与第 7 节统计。
+\spread
+\input{diagnostic.tex}
+
+\nextsheet{复现、结论与文献}
+\section{复现与版本边界}
+\noindent
+从仓库根目录可直接核对下列记录。输入视频、原始权重和逐样本运行目录不随报告分发。为避免混用实验，先复核已有数字，再决定是否重跑推理。
+\begin{plate}
+\tabfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+\tblhdr{复核内容}&\makebox[.82\linewidth][l]{\tblhdr{记录及用途}}\\
+\midrule
+单图主表&\sourcecode{examples/corne_comparison4.json}{examples/corne_comparison4.json}，三种掩膜的四方法汇总。\\
+视频主表&\sourcecode{examples/prove_m_summary.json}{examples/prove_m_summary.json}，含四种配置及配对改善比例。\\
+运行版本&\C{1e9216e} 归档主表；\C{d766ffb} 修改时序掩膜和插值。\\
+补充实验&\C{docs/course/experiments/}：估计掩膜、局部裁片和逐帧误差。\\
+\bottomrule
+\end{tabular*}
+\end{plate}
+\noindent
+运行 \C{python docs/course/report/verify.py} 可核对主表、图 3 的配对计数、图 4 的裁片与两段压缩视频的误差，无须加载模型。重跑推理则要准备两套数据和各模型权重。项目固定了 OSOR 子模块版本 \C{d5b68e8} 和 ObjectClear 版本 \C{c052d91}。单图运行 \C{run.py} 和 \C{eval_corne_enhanced.py}；视频运行 \C{eval_prove_m.py}。不同版本应分目录运行。
+
+只有汇总表时，不能还原逐样本分布或计算可信的配对置信区间。图 1、2、4、5 均为事后选取的诊断例，图片与视频的原始输入、掩膜、参考画面分别来自 CORNE-Val 和 PROVE-M。视频个例包含后续导出的展示帧，不用其分数替代归档评测。
+\spread
+\section{结论}
+在不重新训练的条件下，复用 OSOR 的软掩膜有助于保留已经看得见的纹理。对短视频，引入背景运动约束能减小逐帧独立生成造成的变化，但在全图光流融合已经很平滑的情况下，局部融合主要减少了不必要的背景改动，感知时序误差反而更大。
+
+车灯和门框说明了方法的下一步：先判断有没有可信的可见对应，再决定是否回填。下一轮应在原始配对视频上分别检验掩膜下限、采样方式和可见帧回填，在看结果前固定验收标准，并加入盲评，观察人是否能察觉残影和纹理跳变。
+\spread
+\begingroup
+\Small
+\renewcommand{\bibfont}{\fontsize{9bp}{12bp}\selectfont}
+\bibliographystyle{gbt7714-numerical}
+\bibliography{references}
+\endgroup
+\end{document}

@@ -1,0 +1,107 @@
+% A compact course layout, not a degree-thesis cover or an official university form.
+% Layout references and visual identity package are documented in README.md.
+\ProvidesPackage{course-report}[2026/12/15 Out of the Mask]
+\RequirePackage[a4paper,left=22mm,right=22mm,top=24.5mm,bottom=22.5mm,
+  headheight=14.5pt,headsep=6.5mm,footskip=11.5mm]{geometry}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{booktabs,array,tabularx,graphicx,trimclip,fancyhdr,xcolor}
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage{caption}
+\RequirePackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+% Fandol has no OpenType CJK script record. Do not request shaping features it lacks.
+\defaultCJKfontfeatures{}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\setmainfont{texgyrepagella-regular.otf}[
+  BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,
+  BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[
+  BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,
+  BoldItalicFont=texgyreheros-bolditalic.otf,Scale=0.94]
+\setmonofont{lmmono10-regular.otf}[Scale=0.93]
+\definecolor{Ink}{HTML}{192C32}
+\definecolor{Rust}{HTML}{9B4027}
+\definecolor{Gray}{HTML}{475961}
+\definecolor{Rule}{HTML}{BFCCCD}
+\definecolor{Teal}{HTML}{0A665D}
+\newcommand{\Body}{\fontsize{10.95bp}{17.2bp}\selectfont}
+\newcommand{\Small}{\fontsize{9.3bp}{13.5bp}\selectfont}
+\newcommand{\Micro}{\fontsize{8.5bp}{11.5bp}\selectfont}
+\newcommand{\B}[1]{{\bfseries #1}}
+\newcommand{\C}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\Accent}[1]{{\color{Rust}\bfseries #1}}
+\newcommand{\Tag}[1]{{\sffamily\bfseries\color{Teal}#1}}
+\newcommand{\note}[1]{\par\begingroup\noindent\Small\color{Gray}#1\par\endgroup}
+\newcommand{\linebox}{\par\noindent{\color{Rule}\rule{\linewidth}{0.55pt}}\par}
+\newcommand{\lead}[1]{\par\smallskip\noindent\B{#1}\quad}
+\newcommand{\sectionhead}[1]{\markright{#1}}
+\newcommand{\spread}{\par\vfill}
+\newcommand{\nextsheet}[1]{\clearpage\sectionhead{#1}}
+\newcommand{\pageindex}{\ifnum\value{page}<10 0\fi\thepage}
+\ctexset{
+  section={format=\raggedright\bfseries\fontsize{17bp}{21bp}\selectfont,
+    number={\arabic{section}},name={},aftername=\hspace{.65em},
+    beforeskip=2pt,afterskip=8pt},
+  subsection={format=\raggedright\bfseries\fontsize{12.5bp}{15bp}\selectfont,
+    number={\thesection.\arabic{subsection}},aftername=\hspace{.6em},
+    beforeskip=9pt,afterskip=3.5pt}
+}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.4pt}
+\linespread{1}
+\renewcommand{\sectionmark}[1]{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\Small\textit{Out of the Mask}\hspace{1.1em}\textcolor{Gray}{/}\hspace{1.1em}\textcolor{Gray}{复旦大学}}
+\fancyhead[R]{\Small\sffamily\color{Gray}\nouppercase{\rightmark}}
+\fancyfoot[L]{\Micro\sffamily\color{Gray}\CourseName}
+\fancyfoot[R]{\Small\bfseries\color{Rust}\pageindex}
+\renewcommand{\headrulewidth}{0.55pt}
+\renewcommand{\headrule}{{\color{Rule}\hrule width\headwidth height\headrulewidth}}
+\fancypagestyle{first}{
+  \fancyhead[L]{}\fancyhead[R]{}
+  \renewcommand{\headrulewidth}{0pt}
+}
+\DeclareCaptionFont{note}{\Small\color{Gray}}
+\DeclareCaptionFont{caplabel}{\sffamily\bfseries\color{Rust}}
+\captionsetup{hypcap=false,font=note,labelfont=caplabel,labelsep=quad,
+  justification=raggedright,singlelinecheck=false,skip=4pt}
+\captionsetup[table]{position=above}
+\newenvironment{plate}{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering}
+ {\end{minipage}\par\smallskip}
+\newcommand{\tabfont}{\Small\sffamily\renewcommand{\arraystretch}{1.18}}
+\newcommand{\tblhdr}[1]{{\color{Gray}\bfseries #1}}
+\newcommand{\cellname}[2]{\makebox[#1][c]{\Small\sffamily\bfseries #2}}
+% Fixed coordinates in pixels, origin at top left, exclusive end.
+% Keep one unaltered source embedded; a PDF clipping path reveals the selected panel.
+\newcommand{\panel}[8]{%
+  \begingroup
+  \edef\ymin{\number\numexpr#4-#8\relax}%
+  \edef\ymax{\number\numexpr#4-#6\relax}%
+  \resizebox{#1}{!}{%
+    \clipbox*{#5bp \ymin bp #7bp \ymax bp}{%
+      \includegraphics[width=#3bp,height=#4bp]{#2}}}%
+  \endgroup}
+\newcommand{\pairbar}[1]{%
+  \makebox[15mm][r]{#1/80}\hspace{2mm}%
+  \makebox[21mm][l]{%
+    \rlap{\color{Rule}\rule[.7pt]{21mm}{3.8pt}}%
+    \color{Teal}\rule[.7pt]{\dimexpr21mm*#1/80\relax}{3.8pt}}}
+\newcommand{\region}{\mathrm{edit}}
+\newcommand{\outmae}{\mathrm{MAE}_{\mathrm{out}}}
+\newcommand{\warperr}{E_{\mathrm{edit}}}
+\newcommand{\wop}{\mathcal{W}}
+\newcommand{\up}{\operatorname{Up}}
+\newcommand{\tablelink}[2]{\href{#1}{\textcolor{Teal}{#2}}}
+\newcommand{\sourcecode}[2]{\tablelink{https://github.com/Churchya/diffusion-proj/blob/aa29178570d57c66a07faf309d5ef3091c0f17b9/#1}{\C{#2}}}
+\setlength{\bibsep}{2pt}
+\renewcommand{\bibsection}{\subsection*{参考文献}}
+\AtBeginDocument{%
+  \color{Ink}\Body\raggedbottom
+  \setlength{\abovedisplayskip}{7pt}
+  \setlength{\belowdisplayskip}{7pt}
+  \setlength{\abovedisplayshortskip}{4pt}
+  \setlength{\belowdisplayshortskip}{4pt}
+  \setlength{\emergencystretch}{1em}
+}
