@@ -1,0 +1,108 @@
+{
+  "locked": true,
+  "utc": "2026-12-14T19:03:10.941900+00:00",
+  "splits": [
+    "validation",
+    "confirmation"
+  ],
+  "methods": {
+    "v2": {
+      "module": "../aligned_background.py",
+      "fn": "recover_aligned_background",
+      "sha256": "dc9b09a3fc5eb739b29a8928f1b2dd0f7519ce13e773710a43991e7caeeead04"
+    },
+    "guard": {
+      "module": "../challengers/guarded_residual.py",
+      "fn": "recover",
+      "sha256": "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d"
+    },
+    "illum": {
+      "module": "../challengers/witness_residual.py",
+      "fn": "recover",
+      "sha256": "464b0f264db5884b95d3dc5433d4e15bd646782ba763c3f5dfd60f59521266b5"
+    },
+    "w2": {
+      "module": "../challengers/visibility_witness.py",
+      "fn": "recover_witness",
+      "sha256": "6f0305d557b8f7a86aa5eb05514af703e20899cb318364e39979aa66467e1242"
+    },
+    "lwt": {
+      "module": "candidates/local_witness.py",
+      "sha256": "82c7fd82b7e79438bebf2bbc39cd7454e569bee1df8e7dab1313a66e5b9cc775",
+      "fn": "recover"
+    },
+    "leb": {
+      "module": "candidates/layered_exposure.py",
+      "sha256": "c1a905bc2de0035bbf3468d61c0adf1aef1959adfc822768157bf370f5283002",
+      "fn": "recover_layered"
+    },
+    "layersync": {
+      "module": "candidates/plane_v09.py",
+      "sha256": "225bccf0f3e7aa4fd8c73b69fc8c3f2815a852c0d4bb76a64153a3b927bdf5c2",
+      "fn": "recover"
+    },
+    "temporal": {
+      "module": "candidates/temporal_witness.py",
+      "sha256": "9aa7dfd8bfc7706d71b3ac12a7ad638b7ff9dcf44b47c6e17004238417e62398",
+      "fn": "stabilize"
+    }
+  },
+  "files": {
+    "ANALYSIS.md": "17ab8408533b8ee23e6b30cfd9594babdba291df11d90f5f910cea47a8d296d3",
+    "STRESS.md": "a37b510f1e8d40c24c86ada1cbd508c9fa55c7d89581fb7e1892787727c3b798",
+    "STUDY_B.md": "d39d611b025452b1f3888aa62e205108b408ade41b37d46e1c84d2ec996d0954",
+    "development_inputs.json": "448595bee8786691f3c6ba74ed22cf87562bc18897ec3667cd4d5ee684eafbd6",
+    "evaluate_b.py": "a9b8532763a45b407c100289d500001536a42b61b45fa23242318f3fa160f2fa",
+    "paired_b.py": "b6c8cc5436cee2836340b0f348eb9643108469e964b4ed168da7a57354298396",
+    "procedural_inputs.json": "72a145093931bb4709c30616c7a2851bbf534d16179cf5fc021f0db2a6c802be",
+    "robust_controls.py": "accb6ac55ec31b31450b7cbd15d28846bcf48fd3fc1e0b1a9e44b7dcf27dbf87",
+    "sources.json": "726c90282cead970c3f0added720d81e9d25f08698c953f98f310cc16093f1ec",
+    "stress.py": "5a1dde440dd92737c41af1ce39326222d124f428f27abad85edd6e9a68d5ccc1",
+    "stress_fixture.py": "cd38be42b00d61d944aa5e98d66e982a3fecbac70b76c94809e6035cfc65e4a5",
+    "test_external.py": "b6cadbb2133e9b36d1c3197a3b502c093ac90fed0a278a14f49dab7d8e30d295",
+    "test_score_b.py": "f0aa2ffbe946ccc375798fa94f3c6f3b88fcc76073843b5842b7fbe3d4d2bdf1",
+    "test_study_b_fixture.py": "e79736b61d89b5482334d0324dbed6b7252616ad095fa3bf8211f3d6aaa9d954",
+    "FIXTURE_PINS.json": "10e41f3f8c32fab6039a23e3923272a18dbb3a8338dcabf5e7b816eb1ba6ef58",
+    "study.py": "4b74117adf91ed6903fb2501eca1ac33e84c5a51900c4adbcfcc08949627a650",
+    "../archived_clips.py": "e376ac5bb817be71e9f5da1b427f6e3dfe31a6e82b93e209a0c3238a49185649",
+    "../paired_study.py": "851460c374f4d43f3478095141e1628e0156705abbc08150092e3e2277339807",
+    "../run_candidate.py": "fa2241bc23591498eaa25c96461888baa03439c02afc43b0a2d302ecaaafe70c",
+    "../check_visible_background.py": "67de3fef17606feb48a56b59e077249030a407be58bcfd58e63ff7da541e8350",
+    "../aligned_background.py": "dc9b09a3fc5eb739b29a8928f1b2dd0f7519ce13e773710a43991e7caeeead04",
+    "../visible_background.py": "8dc99f989bc561f1c9b1598d6124500ae163addfca1ffa41fe496116ea11b219",
+    "../control_sequences.py": "08679eb312fca7a3584f36db1e4e0672575dd21e2278615da5111902f3532ecd",
+    "../challengers/guarded_residual.py": "8966951a674156996deb2838eeaa4061680f53ce7c11e3c2c670c4af0f40eb3d",
+    "../challengers/visibility_witness.py": "6f0305d557b8f7a86aa5eb05514af703e20899cb318364e39979aa66467e1242",
+    "../challengers/witness_residual.py": "464b0f264db5884b95d3dc5433d4e15bd646782ba763c3f5dfd60f59521266b5",
+    "../challengers/trajectory.py": "f2dc66396a2bcb0806cd30ecfee50b7a07efb9af2f673496d473fe16d725ba2d",
+    "../challengers/photometry.py": "e7e723b7a64097547cd117fe88c4daefe2fc1088d88f4d0246c18e4f4be635a6",
+    "../challengers/heldout.py": "8040341a4a641da8e7038a944e49e41be18cba7f1c39c98781dcfd66c442c767",
+    "candidates/local_witness.py": "82c7fd82b7e79438bebf2bbc39cd7454e569bee1df8e7dab1313a66e5b9cc775",
+    "candidates/layered_exposure.py": "c1a905bc2de0035bbf3468d61c0adf1aef1959adfc822768157bf370f5283002",
+    "candidates/plane_v09.py": "225bccf0f3e7aa4fd8c73b69fc8c3f2815a852c0d4bb76a64153a3b927bdf5c2",
+    "candidates/temporal_witness.py": "9aa7dfd8bfc7706d71b3ac12a7ad638b7ff9dcf44b47c6e17004238417e62398",
+    "ILLUSTRATION.md": "e7d31086745a1abf6a9a115595701d54a695328460edde8936114c5af1e99ce4"
+  },
+  "fixture_pins": "10e41f3f8c32fab6039a23e3923272a18dbb3a8338dcabf5e7b816eb1ba6ef58",
+  "open_inputs": "357d8aa4f771d2fa25daaf0d7edb599fe16b51426fc620c0ed7579725b12132f",
+  "first_readout": "All validated nominees. Paired Study B; separate procedural Study C.",
+  "bootstrap": {
+    "seed": 202612150430,
+    "draws": 20000,
+    "index_sha256": "a5f50ec28265f5f130256ab5d82c6bd54ab89d4d931f79d27f1f4c20fd9d5c10"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "scipy": "1.15.2",
+    "Pillow": "11.1.0",
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "routes": {
+    "residual": "lwt",
+    "occlusion": "leb",
+    "donor": "layersync",
+    "compositor": "temporal"
+  }
+}

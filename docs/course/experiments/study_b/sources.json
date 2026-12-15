@@ -1,0 +1,656 @@
+{
+  "previous_ids": [
+    "000000.png",
+    "000004.png",
+    "000013.png",
+    "000016.png",
+    "000019.png",
+    "000021.png",
+    "000023.png",
+    "000026.png",
+    "000027.png",
+    "000033.png",
+    "000035.png",
+    "000036.png",
+    "000041.png",
+    "000042.png",
+    "000043.png",
+    "000046.png",
+    "000047.png",
+    "000048.png",
+    "000049.png",
+    "000053.png",
+    "000054.png",
+    "000056.png",
+    "000057.png",
+    "000060.png",
+    "000062.png",
+    "000063.png",
+    "000065.png",
+    "000068.png",
+    "000075.png",
+    "000076.png",
+    "000078.png",
+    "000079.png",
+    "000080.png",
+    "000085.png",
+    "000086.png",
+    "000094.png",
+    "000095.png",
+    "000096.png",
+    "000097.png",
+    "000098.png",
+    "000099.png",
+    "000101.png",
+    "000102.png",
+    "000104.png",
+    "000106.png",
+    "000107.png",
+    "000109.png",
+    "000112.png",
+    "000114.png",
+    "000118.png",
+    "000119.png",
+    "000120.png",
+    "000123.png",
+    "000124.png",
+    "000127.png",
+    "000128.png",
+    "000132.png",
+    "000139.png",
+    "000141.png",
+    "000143.png",
+    "000146.png",
+    "000147.png",
+    "000150.png",
+    "000155.png",
+    "000156.png",
+    "000158.png",
+    "000160.png",
+    "000163.png",
+    "000165.png",
+    "000169.png",
+    "000170.png",
+    "000174.png",
+    "000175.png",
+    "000180.png",
+    "000185.png",
+    "000187.png",
+    "000189.png",
+    "000190.png",
+    "000192.png",
+    "000197.png",
+    "000200.png",
+    "000202.png",
+    "000206.png",
+    "000208.png",
+    "000209.png",
+    "000210.png",
+    "000214.png",
+    "000215.png",
+    "000216.png",
+    "000218.png"
+  ],
+  "reserved": [
+    {
+      "scene": "R_0000",
+      "split": "validation",
+      "ids": [
+        "000005.png",
+        "000184.png",
+        "000136.png"
+      ],
+      "seed": 10234535435926654865,
+      "cell": 0,
+      "moving_panel": false,
+      "variable_light": false,
+      "strong": false
+    },
+    {
+      "scene": "R_0001",
+      "split": "validation",
+      "ids": [
+        "000166.png",
+        "000183.png",
+        "000069.png"
+      ],
+      "seed": 4663419075089242493,
+      "cell": 1,
+      "moving_panel": true,
+      "variable_light": false,
+      "strong": false
+    },
+    {
+      "scene": "R_0002",
+      "split": "validation",
+      "ids": [
+        "000051.png",
+        "000145.png",
+        "000061.png"
+      ],
+      "seed": 6058861398709487374,
+      "cell": 2,
+      "moving_panel": false,
+      "variable_light": true,
+      "strong": false
+    },
+    {
+      "scene": "R_0003",
+      "split": "validation",
+      "ids": [
+        "000135.png",
+        "000088.png",
+        "000030.png"
+      ],
+      "seed": 1836017758041522692,
+      "cell": 3,
+      "moving_panel": true,
+      "variable_light": true,
+      "strong": false
+    },
+    {
+      "scene": "R_0004",
+      "split": "validation",
+      "ids": [
+        "000201.png",
+        "000194.png",
+        "000130.png"
+      ],
+      "seed": 7401445911020281813,
+      "cell": 4,
+      "moving_panel": false,
+      "variable_light": false,
+      "strong": true
+    },
+    {
+      "scene": "R_0005",
+      "split": "validation",
+      "ids": [
+        "000050.png",
+        "000126.png",
+        "000017.png"
+      ],
+      "seed": 7029250773576022205,
+      "cell": 5,
+      "moving_panel": true,
+      "variable_light": false,
+      "strong": true
+    },
+    {
+      "scene": "R_0006",
+      "split": "validation",
+      "ids": [
+        "000113.png",
+        "000012.png",
+        "000151.png"
+      ],
+      "seed": 7694533187185646242,
+      "cell": 6,
+      "moving_panel": false,
+      "variable_light": true,
+      "strong": true
+    },
+    {
+      "scene": "R_0007",
+      "split": "validation",
+      "ids": [
+        "000211.png",
+        "000031.png",
+        "000205.png"
+      ],
+      "seed": 16121437739824802980,
+      "cell": 7,
+      "moving_panel": true,
+      "variable_light": true,
+      "strong": true
+    },
+    {
+      "scene": "R_0008",
+      "split": "confirmation",
+      "ids": [
+        "000131.png",
+        "000070.png",
+        "000010.png"
+      ],
+      "seed": 4649337286009683229,
+      "cell": 0,
+      "moving_panel": false,
+      "variable_light": false,
+      "strong": false
+    },
+    {
+      "scene": "R_0009",
+      "split": "confirmation",
+      "ids": [
+        "000038.png",
+        "000028.png",
+        "000007.png"
+      ],
+      "seed": 5965598961919131804,
+      "cell": 1,
+      "moving_panel": true,
+      "variable_light": false,
+      "strong": false
+    },
+    {
+      "scene": "R_0010",
+      "split": "confirmation",
+      "ids": [
+        "000178.png",
+        "000154.png",
+        "000029.png"
+      ],
+      "seed": 326638790447021228,
+      "cell": 2,
+      "moving_panel": false,
+      "variable_light": true,
+      "strong": false
+    },
+    {
+      "scene": "R_0011",
+      "split": "confirmation",
+      "ids": [
+        "000039.png",
+        "000074.png",
+        "000040.png"
+      ],
+      "seed": 4493463117818824930,
+      "cell": 3,
+      "moving_panel": true,
+      "variable_light": true,
+      "strong": false
+    },
+    {
+      "scene": "R_0012",
+      "split": "confirmation",
+      "ids": [
+        "000176.png",
+        "000188.png",
+        "000055.png"
+      ],
+      "seed": 5268209494197441432,
+      "cell": 4,
+      "moving_panel": false,
+      "variable_light": false,
+      "strong": true
+    },
+    {
+      "scene": "R_0013",
+      "split": "confirmation",
+      "ids": [
+        "000020.png",
+        "000015.png",
+        "000177.png"
+      ],
+      "seed": 5602567952944562831,
+      "cell": 5,
+      "moving_panel": true,
+      "variable_light": false,
+      "strong": true
+    },
+    {
+      "scene": "R_0014",
+      "split": "confirmation",
+      "ids": [
+        "000182.png",
+        "000144.png",
+        "000032.png"
+      ],
+      "seed": 17684459836127676905,
+      "cell": 6,
+      "moving_panel": false,
+      "variable_light": true,
+      "strong": true
+    },
+    {
+      "scene": "R_0015",
+      "split": "confirmation",
+      "ids": [
+        "000148.png",
+        "000083.png",
+        "000168.png"
+      ],
+      "seed": 10736639580243925866,
+      "cell": 7,
+      "moving_panel": true,
+      "variable_light": true,
+      "strong": true
+    },
+    {
+      "scene": "R_0016",
+      "split": "confirmation",
+      "ids": [
+        "000067.png",
+        "000164.png",
+        "000179.png"
+      ],
+      "seed": 13733559817745320576,
+      "cell": 0,
+      "moving_panel": false,
+      "variable_light": false,
+      "strong": false
+    },
+    {
+      "scene": "R_0017",
+      "split": "confirmation",
+      "ids": [
+        "000105.png",
+        "000172.png",
+        "000152.png"
+      ],
+      "seed": 1924541290079111780,
+      "cell": 1,
+      "moving_panel": true,
+      "variable_light": false,
+      "strong": false
+    },
+    {
+      "scene": "R_0018",
+      "split": "confirmation",
+      "ids": [
+        "000191.png",
+        "000213.png",
+        "000171.png"
+      ],
+      "seed": 12438659236457977096,
+      "cell": 2,
+      "moving_panel": false,
+      "variable_light": true,
+      "strong": false
+    },
+    {
+      "scene": "R_0019",
+      "split": "confirmation",
+      "ids": [
+        "000199.png",
+        "000090.png",
+        "000087.png"
+      ],
+      "seed": 10417229081727431474,
+      "cell": 3,
+      "moving_panel": true,
+      "variable_light": true,
+      "strong": false
+    },
+    {
+      "scene": "R_0020",
+      "split": "confirmation",
+      "ids": [
+        "000082.png",
+        "000108.png",
+        "000014.png"
+      ],
+      "seed": 9270277650256953605,
+      "cell": 4,
+      "moving_panel": false,
+      "variable_light": false,
+      "strong": true
+    },
+    {
+      "scene": "R_0021",
+      "split": "confirmation",
+      "ids": [
+        "000167.png",
+        "000052.png",
+        "000137.png"
+      ],
+      "seed": 15969604751291683681,
+      "cell": 5,
+      "moving_panel": true,
+      "variable_light": false,
+      "strong": true
+    },
+    {
+      "scene": "R_0022",
+      "split": "confirmation",
+      "ids": [
+        "000125.png",
+        "000121.png",
+        "000025.png"
+      ],
+      "seed": 16966632325912516831,
+      "cell": 6,
+      "moving_panel": false,
+      "variable_light": true,
+      "strong": true
+    },
+    {
+      "scene": "R_0023",
+      "split": "confirmation",
+      "ids": [
+        "000203.png",
+        "000024.png",
+        "000100.png"
+      ],
+      "seed": 4407303935302185023,
+      "cell": 7,
+      "moving_panel": true,
+      "variable_light": true,
+      "strong": true
+    },
+    {
+      "scene": "R_0024",
+      "split": "confirmation",
+      "ids": [
+        "000212.png",
+        "000173.png",
+        "000081.png"
+      ],
+      "seed": 2968113112939628671,
+      "cell": 0,
+      "moving_panel": false,
+      "variable_light": false,
+      "strong": false
+    },
+    {
+      "scene": "R_0025",
+      "split": "confirmation",
+      "ids": [
+        "000217.png",
+        "000045.png",
+        "000138.png"
+      ],
+      "seed": 6876279152201369082,
+      "cell": 1,
+      "moving_panel": true,
+      "variable_light": false,
+      "strong": false
+    },
+    {
+      "scene": "R_0026",
+      "split": "confirmation",
+      "ids": [
+        "000022.png",
+        "000110.png",
+        "000157.png"
+      ],
+      "seed": 13571187768036065112,
+      "cell": 2,
+      "moving_panel": false,
+      "variable_light": true,
+      "strong": false
+    },
+    {
+      "scene": "R_0027",
+      "split": "confirmation",
+      "ids": [
+        "000072.png",
+        "000008.png",
+        "000140.png"
+      ],
+      "seed": 17391028294409537212,
+      "cell": 3,
+      "moving_panel": true,
+      "variable_light": true,
+      "strong": false
+    },
+    {
+      "scene": "R_0028",
+      "split": "confirmation",
+      "ids": [
+        "000117.png",
+        "000115.png",
+        "000091.png"
+      ],
+      "seed": 9710219873540216545,
+      "cell": 4,
+      "moving_panel": false,
+      "variable_light": false,
+      "strong": true
+    },
+    {
+      "scene": "R_0029",
+      "split": "confirmation",
+      "ids": [
+        "000003.png",
+        "000071.png",
+        "000002.png"
+      ],
+      "seed": 6647913470345196441,
+      "cell": 5,
+      "moving_panel": true,
+      "variable_light": false,
+      "strong": true
+    },
+    {
+      "scene": "R_0030",
+      "split": "confirmation",
+      "ids": [
+        "000058.png",
+        "000129.png",
+        "000006.png"
+      ],
+      "seed": 17370124819261998452,
+      "cell": 6,
+      "moving_panel": false,
+      "variable_light": true,
+      "strong": true
+    },
+    {
+      "scene": "R_0031",
+      "split": "confirmation",
+      "ids": [
+        "000037.png",
+        "000195.png",
+        "000077.png"
+      ],
+      "seed": 17083999256750534064,
+      "cell": 7,
+      "moving_panel": true,
+      "variable_light": true,
+      "strong": true
+    },
+    {
+      "scene": "R_0032",
+      "split": "confirmation",
+      "ids": [
+        "000207.png",
+        "000134.png",
+        "000059.png"
+      ],
+      "seed": 11473342836323898294,
+      "cell": 0,
+      "moving_panel": false,
+      "variable_light": false,
+      "strong": false
+    },
+    {
+      "scene": "R_0033",
+      "split": "confirmation",
+      "ids": [
+        "000044.png",
+        "000162.png",
+        "000066.png"
+      ],
+      "seed": 4002267468852528607,
+      "cell": 1,
+      "moving_panel": true,
+      "variable_light": false,
+      "strong": false
+    },
+    {
+      "scene": "R_0034",
+      "split": "confirmation",
+      "ids": [
+        "000161.png",
+        "000034.png",
+        "000103.png"
+      ],
+      "seed": 10887621569950672971,
+      "cell": 2,
+      "moving_panel": false,
+      "variable_light": true,
+      "strong": false
+    },
+    {
+      "scene": "R_0035",
+      "split": "confirmation",
+      "ids": [
+        "000198.png",
+        "000142.png",
+        "000159.png"
+      ],
+      "seed": 15350275552328657111,
+      "cell": 3,
+      "moving_panel": true,
+      "variable_light": true,
+      "strong": false
+    },
+    {
+      "scene": "R_0036",
+      "split": "confirmation",
+      "ids": [
+        "000073.png",
+        "000084.png",
+        "000153.png"
+      ],
+      "seed": 11647599729486128546,
+      "cell": 4,
+      "moving_panel": false,
+      "variable_light": false,
+      "strong": true
+    },
+    {
+      "scene": "R_0037",
+      "split": "confirmation",
+      "ids": [
+        "000089.png",
+        "000186.png",
+        "000122.png"
+      ],
+      "seed": 11169264715010525654,
+      "cell": 5,
+      "moving_panel": true,
+      "variable_light": false,
+      "strong": true
+    },
+    {
+      "scene": "R_0038",
+      "split": "confirmation",
+      "ids": [
+        "000009.png",
+        "000093.png",
+        "000181.png"
+      ],
+      "seed": 2572828640300539186,
+      "cell": 6,
+      "moving_panel": false,
+      "variable_light": true,
+      "strong": true
+    },
+    {
+      "scene": "R_0039",
+      "split": "confirmation",
+      "ids": [
+        "000011.png",
+        "000193.png",
+        "000001.png"
+      ],
+      "seed": 8053267916470526247,
+      "cell": 7,
+      "moving_panel": true,
+      "variable_light": true,
+      "strong": true
+    }
+  ]
+}
