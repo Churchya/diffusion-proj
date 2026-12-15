@@ -1,3 +1,23 @@
+/*
+ * Fraunces Light Latin, opsz 9–144 and WONK 1 (Google Fonts v40).
+ * Original release bytes; copyright/license in fonts/OFL-fraunces-display.txt.
+ * Use these original display cuts for the masthead only.
+ */
+@font-face {
+  font-family: "Fraunces Display";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("fonts/fraunces-display.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces Display";
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("fonts/fraunces-display-i.woff2") format("woff2");
+}
+
 :root {
   --paper: #f3efe5;
   --paper-2: #ece7db;
@@ -95,7 +115,8 @@ section[id] { scroll-margin-top: 70px; }
 
 .hero h1 {
   margin: 18px 0 0;
-  font-family: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+  font-family: "Fraunces Display", var(--serif);
+  font-optical-sizing: auto;
   font-size: clamp(64px, 8vw, 118px);
   font-weight: 300;
   line-height: .9;
