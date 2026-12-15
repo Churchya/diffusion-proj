@@ -47,19 +47,42 @@ $env:DEMO_PRELOAD = '0'
 
 打开 [单图](http://127.0.0.1:7860/#results)、[视频](http://127.0.0.1:7860/#video)、[同帧放大](http://127.0.0.1:7860/#motion)、[跨帧回填](http://127.0.0.1:7860/#recovery)或[早期实验 V2](http://127.0.0.1:7860/#study)。依赖安装只需一次，之后可离线运行。若校园服务器已经运行预览，只需 SSH 转发，不必安装本地依赖。
 
-## 可选：在原 Video-OSOR 推理中启用双向可见背景校正
+## 视频消除：从原片和掩码直接生成结果
 
-已有原视频、同帧掩码视频、OSOR/RAFT 权重及 FFmpeg/FFprobe 的环境，可以用同一个随机种子分别运行：
+准备帧序一致的原视频和二值掩码视频（白色为要去掉的物体）。在已配置 OSOR、RAFT、SciPy 和 FFmpeg/FFprobe 的推理环境中运行：
 
 ```sh
-python demo_cli.py video --input input.mp4 --mask mask.mp4 --output baseline.mp4 --mode ours --seed 42
-python demo_cli.py video --input input.mp4 --mask mask.mp4 --output refined.mp4 --mode ours --seed 42 --visible-refine
+python demo_cli.py video --mode coherent --input input.mp4 --mask mask.mp4 --output result.mp4 --seed 42
 ```
 
-不开开关就走原本的 Video-OSOR。开启后在已有推理的输出上校正：前后帧都要提供可见、颜色相符、双向对齐的背景观测；其他像素保留原输出。它与下方的 SATR-G 存档回填实验不是同一算法，不能把该实验的数字当成这个开关的实测收益。当前已通过 CPU 注入测试，真实权重的端到端画质对照仍待验证。
+例如，人走过一盏灯时，灯可能只在片尾露出来。整段视频只需处理一次，模型会利用这些帧复原灯的纹理；对始终被挡住的区域，则保留扩散模型的估计。无需干净参考视频、额外训练或中间文件。
+
+```mermaid
+flowchart LR
+  A[原视频与逐帧掩码] --> B[背景光流与跨帧噪声对齐]
+  B --> C[单步扩散与双向效果区域估计]
+  C --> D[时序融合]
+  A --> E[配准各帧可见背景]
+  D --> I[排除已被模型修复的阴影和反射]
+  E --> I
+  I --> F[多帧颜色一致性检验]
+  D --> G[按可信度重建遮挡区]
+  F --> G
+  G --> H[输出视频]
+```
+
+**什么时候用真实背景？** 在未被遮挡的背景上估计相机平移、缩放等仿射运动。物体掩码外也可能有阴影或反射。取样前比较来源帧的原图和时序扩散结果：双线性插值的四个像素中，只要有一个颜色通道相差超过 12（0–255），就不采用这次观测。这样，模型已去掉的墙面人影不会仅因在多帧出现就被当成背景。同一位置需要至少 3 帧颜色相符，占可见观测的至少一半，首尾支持帧相差至少 3 帧。证据可以只来自过去或未来。
+
+有白色掩码的帧中，至少三分之二必须能可靠配准、有相邻帧支持，且各有一块连续的 8×8 像素可信背景。否则整段保留时序扩散结果。重建只改动掩码内有证据的位置，在边缘向内用 4 像素过渡。掩码外仍保留模型对阴影、反射的处理。强视差、动态背景或长期遮挡可能留下残影。
+
+### 消融与测试
+
+- `--mode ours`：只做时序扩散和融合，保留旧脚本的默认行为。
+- `--mode ours --visible-refine`：单独测试前后双向光流校正，不是完整方法的必要步骤。
+- `--mode coherent`：完整方法，无需叠加校正开关。上述命令使用同一输入和种子即可对照。
 
 ```sh
-python -m unittest -v test_visible_refine
+python -m unittest -v test_background_atlas test_visible_refine
 ```
 
 ## 结果来源

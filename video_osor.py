@@ -10,7 +10,8 @@ Modes:
   - "mod1_alpha" : Modification 1 only (deterministic VAE + parameter-free Alpha-Guided Pixel Compositing)
   - "ours_na"    : Mod 1 + Flow-Warped Noise + Bidirectional Temporal Alpha Stabilization
   - "ours"       : Mod 1 + Flow-Warped Noise + Bidirectional Temporal Alpha Stabilization
-                   + Background-Consistent Latent Temporal Guidance (default recommended mode)
+                   + Alpha-scoped pixel fusion (legacy default)
+  - "coherent"   : Temporal diffusion and reconstruction from registered background observations
 """
 
 from __future__ import annotations
@@ -297,13 +298,14 @@ def downsample_mask(mask: torch.Tensor, scale: int = 8) -> torch.Tensor:
 
 @dataclass
 class VideoOSORConfig:
-    mode: str = "ours"  # vanilla | pixel_flow | mod1_alpha | ours_na | ours
+    mode: str = "ours"  # coherent | vanilla | pixel_flow | mod1_alpha | ours_na | ours
     seed: int = 42
     noise_corr: float = 0.85          # Warped noise temporal correlation rho
     alpha_center_w: float = 0.50      # Bidirectional temporal alpha center weight
-    edit_flow_beta: float = 0.50      # Alpha-scoped temporal fusion weight inside edited region (mode="ours")
+    edit_flow_beta: float = 0.50      # Alpha-scoped temporal fusion (ours and coherent)
     pixel_flow_beta: float = 0.45     # Full-frame pixel-space EMA weight (baseline mode="pixel_flow")
     visible_refine: bool = False  # optional, ours only; use two-sided observed RGB
+    atlas_refine: bool = False    # legacy equivalent: ours + atlas_refine == coherent
 
 
 class VideoOSORPipeline:
@@ -326,15 +328,23 @@ class VideoOSORPipeline:
         Process video frames (T, H, W, 3) uint8 and binary masks (T, H, W) uint8.
         Returns (output_frames_uint8, inference_seconds).
         """
+        if cfg.atlas_refine and cfg.visible_refine:
+            raise ValueError("atlas_refine and visible_refine are mutually exclusive")
+        if cfg.atlas_refine and cfg.mode != "ours":
+            raise ValueError("atlas refinement requires mode=ours")
         if cfg.visible_refine and cfg.mode != "ours":
             raise ValueError("visible refinement requires mode=ours")
         if masks_np.shape != frames_np.shape[:3]:
             raise ValueError("a matching mask is required for every input frame")
+        reconstruct = cfg.mode == "coherent" or cfg.atlas_refine
+        if reconstruct:
+            from background_atlas import refine_atlas
         t_len, h, w, _ = frames_np.shape
         frames_t = torch.from_numpy(frames_np).permute(0, 3, 1, 2).float() / 255.0
         masks_t = (torch.from_numpy(masks_np).unsqueeze(1).float() / 255.0).clamp(0.0, 1.0)
 
-        needs_flow = cfg.mode in ("pixel_flow", "ours_na", "ours")
+        temporal_fusion = cfg.mode in ("coherent", "ours")
+        needs_flow = temporal_fusion or cfg.mode in ("pixel_flow", "ours_na")
         if self.device.type == "cuda":
             torch.cuda.synchronize(self.device)
         t0 = time.perf_counter()
@@ -380,7 +390,7 @@ class VideoOSORPipeline:
                 torch.cuda.synchronize(self.device)
             return outputs, time.perf_counter() - t0
 
-        # --- Our diffusion-native modes: "ours_na" and "ours" ---
+        # --- Diffusion-native modes: "ours_na", "ours" and "coherent" ---
         # Pass 1: One-step diffusion with Variance-Preserving Flow-Warped Noise
         # Store compact latents (4xH/8xW/8 bf16) and alpha (1xH/8xW/8 fp32) on CPU (~15MB for 81 frames!)
         z_lqs: List[torch.Tensor] = []
@@ -462,7 +472,7 @@ class VideoOSORPipeline:
             # Ensure pixel alpha strictly covers the current user mask (zero foreground leakage at boundaries)
             alpha_px = torch.maximum(alpha_px, m)
 
-            if cfg.mode == "ours" and t > 0 and prev_out_t is not None and cfg.edit_flow_beta > 0.0:
+            if temporal_fusion and t > 0 and prev_out_t is not None and cfg.edit_flow_beta > 0.0:
                 f_b = flows["flow_b"][t].to(self.device)
                 v_b = flows["valid_b"][t].to(self.device)
                 warped_prev, in_b = warp_tensor(prev_out_t, f_b, mode="bicubic")
@@ -476,6 +486,9 @@ class VideoOSORPipeline:
         if cfg.visible_refine:
             from visible_refine import refine
             outputs = refine(frames_np, masks_np, outputs, flows)
+        elif reconstruct:
+            # Reconstruct only what the input reveals, before the single video encode.
+            outputs = refine_atlas(frames_np, masks_np, outputs)
         if self.device.type == "cuda":
             torch.cuda.synchronize(self.device)
         return outputs, time.perf_counter() - t0
@@ -489,12 +502,15 @@ class VideoOSORPipeline:
         short_side: int = 512,
         seed: int = 42,
         visible_refine: bool = False,
+        atlas_refine: bool = False,
     ) -> Dict[str, float]:
         """High-level file-to-file API ready for a frontend demo backend."""
         frames, fps = read_video_rgb(Path(video_path), short_side=short_side)
         h, w = frames.shape[1], frames.shape[2]
         masks = read_mask_video(Path(mask_path), target_wh=(w, h), max_frames=frames.shape[0])
-        cfg = VideoOSORConfig(mode=mode, seed=seed, visible_refine=visible_refine)
+        cfg = VideoOSORConfig(
+            mode=mode, seed=seed, visible_refine=visible_refine, atlas_refine=atlas_refine,
+        )
         out_frames, elapsed = self.process_sequence(frames, masks, cfg)
         write_video_rgb(out_frames, Path(output_path), fps=fps)
         return {

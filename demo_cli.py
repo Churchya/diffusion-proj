@@ -6,13 +6,14 @@ Examples:
   # Single image removal (with Alpha-Guided Pixel Compositing)
   .conda/bin/python demo_cli.py image --input in.png --mask mask.png --output out.png --alpha-out alpha.png
 
-  # Video removal (with Video-OSOR: Det. VAE + Warped Noise + Temporal Alpha + Alpha-Scoped Flow Fusion)
-  .conda/bin/python demo_cli.py video --input in.mp4 --mask mask.mp4 --output out.mp4 --mode ours
+  # Video removal with temporal diffusion and visible-background reconstruction
+  .venv/bin/python demo_cli.py video --mode coherent --input in.mp4 --mask mask.mp4 --output out.mp4
 """
 
 from __future__ import annotations
 
 import argparse
+from importlib.util import find_spec
 import json
 import math
 from pathlib import Path
@@ -48,9 +49,18 @@ def main():
     p_vid.add_argument("--input", type=Path, required=True)
     p_vid.add_argument("--mask", type=Path, required=True)
     p_vid.add_argument("--output", type=Path, required=True)
-    p_vid.add_argument("--mode", choices=("vanilla", "pixel_flow", "mod1_alpha", "ours"), default="ours")
-    p_vid.add_argument("--visible-refine", action="store_true",
-                       help="Experimental: correct masked residuals only where past and future visible RGB agree (--mode ours)")
+    p_vid.add_argument(
+        "--mode", choices=("coherent", "vanilla", "pixel_flow", "mod1_alpha", "ours"), default="ours",
+        help="coherent: use temporal diffusion and reconstruct visible background across the clip; "
+             "ours: temporal diffusion alone (legacy default)",
+    )
+    refinement = p_vid.add_mutually_exclusive_group()
+    refinement.add_argument(
+        "--visible-refine", action="store_true",
+        help="Experimental: correct masked residuals only where past and future visible RGB agree (--mode ours)",
+    )
+    # Preserve the experimental spelling for old scripts. New runs use --mode coherent.
+    refinement.add_argument("--atlas-refine", action="store_true", help=argparse.SUPPRESS)
     p_vid.add_argument("--resolution", type=int, default=512)
     p_vid.add_argument("--seed", type=int, default=42)
     p_vid.add_argument("--device", default="cuda:0")
@@ -74,9 +84,15 @@ def main():
             alpha.resize(orig_size, Image.Resampling.BICUBIC).save(args.alpha_out)
         print(json.dumps({"status": "ok", "output": str(args.output), "size": list(orig_size)}))
     else:
+        if args.mode == "coherent" and (args.atlas_refine or args.visible_refine):
+            parser.error("--mode coherent runs the complete pipeline; omit refinement flags")
+        if args.atlas_refine and args.mode != "ours":
+            parser.error("--atlas-refine requires --mode ours")
         if args.visible_refine and args.mode != "ours":
             parser.error("--visible-refine requires --mode ours")
-        pipe = VideoOSORPipeline(device=args.device, load_flow=(args.mode in ("pixel_flow", "ours")))
+        if (args.mode == "coherent" or args.atlas_refine) and find_spec("scipy") is None:
+            parser.error("Background reconstruction requires SciPy; install requirements.txt first")
+        pipe = VideoOSORPipeline(device=args.device, load_flow=args.mode in ("coherent", "pixel_flow", "ours"))
         info = pipe.remove_video_file(
             video_path=args.input,
             mask_path=args.mask,
@@ -85,6 +101,7 @@ def main():
             short_side=args.resolution,
             seed=args.seed,
             visible_refine=args.visible_refine,
+            atlas_refine=args.atlas_refine,
         )
         print(json.dumps({"status": "ok", "output": str(args.output), **info}, ensure_ascii=False))
 
