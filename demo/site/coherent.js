@@ -272,17 +272,17 @@
       const prefix = index === 1 ? "排除开发和此前看过的 16 段后，" : "";
       label.textContent = "PROVE-M · " + n + " 段 × 81 帧";
       table.setAttribute("aria-label", n + " 段视频评测");
-      heading.innerHTML = prefix + "相比逐帧运行原版 OSOR，Coherent Video-OSOR 的擦除区平均绝对误差降低 <strong>" +
-        changes[0] + "%</strong>，跨帧误差降低 <strong>" + changes[1] + "%</strong>。";
+      heading.innerHTML = prefix + "相比逐帧运行原版 OSOR，Coherent Video-OSOR 的掩码内平均绝对误差降低 <strong>" +
+        changes[0] + "%</strong>，光流对齐后的跨帧误差降低 <strong>" + changes[1] + "%</strong>。";
       buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === index)));
       values.forEach((row, r) => row.forEach((v, c) => {
         table.tBodies[0].rows[r].cells[c + 1].textContent = v;
       }));
       document.getElementById("suite-main").textContent =
-        n + " 段中，" + mae.wins + " 段的擦除区 MAE 低于原版，" + mae.losses +
+        n + " 段中，" + mae.wins + " 段的掩码内 MAE 低于原版，" + mae.losses +
         " 段更高。跨帧误差在 " + warp.wins + " 段上均降低。";
       document.getElementById("suite-extra").textContent =
-        "单独看背景回填，MAE 再降 " + changes[2] + "%：" +
+        "在同一份时序结果上加入背景回填，MAE 再降 " + changes[2] + "%：" +
         fill.wins + " 段改善，" + fill.ties + " 段持平，" + fill.losses + " 段变差。";
     }
     buttons.forEach((button, i) => {

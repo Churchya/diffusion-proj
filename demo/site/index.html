@@ -36,11 +36,11 @@
       <div class="hero-copy">
         <h1>Out of <em>the Mask</em></h1>
         <p class="hero-cn">从单张照片到短视频的物体与阴影擦除</p>
-        <p class="lede">圈住物体，影子和倒影却留在圈外。怎样把它们一起擦掉，又不重画整片背景？</p>
+        <p class="lede">我们只圈住了吹叶机，原版 OSOR 却把圈外的影子也擦掉了。把它用到视频里，每帧仍只去噪一次，还能从其他帧找回被挡住的背景吗？</p>
         <div class="glance">
-          <div><span>原版 OSOR</span><p>用一步扩散估计<b>物体之外</b>还需要擦掉的阴影和反射。</p><a href="#methods">方法原理 ↓</a></div>
-          <div><span>OSOR + Alpha</span><p>在像素层保留原图，218 对图像上的背景改动降至原版的<b>约 1/43</b>。</p><a href="#results">单图对照 ↓</a></div>
-          <div><span>Coherent Video-OSOR</span><p>从其他帧找回被挡住的背景。相比逐帧 OSOR，擦除区误差降低 <b>13.1%</b>。</p><a href="#demo">视频对照 ↓</a></div>
+          <div><span>任务</span><p>擦掉物体，尽量不留<b>阴影</b>，又让补回的<b>背景连贯</b>。</p></div>
+          <div><span>对比</span><p>同一段视频、同一组掩码：<b>逐帧 OSOR</b> 与 <b>Coherent Video-OSOR</b>。</p></div>
+          <div><span>结论</span><p>80 段视频上，掩码内 MAE 降 <b>13.1%</b>，跨帧误差降 <b>48.1%</b>。</p></div>
         </div>
       </div>
 
@@ -58,7 +58,7 @@
           <figcaption><span class="panel-index">03</span><b>SDXL · 25 steps</b><span>圈内留下白色残留，阴影也还在。</span></figcaption>
         </figure>
       </div>
-      <p class="hero-note"><b>看这里：</b>红色 mask 外的左侧阴影。OSOR 把它一起擦掉；SDXL 的结果里还留着这道影子。</p>
+      <p class="hero-note"><b>单图对照：</b>看吹叶机左侧的阴影。原版 OSOR 把它一起擦掉了，SDXL 的结果里还留着这道影子。 <a class="source" href="#results">更多单图 ↓</a>　<a class="source" href="#methods">从单图到视频 ↓</a></p>
     </section>
 
     <section id="problem" class="section wrap">
@@ -69,12 +69,12 @@
       <div class="split">
         <div class="prose">
           <p class="pull">物体没了，影子还在。</p>
-          <p>交互式擦除通常让用户用画笔圈出目标。这个 mask 往往只覆盖物体本身；阴影、反射、烟尘和地面残留会延伸到圈外。</p>
-          <p>只补圈内，影子可能还在；重画整张图，又可能丢掉完好的背景细节。到了视频里，逐帧擦除还会让纹理闪动，也看不到其他帧里露出的背景。</p>
+          <p>红圈只标出了吹叶机，左侧的阴影也得一起擦掉。原版 OSOR 会估计哪些圈外的像素需要修改。</p>
+          <p>视频里还有一个难题。行人挡住帆船时，逐帧擦除把他身后补成了一面墙。即使每一帧都补出同一面墙，画面连贯了，帆船却没了。</p>
           <ul class="facts">
-            <li><span>Mask</span> 用户圈出的物体区域</li>
-            <li><span>Effect</span> 圈外的阴影、反射和残留</li>
-            <li><span>Question</span> 一步扩散能不能把两者一起擦掉？</li>
+            <li><span>Scope</span> 哪些圈外的阴影和反射也要擦掉？</li>
+            <li><span>Stability</span> 同一处纹理在相邻帧里会不会跳动？</li>
+            <li><span>Fidelity</span> 能不能找回先前拍到的那艘帆船？</li>
           </ul>
         </div>
         <figure class="annotated">
@@ -90,13 +90,13 @@
       <div class="section-head">
         <span class="index">02</span><h2>Method</h2>
       </div>
-      <p class="section-lead">Coherent Video-OSOR 先做一步擦除，再用其他帧实际拍到的背景修正结果。以帆船摆件为例：第 60 帧看不见的部分，在片头露了出来。</p>
+      <p class="section-lead">Coherent Video-OSOR 沿用原版 OSOR 的权重，无需重新训练。我们用相邻帧稳住画面，用整段视频找回背景。</p>
       <div class="pipeline">
-        <article><h3>一步扩散</h3><p>沿用 OSOR 权重。每帧去噪一次，同时估计物体、阴影和反射可能覆盖的范围。</p></article>
-        <article><h3>时序对齐</h3><p>用背景光流对齐噪声，双向平滑编辑范围。只在需要擦除的地方融合相邻帧，减少画面跳变。</p></article>
-        <article><h3>跨帧背景重建</h3><p>对齐其他帧中露出的背景，筛掉可能带有阴影的观测。至少三帧颜色一致、支持范围足够才回填，否则保留时序版结果。</p></article>
+        <article><h3>对齐噪声</h3><p>用背景光流把上一帧的噪声对齐到当前帧，再混入新噪声。OSOR 每帧只去噪一次。</p></article>
+        <article><h3>稳定擦除范围</h3><p>结合前后帧，稳定模型估计的物体、阴影和反射范围。只在这个范围内融合对齐后的上一帧结果。</p></article>
+        <article><h3>回填可见背景</h3><p>对齐整段视频。只有同一处在至少三帧中露出、颜色相近且周围也能对上，才把它补进掩码内。其余位置保留生成结果。</p></article>
       </div>
-      <p class="measure">强视差、运动背景和长期遮挡仍可能留下残影。</p>
+      <p class="measure">在「帆船摆件」中，片头拍到了第 60 帧被行人挡住的船。若背景始终不露面，或视差太大，仍可能留下残影。 <a class="source" href="#demo">看同帧对照 ↓</a></p>
     </section>
 
 
@@ -106,7 +106,7 @@
         <h2>Results</h2>
         <span class="section-status">PROVE-M · 80 段 × 81 帧</span>
       </div>
-      <p class="section-lead">相比逐帧运行原版 OSOR，Coherent Video-OSOR 的擦除区平均绝对误差降低 <strong>13.1%</strong>，跨帧误差降低 <strong>48.1%</strong>。</p>
+      <p class="section-lead">相比逐帧运行原版 OSOR，Coherent Video-OSOR 的掩码内平均绝对误差降低 <strong>13.1%</strong>，光流对齐后的跨帧误差降低 <strong>48.1%</strong>。</p>
       <div class="data-head">
         <div role="group" class="choices" aria-label="评测范围">
           <button type="button" data-suite="full80" aria-pressed="true">全部 80 段</button>
@@ -116,7 +116,7 @@
       </div>
       <div class="table-wrap">
         <table class="scores" aria-label="全量视频评测">
-          <thead><tr><th>方法</th><th>擦除区 <span>MAE ↓</span></th><th>跨帧 <span>误差 ↓</span></th><th>全图 <span>PSNR ↑</span></th></tr></thead>
+          <thead><tr><th>方法</th><th>掩码内 <span>MAE ↓</span></th><th>跨帧 <span>误差 ↓</span></th><th>全图 <span>PSNR ↑</span></th></tr></thead>
           <tbody>
             <tr><td>原版 OSOR</td><td>17.3825</td><td>0.019902</td><td>25.5738</td></tr>
             <tr><td>时序版<span>（无背景回填）</span></td><td>16.4729</td><td>0.010918</td><td>26.3904</td></tr>
@@ -125,10 +125,10 @@
         </table>
       </div>
       <div class="proof-stats" aria-live="polite">
-        <p id="suite-main">80 段中，62 段的擦除区 MAE 低于原版，18 段更高。跨帧误差在 80 段上均降低。</p>
-        <p id="suite-extra">单独看背景回填，MAE 再降 8.3%：32 段改善，44 段持平，4 段变差。</p>
+        <p id="suite-main">80 段中，62 段的掩码内 MAE 低于原版，18 段更高。跨帧误差在 80 段上均降低。</p>
+        <p id="suite-extra">在同一份时序结果上加入背景回填，MAE 再降 8.3%：32 段改善，44 段持平，4 段变差。</p>
       </div>
-      <p class="measure">每段等权。MAE 比较掩码内的 RGB 值（0–255），跨帧误差衡量光流对齐后擦除区的差异，PSNR 单位为 dB。评测使用公开版中的 80 段，含模拟镜头运动。<a class="source" href="/archive/summary.json" target="_blank" rel="noreferrer">分组统计 ↗</a></p>
+      <p class="measure">每段等权，数据含模拟镜头运动。干净参考视频只用于评分。掩码内 MAE 衡量与参考的 RGB 差值（0–255）。跨帧误差用参考视频的光流对齐相邻输出，在掩码外扩 24 像素的有效区域内比较 RGB 值（0–1），不代表主观闪烁率。PSNR 单位为 dB。<a class="source" href="/archive/summary.json" target="_blank" rel="noreferrer">分组统计 ↗</a></p>
     </section>
 
     <section id="results" class="section wrap">
@@ -200,7 +200,7 @@
           <span class="index">04</span>
           <h2 id="try-title">Let's Try It</h2>
         </div>
-        <p class="section-lead">切换视频，拖动进度条，看不同方法在同一帧擦掉了什么、保留了什么。</p>
+        <p class="section-lead">先看「帆船摆件」的第 60 帧，再把进度条拖回片头。切换到「时序版（无背景回填）」，看看帆船是在哪一步回来的。</p>
         <section id="video" class="proof" aria-labelledby="proof-title">
       <div class="plate-title">
         <h3 id="proof-title">视频对照</h3>
