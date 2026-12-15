@@ -12,7 +12,7 @@
   <noscript>
     <style>
       #video :is(.scene-bar, .proof-grid, #proof-status, .proof-controls, .proof-notes),
-      #image-demo :is(.section-status, .demo-steps, .demo-grid, .demo-results),
+      #image-demo :is(#live-badge, .demo-steps, .demo-grid, .demo-results),
       #scene-picker { display: none; }
     </style>
   </noscript>
@@ -193,8 +193,76 @@
         <div class="section-head">
           <h2 id="try-title">Let's Try It</h2>
         </div>
+        <nav class="try-tabs" aria-label="Try it">
+          <a id="try-image-tab" href="#image-demo" aria-controls="image-demo">Image</a>
+          <a id="try-video-tab" href="#video" aria-controls="video">Video</a>
+        </nav>
+      </div>
+    <section id="image-demo" class="demo">
+      <div class="wrap">
+        <div class="image-intro">
+          <p class="section-lead">在照片上圈出一个物体，看看两种方法会怎样处理圈外的影子。</p>
+          <span id="live-badge" class="badge">Loading</span>
+        </div>
+
+        <noscript><a class="source" href="#results">查看单图对照 ↑</a></noscript>
+        <ol class="demo-steps">
+          <li><b>01</b> 在左图用红色画笔圈出物体</li>
+          <li><b>02</b> 选“对比”，点“运行对比”</li>
+          <li><b>03</b> 看下方 OSOR 和 SDXL 的完整结果</li>
+        </ol>
+
+        <div class="demo-grid">
+          <div class="editor-panel">
+            <div class="editor-top">
+              <span class="mono-label">Input / mask</span>
+              <span class="mono-label" id="image-label">CORNE 000078</span>
+            </div>
+            <div class="canvas-stage">
+              <div class="canvas-shell" id="canvas-shell">
+                <img id="editor-image" alt="待编辑图片">
+                <canvas id="mask-display" aria-label="画笔 mask"></canvas>
+              </div>
+            </div>
+            <div class="editor-tools">
+              <div class="tool-group">
+                <label for="brush">画笔 <output id="brush-value">32</output></label>
+                <input id="brush" type="range" min="8" max="80" value="32">
+              </div>
+              <button id="clear-mask" class="ghost" type="button">清除 mask</button>
+              <label class="upload"><input id="upload" type="file" accept="image/*">上传图片</label>
+            </div>
+            <div class="samples" id="samples" aria-label="CORNE-Val samples"></div>
+            <p class="editor-hint">可以直接运行示例。开始画时，第一笔会替换预置掩码。</p>
+          </div>
+
+          <aside class="demo-panel">
+            <div class="segmented" role="group" aria-label="Run mode">
+              <button type="button" data-method="compare" class="active">对比</button>
+              <button type="button" data-method="osor">OSOR</button>
+              <button type="button" data-method="sdxl">SDXL</button>
+            </div>
+            <button id="run" class="run" type="button" disabled>运行对比</button>
+            <p id="demo-status" class="demo-status" aria-live="polite">正在加载模型…</p>
+            <p class="demo-note">下方先显示预生成示例，现场运行需要模型权重与 GPU。V100 32GB 的首次加载约需 2–3 分钟；上方单图评测使用 RTX 5090。</p>
+          </aside>
+        </div>
+
+        <div class="demo-results">
+          <figure class="result" id="result-osor">
+            <div class="result-frame"><img alt="OSOR 结果"><span>未运行</span></div>
+            <figcaption><b>OSOR · 1 step</b><span id="time-osor">—</span></figcaption>
+          </figure>
+          <figure class="result" id="result-sdxl">
+            <div class="result-frame"><img alt="SDXL 结果"><span>未运行</span></div>
+            <figcaption><b>SDXL · 25 steps</b><span id="time-sdxl">—</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <div class="wrap try-video">
+      <section id="video" class="proof" aria-labelledby="proof-title">
         <p class="section-lead">先看「帆船摆件」的第 60 帧，再把进度条拖回片头。切换到「时序版（无背景回填）」，看看帆船是在哪一步回来的。</p>
-        <section id="video" class="proof" aria-labelledby="proof-title">
       <div class="plate-title">
         <h3 id="proof-title">视频对照</h3>
         <span>PROVE-M · 预生成回放</span>
@@ -281,72 +349,8 @@
         <p>点按任一画面放大，再切换不同方法。每段的初始帧为 512 × 512 同位置裁片，可切回完整画面。播放和拖动使用同一个压缩视频，四格同步取帧。数字来自编码前的完整输出。<a href="/static/plates/catalog.json" target="_blank" rel="noreferrer">核对 RGB 与文件校验值 ↗</a></p>
         <p>来源：xiaomi-research/PROVE-Bench 公开版 d87b93bd（Apache-2.0），选取 M_0043、M_0053、M_0017、M_0058。原始输入、掩码和参考帧均已缩放、拼接；模型输出来自本项目的评测。</p>
       </details>
-    </section>
-      </div>
-    <section id="image-demo" class="demo">
-      <div class="wrap">
-        <div class="section-head">
-
-          <h2>Image demo</h2>
-          <span class="section-status"><span id="live-badge" class="badge">Loading</span></span>
-        </div>
-        <p class="section-lead">在照片上圈出一个物体，看看两种方法会怎样处理圈外的影子。</p>
-
-        <noscript><a class="source" href="#results">查看单图对照 ↑</a></noscript>
-        <ol class="demo-steps">
-          <li><b>01</b> 在左图用红色画笔圈出物体</li>
-          <li><b>02</b> 选“对比”，点“运行对比”</li>
-          <li><b>03</b> 看下方 OSOR 和 SDXL 的完整结果</li>
-        </ol>
-
-        <div class="demo-grid">
-          <div class="editor-panel">
-            <div class="editor-top">
-              <span class="mono-label">Input / mask</span>
-              <span class="mono-label" id="image-label">CORNE 000078</span>
-            </div>
-            <div class="canvas-stage">
-              <div class="canvas-shell" id="canvas-shell">
-                <img id="editor-image" alt="待编辑图片">
-                <canvas id="mask-display" aria-label="画笔 mask"></canvas>
-              </div>
-            </div>
-            <div class="editor-tools">
-              <div class="tool-group">
-                <label for="brush">画笔 <output id="brush-value">32</output></label>
-                <input id="brush" type="range" min="8" max="80" value="32">
-              </div>
-              <button id="clear-mask" class="ghost" type="button">清除 mask</button>
-              <label class="upload"><input id="upload" type="file" accept="image/*">上传图片</label>
-            </div>
-            <div class="samples" id="samples" aria-label="CORNE-Val samples"></div>
-            <p class="editor-hint">红色 = 你要擦除的物体。尝试只圈住吹叶机，把左侧阴影留给模型。</p>
-          </div>
-
-          <aside class="demo-panel">
-            <div class="segmented" role="group" aria-label="Run mode">
-              <button type="button" data-method="compare" class="active">对比</button>
-              <button type="button" data-method="osor">OSOR</button>
-              <button type="button" data-method="sdxl">SDXL</button>
-            </div>
-            <button id="run" class="run" type="button" disabled>运行对比</button>
-            <p id="demo-status" class="demo-status" aria-live="polite">正在加载模型…</p>
-            <p class="demo-note">下方先显示预生成示例，现场运行需要模型权重与 GPU。V100 32GB 的首次加载约需 2–3 分钟；上方单图评测使用 RTX 5090。</p>
-          </aside>
-        </div>
-
-        <div class="demo-results">
-          <figure class="result" id="result-osor">
-            <div class="result-frame"><img alt="OSOR 结果"><span>未运行</span></div>
-            <figcaption><b>OSOR · 1 step</b><span id="time-osor">—</span></figcaption>
-          </figure>
-          <figure class="result" id="result-sdxl">
-            <div class="result-frame"><img alt="SDXL 结果"><span>未运行</span></div>
-            <figcaption><b>SDXL · 25 steps</b><span id="time-sdxl">—</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     </section>
   </main>

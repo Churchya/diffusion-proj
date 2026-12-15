@@ -18,7 +18,63 @@
     sections.forEach((section) => navObserver.observe(section));
   }
 
-  /* Demo */
+  /* Native anchors remain usable when scripts are disabled. */
+  const tabBar = document.querySelector(".try-tabs");
+  const tryTabs = [...tabBar.querySelectorAll("a[href^='#']")];
+  const tryPanels = tryTabs.map((link) => document.querySelector(link.hash));
+  let activeTab = -1;
+  function activateTab(index) {
+    if (index === activeTab) return;
+    activeTab = index;
+    tryTabs.forEach((link, i) => {
+      const active = i === index;
+      link.setAttribute("aria-selected", String(active));
+      link.tabIndex = active ? 0 : -1;
+      tryPanels[i].hidden = !active;
+      if (!active) tryPanels[i].dispatchEvent(new Event("demo:hide"));
+    });
+  }
+  const tabIndexForHash = () => tryTabs.findIndex((link) => link.hash === location.hash);
+  function activateFromLocation(scroll) {
+    const index = tabIndexForHash();
+    if (index < 0 && !["", "#demo"].includes(location.hash)) return;
+    const changed = activeTab !== Math.max(index, 0);
+    activateTab(Math.max(index, 0));
+    if (scroll && changed && index >= 0) tryPanels[index].scrollIntoView({ block: "start" });
+  }
+  tabBar.setAttribute("role", "tablist");
+  tryTabs.forEach((link, i) => {
+    link.setAttribute("role", "tab");
+    tryPanels[i].setAttribute("role", "tabpanel");
+    tryPanels[i].setAttribute("aria-labelledby", link.id);
+    function choose(index) {
+      activateTab(index);
+      const hash = tryTabs[index].hash;
+      if (location.hash !== hash) history.pushState(null, "", hash);
+    }
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      choose(i);
+    });
+    link.addEventListener("keydown", (event) => {
+      if (event.key === " ") {
+        event.preventDefault();
+        choose(i);
+        return;
+      }
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const index = event.key === "Home" ? 0 : event.key === "End" ? tryTabs.length - 1
+        : (i + (event.key === "ArrowLeft" ? -1 : 1) + tryTabs.length) % tryTabs.length;
+      choose(index);
+      tryTabs[index].focus();
+    });
+  });
+  activateTab(Math.max(tabIndexForHash(), 0));
+  window.addEventListener("hashchange", () => activateFromLocation(true));
+
+  /* Image editor */
   const image = document.getElementById("editor-image");
   const display = document.getElementById("mask-display");
   const shell = document.getElementById("canvas-shell");
@@ -48,6 +104,9 @@
   const state = {
     blob: null,
     name: "sample.png",
+    preset: false,
+    revision: 0,
+    loading: false,
     method: "compare",
     busy: false,
     drawing: false,
@@ -63,6 +122,8 @@
 
   const setBusy = (busy) => {
     state.busy = busy;
+    clearButton.disabled = uploadInput.disabled = busy;
+    samples.querySelectorAll("button").forEach((button) => { button.disabled = busy; });
     updateRun();
   };
 
@@ -203,50 +264,96 @@
   const updateRun = () => {
     const required = state.method === "compare" ? ["osor", "sdxl"] : [state.method];
     const ready = required.every((key) => state.ready[key]);
-    runButton.disabled = state.preview || state.busy || !ready;
+    runButton.disabled = state.preview || state.busy || state.loading || !ready;
     runButton.textContent = state.method === "compare"
       ? "运行对比"
       : `运行 ${state.method.toUpperCase()}`;
   };
 
-  async function loadBlob(blob, name) {
-    const url = URL.createObjectURL(blob);
-    await new Promise((resolve, reject) => {
-      image.onload = () => resolve();
-      image.onerror = () => reject(new Error("图片读取失败"));
-      image.src = url;
+  function invalidateResults() {
+    state.revision += 1;
+    resetResults();
+    return state.revision;
+  }
+
+  function beginLoad() {
+    state.drawing = false;
+    state.last = null;
+    state.loading = true;
+    const revision = invalidateResults();
+    updateRun();
+    return revision;
+  }
+
+  function finishLoad(revision) {
+    if (revision !== state.revision) return;
+    state.loading = false;
+    updateRun();
+  }
+
+  function setActiveSample(sample) {
+    samples.querySelectorAll("button").forEach((button) => {
+      button.classList.toggle("active", button.dataset.sample === sample);
     });
+  }
+
+  async function loadBlob(blob, name, revision) {
+    const candidate = new Image();
+    const url = URL.createObjectURL(blob);
+    try {
+      candidate.src = url;
+      await candidate.decode();
+    } catch {
+      URL.revokeObjectURL(url);
+      throw new Error("图片读取失败");
+    }
+    if (revision !== state.revision) {
+      URL.revokeObjectURL(url);
+      return false;
+    }
     const oldUrl = image.dataset.url;
-    if (oldUrl) URL.revokeObjectURL(oldUrl);
+    image.src = url;
+    image.alt = name || "待编辑图片";
     image.dataset.url = url;
-    display.width = image.naturalWidth;
-    display.height = image.naturalHeight;
-    dataCanvas.width = image.naturalWidth;
-    dataCanvas.height = image.naturalHeight;
+    if (oldUrl) URL.revokeObjectURL(oldUrl);
+    display.width = dataCanvas.width = candidate.naturalWidth;
+    display.height = dataCanvas.height = candidate.naturalHeight;
     clearMask();
     display.style.pointerEvents = "";
     state.blob = blob;
     state.name = name || "image.png";
-    imageLabel.textContent = name || "uploaded image";
+    state.preset = false;
+    imageLabel.textContent = name || "已上传图片";
+    return true;
   }
 
   async function loadSample(sample) {
+    if (state.busy) return;
+    const revision = beginLoad();
+    let bitmap;
     try {
-      setStatus(`加载 CORNE-Val ${sample}…`);
-      const shotResponse = await fetch(`/samples/${sample}/shot`, { cache: "no-store" });
-      if (!shotResponse.ok) throw new Error("shot not found");
-      await loadBlob(await shotResponse.blob(), `CORNE ${sample}`);
-      const maskResponse = await fetch(`/samples/${sample}/mask`, { cache: "no-store" });
-      if (maskResponse.ok) {
-        const bitmap = await createImageBitmap(await maskResponse.blob());
-        dataContext.clearRect(0, 0, dataCanvas.width, dataCanvas.height);
+      setStatus("加载 CORNE-Val " + sample + "…");
+      const [shot, mask] = await Promise.all([
+        fetch("/samples/" + sample + "/shot", { cache: "no-store" }),
+        fetch("/samples/" + sample + "/mask", { cache: "no-store" }),
+      ]);
+      if (revision !== state.revision) return;
+      if (!shot.ok) throw new Error("示例图片不存在");
+      if (mask.ok) bitmap = await createImageBitmap(await mask.blob());
+      if (!await loadBlob(await shot.blob(), "CORNE " + sample, revision)) return;
+      if (bitmap) {
         dataContext.drawImage(bitmap, 0, 0, dataCanvas.width, dataCanvas.height);
+        state.preset = true;
         paintMaskOverlay();
       }
-      resetResults();
-      setStatus(state.preview ? "离线预览：可试画掩码，不运行模型。" : "示例已加载。红色区域是输入掩码，可直接运行或重新画。");
+      setActiveSample(sample);
+      setStatus(state.preview ? "离线预览：可试画掩码，不运行模型。" : "示例已加载。可直接运行，也可重新涂画。");
+      if (sample === "000078" && state.preset) showExampleResults(revision);
     } catch (error) {
-      setStatus(`示例加载失败：${error.message}`, "error");
+      if (revision === state.revision) setStatus("示例加载失败：" + error.message, "error");
+    } finally {
+      if (bitmap) bitmap.close();
+      finishLoad(revision);
     }
   }
 
@@ -268,7 +375,7 @@
   }
 
   async function run() {
-    if (state.busy) return;
+    if (state.busy || state.loading || state.drawing) return;
     if (!state.blob) {
       setStatus("请先选择示例或上传一张图片。", "error");
       return;
@@ -279,7 +386,7 @@
     }
 
     setBusy(true);
-    resetResults();
+    invalidateResults();
     const methods = state.method === "compare" ? ["osor", "sdxl"] : [state.method];
     const maskBlob = await new Promise((resolve) => dataCanvas.toBlob(resolve, "image/png"));
     let failures = 0;
@@ -319,7 +426,7 @@
       const readyCount = Number(state.ready.osor) + Number(state.ready.sdxl);
       liveBadge.textContent = status.preview ? "Preview" : readyCount === 2 ? "Ready" : status.loading.length ? `Loading ${readyCount}/2` : "Not ready";
       liveBadge.classList.toggle("ready", readyCount === 2);
-      if (!state.busy) {
+      if (!state.busy && !state.loading) {
         if (status.preview) setStatus("离线预览：上传照片可试画掩码，不运行模型。");
         else if (readyCount === 2) setStatus("模型就绪。画好 mask 后运行。");
         else if (status.loading.length) setStatus("正在后台加载模型，首次约 2–3 分钟…");
@@ -336,23 +443,28 @@
 
   /* Build sample thumbnails */
   function buildSamples(ids) {
-    ids.forEach((sample, index) => {
+    ids.forEach((sample) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = `sample${index === 0 ? " active" : ""}`;
+      button.className = "sample";
+      button.dataset.sample = sample;
       button.innerHTML = `<img src="/samples/${sample}/shot" alt="CORNE ${sample}"><span>${sample}</span>`;
-      button.addEventListener("click", () => {
-        document.querySelectorAll(".sample").forEach((item) => item.classList.remove("active"));
-        button.classList.add("active");
-        loadSample(sample);
-      });
+      button.addEventListener("click", () => loadSample(sample));
       samples.append(button);
     });
   }
 
   /* Canvas interaction */
   display.addEventListener("pointerdown", (event) => {
-    if (state.busy || !state.blob) return;
+    if (state.busy || !state.blob || !event.isPrimary || event.button !== 0) return;
+    invalidateResults();
+    state.loading = false;
+    if (state.preset) {
+      clearMask();
+      state.preset = false;
+    }
+    updateRun();
+    setStatus("已更新掩码。");
     state.drawing = true;
     display.setPointerCapture(event.pointerId);
     const p = point(event);
@@ -360,7 +472,7 @@
     state.last = p;
   });
   display.addEventListener("pointermove", (event) => {
-    if (!state.drawing) return;
+    if (!state.drawing || !event.isPrimary) return;
     const p = point(event);
     if (state.last) drawLine(state.last, p);
     state.last = p;
@@ -380,19 +492,27 @@
     brushValue.textContent = brush.value;
   });
   clearButton.addEventListener("click", () => {
+    if (state.busy || !state.blob) return;
+    invalidateResults();
+    state.loading = state.preset = state.drawing = false;
+    state.last = null;
     clearMask();
-    setStatus("mask 已清除。");
+    updateRun();
+    setStatus("掩码已清除。");
   });
   uploadInput.addEventListener("change", async () => {
     const file = uploadInput.files && uploadInput.files[0];
     uploadInput.value = "";
-    if (!file) return;
+    if (!file || state.busy) return;
+    const revision = beginLoad();
     try {
-      await loadBlob(file, file.name);
-      resetResults();
+      if (!await loadBlob(file, file.name, revision)) return;
+      setActiveSample(null);
       setStatus(state.preview ? "可试画掩码，当前为离线预览。" : "图片已加载。画好掩码后运行。");
     } catch (error) {
-      setStatus(`图片加载失败：${error.message}`, "error");
+      if (revision === state.revision) setStatus("图片加载失败：" + error.message, "error");
+    } finally {
+      finishLoad(revision);
     }
   });
   methodButtons.forEach((button) => {
@@ -404,12 +524,18 @@
   });
   runButton.addEventListener("click", run);
 
-  async function showExampleResults() {
+  async function showExampleResults(revision) {
     try {
+      const fetchImage = async (url) => {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("预览不可用");
+        return response.blob();
+      };
       const [osorBlob, sdxlBlob] = await Promise.all([
-        fetch("/static/img/hero-osor.jpg").then((response) => response.blob()),
-        fetch("/static/img/hero-sdxl.jpg").then((response) => response.blob()),
+        fetchImage("/static/img/hero-osor.jpg"),
+        fetchImage("/static/img/hero-sdxl.jpg"),
       ]);
+      if (revision !== state.revision) return;
       setResult("osor", osorBlob, "示例");
       setResult("sdxl", sdxlBlob, "示例");
       timeElements.osor.textContent = "示例结果";
@@ -422,6 +548,7 @@
   /* Initial state */
   updateRun();
   async function initializeSamples() {
+    const revision = state.revision;
     let ids = [];
     try {
       const response = await fetch("/api/samples", { cache: "no-store" });
@@ -430,15 +557,15 @@
       /* Allow the bundled results preview without local CORNE-Val assets. */
     }
     buildSamples(ids);
+    if (revision !== state.revision) return;
     if (ids.length) {
       await loadSample(ids[0]);
-      if (ids[0] === "000078") await showExampleResults();
     } else {
       image.src = "/static/img/hero-before.jpg";
-      image.onload = () => { if (!state.blob) display.style.pointerEvents = "none"; };
-      image.alt = "预计算示例输入，上传图片后可以编辑蒙版";
+      display.style.pointerEvents = "none";
+      image.alt = "预计算示例输入，上传图片后可以编辑掩码";
       imageLabel.textContent = "预计算示例";
-      await showExampleResults();
+      await showExampleResults(revision);
     }
   }
   initializeSamples();

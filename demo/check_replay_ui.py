@@ -23,6 +23,8 @@ from urllib.parse import urlsplit
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
+from check_image_ui import check_editor
+
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGES = ROOT / "demo/site/img"
@@ -160,6 +162,9 @@ def check_landing(browser, url, width, scripts):
         assert page.locator("a[href^='#']").evaluate_all(
             "links => links.every(a => document.getElementById(a.hash.slice(1)))"
         )
+        if not scripts:
+            assert page.locator("#image-demo").is_visible() and page.locator("#video").is_visible()
+            assert page.locator(".try-tabs a").all_text_contents() == ["Image", "Video"]
         assert page.locator("#archive, .section-head .index").count() == 0
         for title in ("#problem h2", "#methods h2", "#evaluation h2", "#try-title"):
             assert page.locator(title).evaluate(
@@ -231,6 +236,8 @@ def main():
                 for width in (390, 1440):
                     for scripts in (True, False):
                         check_landing(browser, url, width, scripts)
+                for width in (1440, 390):
+                    check_editor(browser, url, width)
                 for width in WIDTHS:
                     run(browser, url, width)
             finally:

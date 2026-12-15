@@ -493,6 +493,39 @@ td {
 th:nth-child(n+2), td:nth-child(n+2) { text-align: right; }
 /* Let's Try It: the video already ends with a rule. Keep the editor on the same paper. */
 #demo > .section { padding-bottom: 0; border-bottom: 0; }
+.try-tabs {
+  display: flex;
+  align-items: baseline;
+  gap: 30px;
+  border-bottom: 1px solid var(--line);
+}
+.try-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 2px 5px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font: 500 18px/1 var(--serif);
+  text-decoration: none;
+}
+.try-tabs a:hover, .try-tabs a[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--red);
+}
+#demo .try-video { margin-top: 22px; }
+#video > .section-lead { margin-bottom: 22px; }
+#image-demo .wrap { padding-top: 22px; }
+.image-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+}
+#image-demo .image-intro .section-lead { margin: 0; }
 .demo .wrap {
   padding-block: clamp(40px, 5vw, 64px);
   border-bottom: 1px solid var(--line);

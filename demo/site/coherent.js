@@ -236,5 +236,6 @@
   light.addEventListener("click", event => { if (event.target === light) light.close(); });
   light.addEventListener("close", () => { frozen.width = frozen.height = 0; });
 
+  root.addEventListener("demo:hide", pause);
   select(tabs[0]);
 })();
