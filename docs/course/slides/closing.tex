@@ -1,79 +1,83 @@
-\section{跨帧回填}
-\begin{frame}{能从其他帧找回被遮住的背景吗？}{SATR-G 对已有擦除结果做离线修正，不再运行扩散模型}
-\begin{columns}[onlytextwidth,c]
-\begin{column}{.47\linewidth}
-\centering
-\cropview{../../../demo/site/img/recovery-lamp.png}{640}{2048}{0}{896}{128}{128}{.475\linewidth}\hfill
-\cropview{../../../demo/site/img/recovery-lamp.png}{640}{2048}{0}{1920}{128}{128}{.475\linewidth}
-\par\smallskip
-{\small 第 60 帧\hspace{3em}第 68 帧}
-\par\medskip\raggedright
-{\small M\_0008，开发样例。红色是待擦除的人。行人经过后，车灯逐渐露出。}
-\end{column}
-\begin{column}{.49\linewidth}
-\structure{先对齐，再找证据}\par
-用可见纹理对齐邻帧。优先检查曾露出过、且多个观测一致的背景。
+\section{配对评测}
+\begin{frame}{分开测量背景还原误差与帧间变化}{PROVE-M 共 80 段视频，每段 81 帧，16 fps，短边 512 像素}
+\structure{同一段视频、同一组掩膜}\par
+原版 OSOR 独立处理每帧。Coherent Video-OSOR 可利用整段视频。两者都在生成结束后才用无目标参考帧评分。
 \par\medskip
-\structure{证据不足时怎么办？}\par
-邻帧输出可以帮助降噪，但不能证明物体后面是什么。整帧缺乏可靠来源时，保留原结果。
-\end{column}
-\end{columns}
+\structure{背景还原准确吗？}\par
+掩膜内 MAE：比较输出和参考帧的 RGB 像素值，取绝对差的平均值。像素值范围为 0 到 255。
+\par\medskip
+\structure{相邻画面连贯吗？}\par
+跨帧误差：用光流对齐相邻输出，比较擦除区及周边 24 像素内的颜色差。它衡量帧间变化，无法判断背景画得对不对。
 \end{frame}
 
-\newcommand{\strip}[2]{\cropview{../../../demo/site/img/recovery-#1.png}{640}{2048}{0}{#2}{640}{128}{\linewidth}}
-\newcommand{\lab}[1]{\makebox[.168\linewidth]{#1}}
-\begin{frame}{两种回填都找回了车灯，却都漏掉了扶手}{同一位置、同一比例的局部对照。干净参考仅用于评测和展示}
+\begin{frame}{80 段视频的跨帧误差都下降，62 段的背景更准}{原版 OSOR 与 Coherent Video-OSOR 按视频配对，逐段等权平均}
 \centering
-\small
-
-\hfill\lab{输入}\lab{Video-OSOR}\lab{V2}\lab{SATR-G}\lab{干净参考}\par
-\medskip
-\begin{minipage}{.15\linewidth}M\_0008\\第 60 帧\\车灯\end{minipage}\hfill\begin{minipage}{.84\linewidth}\strip{lamp}{896}\end{minipage}
-\par\smallskip
-\begin{minipage}{.15\linewidth}M\_0006\\第 68 帧\\扶手\end{minipage}\hfill\begin{minipage}{.84\linewidth}\strip{seat}{896}\end{minipage}
-\end{frame}
-
-\begin{frame}{在 9 段压缩存档上，回填使误差降低 12.51\%}{掩码内 RGB 平均绝对误差，量程 0 至 255。各片段等权，数值越低越好}
-\centering
-\renewcommand{\arraystretch}{1.36}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
 \toprule
-评测组 & 初始方法 & 初始误差 & V2 & SATR-G\\
+范围 & 指标 $\downarrow$ & 原版 OSOR & 我们的方法 & 降幅 & 改善段数 \\
 \midrule
-9 段压缩存档 & Video-OSOR & 9.703 & 9.406 & 8.489\\
-24 段独立合成 & 空间近邻填充 & 23.334 & 7.559 & 3.404\\
+全部 80 段 & 掩膜内 MAE & 17.382 & 15.108 & \structure{13.1\%} & 62/80 \\
+ & 跨帧误差 & 19.902 & 10.330 & \structure{48.1\%} & 80/80 \\
+\midrule
+固定 64 段 & 掩膜内 MAE & 17.944 & 15.992 & \structure{10.9\%} & 47/64 \\
+ & 跨帧误差 & 20.122 & 10.804 & \structure{46.3\%} & 64/64 \\
 \bottomrule
 \end{tabular*}
-\par\medskip\raggedright
-\structure{存档用于比较方案。}我们从红色覆盖估计掩码。661 帧中，533 帧改善，68 帧持平，60 帧变差，其中 6 帧的误差增幅超过 1。
 \par\medskip
-\structure{合成实验单独验证。}它使用已知掩码和不同来源的素材。两组数据不能合并，也不能替代在原始视频上重新运行模型。
+\raggedright
+固定子集从 80 段中排除了用于开发或此前看过的 16 段。
+\par\smallskip
+\small 跨帧误差的单位为 $10^{-3}$。降幅由未取整的两组均值计算。
+\end{frame}
+
+\section{消融与反例}
+\begin{frame}{单独加入背景回填，掩膜内 MAE 再降 8.3\%}{消融实验使用完全相同的时序生成结果，只改变是否回填}
+\centering
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+方法 & 掩膜内 MAE $\downarrow$ & 跨帧误差 $\downarrow$（$10^{-3}$）\\
+\midrule
+时序版（无背景回填） & 16.473 & 10.918 \\
+Coherent Video-OSOR & \structure{15.108} & \structure{10.330} \\
+\bottomrule
+\end{tabular*}
+\par\bigskip
+\raggedright
+\structure{80 段中，32 段的掩膜内 MAE 下降，4 段上升。}另 44 段的输出逐像素不变。
+\par\medskip
+回填使跨帧误差再降低 5.4\%。大部分时序改善来自之前的相邻帧对齐与融合。
+\end{frame}
+
+\begin{frame}{回填有时会把行人的轮廓带回来}{M\_0076，第 40 帧，观察墙上的影子和脚边的残影}
+\shadow{input}{输入}\hfill
+\shadow{internal}{时序版（无背景回填）}\hfill
+\shadow{coherent}{我们的方法}\hfill
+\shadow{gt}{无人参考帧}
+\par\medskip
+两种输出都留下了墙上的影子。加入回填后，脚边又出现了暗色轮廓。
+\par\smallskip
+整段视频的掩膜内 MAE 从 \structure{6.16} 升至 \structure{7.37}。
+\end{frame}
+
+\begin{frame}{画面更稳定，地砖上却留下了一道白痕}{M\_0058，第 40 帧，纸袋遮住的地面缺少可靠的背景观测}
+\floorframe{input}{输入}\hfill
+\floorframe{upstream}{原版 OSOR}\hfill
+\floorframe{coherent}{我们的方法}\hfill
+\floorframe{gt}{无纸袋参考帧}
+\par\medskip
+整段视频的跨帧误差从 \structure{8.65} 降到 \structure{3.85}（$10^{-3}$），但掩膜内 MAE 从 \structure{6.99} 升到 \structure{10.92}。白痕持续存在，相邻帧仍然可以很相似。
 \end{frame}
 
 \section{结论}
-\begin{frame}{哪些背景可以放心复用？}{未标出的移动阴影，可能被误当成可靠的背景}
-\begin{columns}[onlytextwidth,c]
-\begin{column}{.47\linewidth}
-\structure{移动阴影压力测试}\par\medskip
-\renewcommand{\arraystretch}{1.35}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
-\toprule
-处理方式 & 掩码内 MAE\\
-\midrule
-原输出 & 2.861\\
-SATR-G & 5.435\\
-SATR-W & 2.925\\
-\bottomrule
-\end{tabular*}
-\par\smallskip
-{\small 单个程序化反例，RGB 量程 0 至 255。}
-\end{column}
-\begin{column}{.48\linewidth}
-\structure{可见的背景}\par
-在影响区外尽量保留输入像素，减少整图解码带来的误改。
+\begin{frame}{哪些背景能从视频里找回来？}{Coherent Video-OSOR 沿用一步扩散模型，不重新训练}
+\structure{背景曾经露出，而且能对齐}\par
+多帧观测能补回单帧难以推断的结构，例如帆船的底座。在固定的 64 段视频中，掩膜内 MAE 降低 10.9\%，跨帧误差降低 46.3\%。
 \par\medskip
-\structure{被遮住的背景}\par
-跨帧对齐能找回部分细节，但漏标阴影会造成误贴。我们保留原推理流程，默认关闭 SATR-G。
-\end{column}
-\end{columns}
+\structure{背景长期被挡住，或光影跟着人物移动}\par
+模型可能反复生成同一个错误，回填也可能留下残影。判断擦除质量需要同时看参考帧和相邻帧。
+\par\medskip
+\structure{下一步}\par
+先检测随人物移动的投影，再决定哪些背景像素可以跨帧复用。
 \end{frame}

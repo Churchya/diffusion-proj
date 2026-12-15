@@ -1,0 +1,81 @@
+{
+  "M_0043": {
+    "shape": [
+      81,
+      512,
+      912,
+      3
+    ],
+    "full_81_rgb_sha256": {
+      "coherent": "0cf344c893ccac2095bc63126a4f20a38e79cfc210da839b16661f152ed52f0b",
+      "internal": "4cb4ec88dca3844730c57417fa31bce0c9afa3b687741fc02154ff7f8854220a",
+      "upstream": "467f0fe3b67f2f915b99a33a08bf3dddb5e7f2656418a6f0b7c6ef8d4ac22fc5"
+    },
+    "recovery": {
+      "targets": 81,
+      "action": "registered transfer",
+      "registered": 73,
+      "paired_targets": 73,
+      "supported_targets": 73
+    },
+    "png_sha256": {
+      "f00-input.png": "d6371df27bcfc544f807979f70150fd8a990d026c925e943a5bc724cd6c9e811",
+      "f60-input.png": "7ea1f909e2f79985974547325efafccbfcd829eb28248be9290705e3b8832f85",
+      "f60-upstream.png": "a0aa896e10ad660f560c6c621ff7a400c5ca4d99b022a882e9d0be32a31c7a2d",
+      "f60-coherent.png": "93ef6d7b170d4092928342c1e5c2c3eaf47dcd1ba5c1cbed6d42fcac46762798",
+      "f60-gt.png": "4894016f43afa98cfbe284d66ab9d2716d40c870c987f2632df60983cfc491bd"
+    }
+  },
+  "M_0058": {
+    "shape": [
+      81,
+      912,
+      512,
+      3
+    ],
+    "full_81_rgb_sha256": {
+      "coherent": "925fd2fab064b1b4d170573f2288b08fc9a6a7748a9bfb8d238c6316398758bb",
+      "internal": "925fd2fab064b1b4d170573f2288b08fc9a6a7748a9bfb8d238c6316398758bb",
+      "upstream": "67cb57395049a459205d9224fe5603f1077b7e30f5d837b84c754ed9ad65c872"
+    },
+    "recovery": {
+      "targets": 81,
+      "action": "insufficient evidence",
+      "registered": 81,
+      "paired_targets": 81,
+      "supported_targets": 0
+    },
+    "png_sha256": {
+      "f40-input.png": "4d276d5326f85d53a5f9e8003719701e42b70424fffd392f5bb35c474f5dea2a",
+      "f40-upstream.png": "f90e25e2379663104bbd0439bec682ff3e5d5785b3ae4a7e11d5e0ecdfb7279f",
+      "f40-coherent.png": "7701608df6bfd0ae7bd19736322faf8af5c49b427dc862cae779f044ab4d0717",
+      "f40-gt.png": "10260e84964596344701b9c7e3406f773d8ddfdad253d80072a605d88f0c7ac7"
+    }
+  },
+  "M_0076": {
+    "shape": [
+      81,
+      912,
+      512,
+      3
+    ],
+    "full_81_rgb_sha256": {
+      "coherent": "4f35c14164c52b007c3e784a39e17d16382c26135df6a253be0b039d9ff074cc",
+      "internal": "1f34863c98f00d6ba8a8442c6e0fde1967ec2999c2920c92be0d27addd7532cb",
+      "upstream": "a8e01edf6eedca200eed8e7459ac269c967b32c46c9fb43f90608a21377454b1"
+    },
+    "recovery": {
+      "targets": 72,
+      "action": "registered transfer",
+      "registered": 60,
+      "paired_targets": 55,
+      "supported_targets": 55
+    },
+    "png_sha256": {
+      "f40-input.png": "f4a22e60659bada5ad27e886af818772ea3b728afcc24750cd6391fe8ec2953d",
+      "f40-internal.png": "57e3c5b9ec4abce2f84e520de3accb148f7f6ddc1fd48d3f8c079118e63adf55",
+      "f40-coherent.png": "39a384428556b3685d4eb23c5637ca578ccef89ab2913789a3340922b3bdde34",
+      "f40-gt.png": "6f40e3f4f90011560103b53bd6ad4ae8e10ea3f84fd1f12f3b5bf4af2bf8068e"
+    }
+  }
+}

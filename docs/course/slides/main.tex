@@ -1,131 +1,108 @@
 % !TeX program = xelatex
-% Rebuild twice from docs/course/slides. The fdu theme is the unmodified upstream file.
+% All graphics use the original raster, clipped by TeX in source pixel coordinates.
 \documentclass[aspectratio=169,11pt]{beamer}
 \usetheme{fdu}
 \usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
 \usepackage{booktabs,adjustbox,xfp}
-\newcommand{\firstauthor}{Yuyang Liu}
-\newcommand{\secondauthor}{Leon (Churchya)}
+\setbeamertemplate{navigation symbols}{}
 \title[Out of the Mask]{Out of the Mask}
-\subtitle{一步扩散擦除中的背景保真与跨帧一致性}
-\author[Liu \& Leon]{\firstauthor \and \secondauthor}
+\subtitle{基于一步扩散与跨帧背景重建的视频物体擦除}
+\author[刘宇阳、谌令涵]{刘宇阳 \and 谌令涵}
 \institute[复旦大学]{复旦大学 \quad Diffusion GenAI 课程项目}
 \date[2026 年 12 月]{2026 年 12 月}
-\hypersetup{pdfauthor={Yuyang Liu, Leon (Churchya)},pdftitle={Out of the Mask},
-  pdfsubject={一步扩散擦除中的背景保真与跨帧一致性},pdfpagemode=UseNone}
-% Lossless viewport into a tracked comparison. Top-left pixel coordinates.
-% #1 file, #2-3 sheet width/height, #4-5 x/y, #6-7 crop width/height, #8 displayed width
+\hypersetup{pdfauthor={刘宇阳、谌令涵},pdftitle={Out of the Mask},
+  pdfsubject={基于一步扩散与跨帧背景重建的视频物体擦除},pdfpagemode=UseNone}
+% file, full width, full height, left, top, crop width, crop height, display width
 \newcommand{\cropview}[8]{%
   \adjincludegraphics[trim={\fpeval{#4/#2}\width} {\fpeval{1-(#5+#7)/#3}\height}
   {\fpeval{1-(#4+#6)/#2}\width} {\fpeval{#5/#3}\height},clip,width=#8]{#1}}
 \newcommand{\corne}{../../../examples/corne_comparison4.jpg}
 \newcommand{\hall}{../../../examples/prove_m/M_0017_filmstrip.png}
-\newcommand{\garage}{../../../examples/prove_m/M_0038_advantage_preview.png}
-\newcommand{\earlier}{../../../examples/prove_m/M_0038_filmstrip.png}
 \newcommand{\detail}[2]{\begin{minipage}{.318\linewidth}\centering
-  \cropview{\corne}{1920}{960}{#1}{510}{280}{200}{\linewidth}\\[.5em]\small #2\end{minipage}}
+  \cropview{\corne}{1920}{960}{#1}{510}{280}{200}{\linewidth}\\[.45em]\small #2\end{minipage}}
 \newcommand{\hallframe}[2]{\begin{minipage}{.32\linewidth}\centering
   \cropview{\hall}{2280}{1280}{#1}{32}{456}{224}{\linewidth}\\[.3em]\small #2\end{minipage}}
-\newcommand{\garageframe}[4]{\begin{minipage}{.235\linewidth}\centering
-  \cropview{#1}{1280}{#2}{#3}{78}{256}{294}{\linewidth}\\[.4em]\small #4\end{minipage}}
+\newcommand{\sail}[2]{\begin{minipage}{.238\linewidth}\centering
+  \cropview{frames/M_0043-f60-#1.png}{912}{512}{298}{0}{362}{410}{\linewidth}\\[.3em]\small #2\end{minipage}}
+\newcommand{\floorframe}[2]{\begin{minipage}{.238\linewidth}\centering
+  \cropview{frames/M_0058-f40-#1.png}{512}{912}{66}{332}{382}{445}{\linewidth}\\[.3em]\small #2\end{minipage}}
+\newcommand{\shadow}[2]{\begin{minipage}{.238\linewidth}\centering
+  \cropview{frames/M_0076-f40-#1.png}{512}{912}{37}{247}{365}{404}{\linewidth}\\[.3em]\small #2\end{minipage}}
 \begin{document}
 \begin{frame}
   \titlepage
 \end{frame}
 
-\section{研究问题}
-\begin{frame}{擦掉西瓜，桌上的影子怎么办？}{输入只标出物体，模型还要判断物体对周围环境的影响}
-\detail{40}{输入：只标西瓜}\hfill
-\detail{360}{SDXL：投影仍在}\hfill
-\detail{1000}{OSOR：投影一并消失}
+\section{物体擦除}
+\begin{frame}{擦掉西瓜，桌上的影子怎么办？}{原版 OSOR 用一步扩散同时预测背景和擦除范围}
+\detail{40}{输入：目标是西瓜}\hfill
+\detail{1000}{原版 OSOR}\hfill
+\detail{1640}{无西瓜的参考图}
 \par\medskip
-OSOR 在一步去噪时预测软掩码 $\alpha$，把擦除范围延伸到阴影和反射。 
+\structure{软掩膜 $\alpha$}\quad 输入只标出西瓜，模型还要判断阴影和反射延伸到哪里。
 \par\smallskip
-\structure{我们的问题：}怎样保留本来就清晰的背景？被挡住的部分又能从哪里找回？
+\structure{视频中的难点}\quad 同一块桌面在相邻帧里可能被画成不同的样子。
 \end{frame}
 
-\section{单图擦除}
-\begin{frame}{保留原图中不需要重画的像素}{不重新训练模型，改变编码和解码后的合成方式}
+\begin{frame}{擦掉坐垫，保留地上的拼图}{我们保留原版模型的权重，改在解码后逐像素合成}
 \begin{columns}[onlytextwidth,c]
-\begin{column}{.46\textwidth}
+\begin{column}{.43\textwidth}
 \cropview{\corne}{1920}{960}{0}{29}{320}{208}{\linewidth}
-\par\smallskip
-\small 擦掉坐垫时，左下角的拼图应该保持原样。
 \end{column}
-\begin{column}{.50\textwidth}
-\structure{原版 OSOR}\par
-原图和生成结果在潜空间混合。整图解码时，细节可能受损。
+\begin{column}{.53\textwidth}
+\structure{原版 OSOR} 在潜空间混合后整图解码，未遮挡的细节也可能改变。
 \par\medskip
-\structure{我们的改动}\par
-VAE 编码取众数。解码后，复用模型预测的 $\alpha$，按像素合成：
+\structure{我们的改动} 取编码分布的众数，再用模型预测的 $\alpha$ 混合解码图与原图：
 \[
-I_{\rm out}=\alpha I_{\rm dec}+(1-\alpha)I_{\rm in}.
+ I_{\rm out}=\alpha I_{\rm dec}+(1-\alpha)I_{\rm in}.
 \]
-$\alpha$ 越小，保留的原图像素越多。
 \end{column}
 \end{columns}
-\end{frame}
-
-\begin{frame}{全图 PSNR 提高 4.95\,dB，物体区只提高 0.05\,dB}{CORNE-Val 的 218 张图像均采用物体掩码}
-\centering
-\renewcommand{\arraystretch}{1.38}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-方法 & 全图 PSNR $\uparrow$ & 物体区 PSNR $\uparrow$ & 背景 MAE $\downarrow$\\
-\midrule
-SDXL Inpainting & 16.13 & 10.11 & 0.14119\\
-ObjectClear & 31.67 & 21.14 & 0.00572\\
-OSOR & 28.22 & 22.83 & 0.01799\\
-OSOR + Alpha & 33.17 & 22.88 & 0.00042\\
-\bottomrule
-\end{tabular*}
-\par\medskip\raggedright
-\structure{改进主要来自背景保真。}在物体、阴影和反射之外，背景像素的平均改动约为原版的 $1/43$。
 \par\medskip
-{\small PSNR 以干净参考图为准，单位为 dB。背景 MAE 比较输出与输入，像素范围为 0 至 1。}
+在 CORNE-Val 的 218 张图上，全图 PSNR 提高 \structure{4.95 dB}，物体区仅提高 \structure{0.05 dB}。保留原图能保护细节，但遮挡处的背景仍要重建。
 \end{frame}
 
-\section{视频擦除}
-\begin{frame}{人向右走，墙面纹理不该跟着走}{Video-OSOR 用可见背景估计相机运动，补全遮挡处的光流}
+\section{视频方法}
+\begin{frame}{行人移动时，如何让背景保持连贯？}{Coherent Video-OSOR 先对齐相邻帧，再做逐帧的一步去噪}
 \hallframe{456}{第 20 帧}\hfill
 \hallframe{1368}{第 60 帧}\hfill
 \hallframe{1824}{第 80 帧}
 \par\medskip
-\begin{itemize}
-\item 用 RAFT 估计光流，在可见背景拟合仿射变换，替换行人区域的运动。
-\item 沿背景运动对齐上一帧噪声，用前后帧平滑当前的 $\alpha$。
-\item 只在 $\alpha$ 指示的影响区内，按对齐有效性融合前一帧的输出。
-\end{itemize}
+\structure{估计背景运动}\quad 用 RAFT 估计光流，再用掩膜外的运动推算遮挡区的位移。
 \par\smallskip
-{\small PROVE-M，M\_0017。输入需逐帧掩码，双向平滑需要未来帧，适用于离线处理。}
+\structure{稳定生成结果}\quad 沿光流传递部分噪声，融合对齐后的软掩膜，减少边界跳动。
 \end{frame}
 
-\begin{frame}{擦除区跨帧误差比逐帧 OSOR 低 41.1\%}{PROVE-M 历史评测：80 段配对视频叠加模拟镜头运动}
-\centering
-\renewcommand{\arraystretch}{1.35}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-方法 & 跨帧误差 $\times 1000$ & 背景 MAE & tLPIPS\\
-\midrule
-逐帧 OSOR & 19.91 & 0.01306 & 0.05291\\
-仅加单图改造 & 19.08 & 0.00384 & 0.04709\\
-全图融合 PixelFlow & 11.77 & 0.01305 & 0.03034\\
-Video-OSOR & 11.72 & 0.00376 & 0.03922\\
-\bottomrule
-\end{tabular*}
-\par\medskip\raggedright
-\structure{与全图融合相比，}两者的跨帧误差接近。Video-OSOR 更少改动背景，但感知时序误差 tLPIPS 更高。
+\begin{frame}{帆船在行人经过前就已入镜}{我们从原视频中寻找同一位置的背景，只回填多帧一致的区域}
+\begin{columns}[onlytextwidth,c]
+\begin{column}{.54\textwidth}
+\includegraphics[width=\linewidth]{frames/M_0043-f00-input.png}
+\par\smallskip
+\centering\small M\_0043，第 0 帧：帆船完整可见
+\end{column}
+\begin{column}{.425\textwidth}
+\structure{对齐背景}\par
+以中间帧为基准，利用未遮挡区域估计相机运动。
 \par\medskip
-{\small 三项均越低越好。背景 MAE 取视频中位数，其余取均值。更新前景保护后未重跑全量评测。}
+\structure{筛选颜色}\par
+同一位置至少有 3 帧颜色接近，且支持帧占比不低于一半。
+\par\medskip
+\structure{局部回填}\par
+只回填掩膜内成片的可信区域，其余位置保留生成结果。
+\end{column}
+\end{columns}
 \end{frame}
 
-\begin{frame}{平整的墙面上，少了一支灭火器}{PROVE-M，M\_0038。对照右侧墙根，观察原本可见的红色细节}
-\garageframe{\earlier}{2280}{512}{第 40 帧输入}\hfill
-\garageframe{\garage}{912}{0}{第 60 帧输入}\hfill
-\garageframe{\garage}{912}{768}{Video-OSOR}\hfill
-\garageframe{\garage}{912}{1024}{干净参考帧}
+\begin{frame}{原版补成了墙面，我们找回了帆船和底座}{M\_0043，第 60 帧，同一位置裁剪}
+\sail{input}{输入}\hfill
+\sail{upstream}{原版 OSOR}\hfill
+\sail{coherent}{我们的方法}\hfill
+\sail{gt}{无人参考帧}
 \par\medskip
-行人和投影消失了，灭火器也跟着消失了。\structure{即使相邻帧非常一致，模型仍可能填错背景。}
+整段视频的掩膜内平均绝对误差（MAE）从 \structure{32.38} 降到 \structure{12.50}。
+\par\smallskip
+对照右图，船帆右侧仍不完整，底座下方也有缺口。
 \end{frame}
-\input{closing.tex}
+
+\input{closing}
 \end{document}

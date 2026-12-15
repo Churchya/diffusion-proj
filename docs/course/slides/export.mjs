@@ -7,7 +7,7 @@ import {Presentation,PresentationFile} from '@oai/artifact-tool';
 const base=path.dirname(fileURLToPath(import.meta.url));
 process.chdir(base);
 const tmp=await fs.mkdtemp(path.resolve('.beamer-'));
-const text=await fs.readFile('speaker-notes.md','utf8');
+const text=(await fs.readFile('speaker-notes.md','utf8')).replace(/\r\n?/g,'\n');
 const slides=text.split('\n## 答疑')[0].split(/\n## (?=\d\d )/).slice(1);
 const deck=Presentation.create({slideSize:{width:1280,height:720}});
 let time=0;
