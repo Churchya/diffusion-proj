@@ -34,13 +34,19 @@
       if (!active) tryPanels[i].dispatchEvent(new Event("demo:hide"));
     });
   }
-  const tabIndexForHash = () => tryTabs.findIndex((link) => link.hash === location.hash);
+  const tabIndexForHash = () => {
+    const hash = location.hash === "#live-video" ? "#video" : location.hash;
+    return tryTabs.findIndex((link) => link.hash === hash);
+  };
   function activateFromLocation(scroll) {
     const index = tabIndexForHash();
     if (index < 0 && !["", "#demo"].includes(location.hash)) return;
     const changed = activeTab !== Math.max(index, 0);
     activateTab(Math.max(index, 0));
-    if (scroll && changed && index >= 0) tryPanels[index].scrollIntoView({ block: "start" });
+    if (scroll && changed && index >= 0) {
+      const target = document.getElementById(location.hash.slice(1)) || tryPanels[index];
+      target.scrollIntoView({ block: "start" });
+    }
   }
   tabBar.setAttribute("role", "tablist");
   tryTabs.forEach((link, i) => {
@@ -76,6 +82,9 @@
 
   /* Image editor */
   const image = document.getElementById("editor-image");
+  const stage = document.getElementById("canvas-stage");
+  image.addEventListener("load", () => { delete stage.dataset.image; });
+  image.addEventListener("error", () => { stage.dataset.image = "error"; });
   const display = document.getElementById("mask-display");
   const shell = document.getElementById("canvas-shell");
   const brush = document.getElementById("brush");
@@ -83,6 +92,7 @@
   const clearButton = document.getElementById("clear-mask");
   const uploadInput = document.getElementById("upload");
   const samples = document.getElementById("samples");
+  const samplePicker = document.getElementById("sample-picker");
   const imageLabel = document.getElementById("image-label");
   const runButton = document.getElementById("run");
   const statusElement = document.getElementById("demo-status");
@@ -350,7 +360,10 @@
       setStatus(state.preview ? "离线预览：可试画掩码，不运行模型。" : "示例已加载。可直接运行，也可重新涂画。");
       if (sample === "000078" && state.preset) showExampleResults(revision);
     } catch (error) {
-      if (revision === state.revision) setStatus("示例加载失败：" + error.message, "error");
+      if (revision === state.revision) {
+        if (!image.naturalWidth) stage.dataset.image = "error";
+        setStatus("示例加载失败：" + error.message, "error");
+      }
     } finally {
       if (bitmap) bitmap.close();
       finishLoad(revision);
@@ -443,13 +456,18 @@
 
   /* Build sample thumbnails */
   function buildSamples(ids) {
+    samplePicker.hidden = ids.length === 0;
     ids.forEach((sample) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "sample";
       button.dataset.sample = sample;
       button.innerHTML = `<img src="/samples/${sample}/shot" alt="CORNE ${sample}"><span>${sample}</span>`;
-      button.addEventListener("click", () => loadSample(sample));
+      button.addEventListener("click", () => {
+        if (state.busy) return;
+        samplePicker.open = false;
+        loadSample(sample);
+      });
       samples.append(button);
     });
   }

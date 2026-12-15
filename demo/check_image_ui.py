@@ -76,6 +76,10 @@ def check_editor(browser, url, width):
             return
         return route.continue_()
 
+    def choose_sample():
+        page.locator("#sample-picker summary").click()
+        page.locator(".sample").click()
+
     def wait_for_routes(found, count):
         for _ in range(75):
             if len(found) == count:
@@ -142,7 +146,7 @@ def check_editor(browser, url, width):
 
         # Late cached output must not replace the results of a newly drawn mask.
         hold_cache = True
-        page.locator(".sample").click()
+        choose_sample()
         wait_for_routes(slow_cache, 2)
         assert overlay(BLOWER) > 0
         draw(SANTA)
@@ -155,7 +159,7 @@ def check_editor(browser, url, width):
 
         # A late sample mask cannot overwrite an upload or painting on it.
         hold_mask = True
-        page.locator(".sample").click()
+        choose_sample()
         wait_for_routes(slow_mask, 1)
         page.locator("#upload").set_input_files({"name": "test-upload.png", "mimeType": "image/png", "buffer": uploaded})
         page.wait_for_function("() => document.querySelector('#image-label').textContent === 'test-upload.png'")
