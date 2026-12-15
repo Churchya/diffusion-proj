@@ -1,67 +1,41 @@
-# Out of the Mask · 技术报告
+# 基于一步扩散与跨帧背景重建的视频物体擦除
 
-**[阅读 8 页 A4 报告](report.pdf)** | [LaTeX 源码](report.tex) | [归档数字](numbers.tex) | [探索性回填实验](../experiments/README.md)
+刘宇阳、谌令涵 · 复旦大学 · Diffusion Generative AI for Computer Vision and Science
 
-报告回答两个问题：单帧擦除的分数为什么提高，以及视频结果为何有时依然出现残影。第 5、6 页比较四种方法。第 7 页用出口标志、车灯和门框区分保留与补全，也展示了一个回填后反而出现黑影的反例。9 段压缩视频的留出检验没有达到预先设定的标准，回填仍是探索性方法。
+**[技术报告（8 页 A4）](report.pdf)** · [正文](report.tex) · [逐视频数据](../../evaluation/scores.csv) · [分组统计](../../evaluation/summary.json) · [参考文献](references.bib)
 
-## 编译
+报告以直接逐帧调用原版 OSOR 为主对照，在同一份时序预测上关闭和开启背景回填。第 6 页比较全部 80 段与预先指定的 64 段子集，第 7 页展示帆船恢复、地面残影和移动阴影三个同帧案例。页码按 PDF 文件计，含独立封面。
 
-保留相对路径，从项目根目录进入本目录。使用完整 TeX Live 2024 的 XeLaTeX 与 BibTeX；不需要模型、GPU 或联网下载素材。先确认 TeX Live 含有 `ctex`、`fduthesis`（提供 `fudan-name.pdf`）、`fandol`、`tex-gyre`、`adjustbox`、`gbt7714` 和常用数学、图表宏包。
+## 模板与编译
+
+本报告在构建时使用 [huanhongxin 的复旦大学课程报告模板](https://github.com/huanhongxin/fudan-course-report-template/tree/96969d971dcac79943a0d13139a47cfa8cd64f5c)，固定到 `96969d971dcac79943a0d13139a47cfa8cd64f5c`。这是社区课程作业模板，不是学校官方表格或学位论文模板。上游说明了填写与编译方法，但未标明通用开源许可，本仓库不随附上游源码或校名、校徽文件。
+
+[准备脚本](prepare_template.py) 核验上游 `report.tex` 的 Git blob，提取导言区和独立课程封面供本地编译，保留 A4 页边距、标题、动态页眉与页码。课程名和成员信息取自 [course-info.tex](course-info.tex)，用[小组信息栏](team.tex)替代单人学号、专业和任课教师字段。摘要与引言同页，短报告不另设目录页。[settings.tex](settings.tex) 指定发行版内字体、数学和作图宏包。校名图由 TeX Live 所附 [fduthesis](https://ctan.org/pkg/fduthesis) 提供，本报告没有使用其学位论文文档类。
+
+需要 Python 3.10+ 和完整 TeX Live（验证环境为 2024 版，XeLaTeX + BibTeX，含 CTeX、Fandol、TeX Gyre、TikZ、gbt7714 和 fduthesis）。在仓库根目录运行：
 
 ```sh
 cd docs/course/report
+python prepare_template.py --fetch
+python verify.py
 xelatex -no-shell-escape -halt-on-error report.tex
 bibtex report
 xelatex -no-shell-escape -halt-on-error report.tex
 xelatex -no-shell-escape -halt-on-error report.tex
 ```
 
-**可选压缩。** XeLaTeX 对多个裁片可能重复嵌入相同大图。仓库中的 PDF 编译后执行了 `python compact.py`（需要 PyMuPDF），合并重复对象，不缩放或重采样图片。脚本要求 A4、6–8 页、内嵌字体，同时核对文本、书签、链接及 144 dpi 下每页渲染像素；只有相同且体积更小时才替换刚生成的 PDF。直接编译不需要 PyMuPDF。
+只有首次准备模板需要联网。也可将[固定版原文件](https://raw.githubusercontent.com/huanhongxin/fudan-course-report-template/96969d971dcac79943a0d13139a47cfa8cd64f5c/report.tex)另存为 `fdu-source.tex`，用 `python prepare_template.py --source /path/to/fdu-source.tex` 替代上面的 `--fetch`。不要覆盖本目录的正文。生成的 `course-upstream.tex` 仅供本地使用，已被 Git 忽略。其余步骤无需模型、GPU、原始视频或联网。
 
-标题与两位作者的显示名在 [report.tex](report.tex) 开头集中设置，未收录学号等个人信息。探索性试验单列在 [diagnostic.tex](diagnostic.tex)，不合并到主结果。报告直接引用以下仓库图像。图幅裁切由 LaTeX 的 PDF 裁剪路径完成，未改写原始像素。
+## 图像来源
 
-- [单图拼图](../../../examples/corne_comparison4.jpg)，选择第 1、3 行，展示输入和四种方法。
-- [车库预览](../../../examples/prove_m/M_0038_advantage_preview.png)与[走廊预览](../../../examples/prove_m/M_0017_advantage_preview.png)，取同一帧各方法对应区域。
-- [回填对照图](../experiments/paired/comparison.png)，选取开发案例两行和留出帧退步最显著的一行；每列裁切坐标一致。图 5 的数值按整帧估计掩膜计，不能作为 80 段主表的新成绩。
+图 3 的输入与参考画面裁自 Xiaomi Research 发布的 [PROVE-Bench 公开版](https://huggingface.co/datasets/xiaomi-research/PROVE-Bench/tree/d87b93bd84c5144b6bacd9a6431e16980e064eaf)（PROVE-M，修订号 `d87b93bd84c5144b6bacd9a6431e16980e064eaf`），数据集按 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) 发布。中间三列为本项目在相同输入上的输出。所有画面均按评测分辨率取同一行、同一时刻、同一区域的局部裁片；参考画面只用于评分和展示。文末 PROVE 论文介绍基准设计，实验和图像均以公开数据版本为准。
 
-## 复核数字
+## 结果如何复核
 
-在本目录使用 Python 3.10+ 和 Pillow（项目依赖）运行：
+- [verify.py](verify.py) 核对原始记录指纹、240 条唯一记录、两组样本清单、均值、中位数、配对胜平负、降幅、回填前后的掩膜外指标和 RGB 校验值，以及 15 张案例图。加上 `--bootstrap` 可重算配对差的 95% 区间（需要 NumPy，随机种子 42，按片重采样 2,000 次）。`--write` 重建 [numbers.tex](numbers.tex)，包括图 2 的排序数据。核对归档不等于重新推理。
+- [视频协议](../../evaluation/README.md)：[PROVE-M 固定版](https://huggingface.co/datasets/xiaomi-research/PROVE-Bench/tree/d87b93bd84c5144b6bacd9a6431e16980e064eaf)；[原版 OSOR](https://github.com/Zhouqm-Git/osor/tree/d5b68e822996d61aae6ba612e5e9b5a14f576879) 每帧独立调用 `infer`，不同于项目旧的 `vanilla` 包装。时序版使用 [video_osor.py](../../../video_osor.py) 的 `ours`，完整方法在同一份缓存的压缩前 RGB 上运行 [background_atlas.py](../../../background_atlas.py)，对应 `--mode coherent`。掩膜内 MAE 在每段内部按像素汇总，跨帧误差取相邻有效帧对均值，再对视频等权平均。
+- 64 段的分组键是 `except_14_and_probe2`，排除编号 1–8、12、13、17、22、38、40、49、67。排除依据是项目此前的开发和查看记录，不代表训练数据完全独立。另去掉 43 号的 63 段结果仅用于事后敏感性分析。图 2 用「对照减完整方法」表示改善；表 3 用「完整方法减对照」给出配对差。
+- [图 3 的核验清单](figures/manifest.json) 记录完整 81 帧 RGB 的哈希、实际帧号、目标帧支持情况、裁片位置和文件哈希。每行五列采用相同的原始坐标（左上角为原点，帧号从 0 开始），仅做无损裁切。获取经校验的帧导出目录后，可在本目录执行 `sh figures/extract.sh /absolute/path/to/evidence`，再执行 `python figures/audit.py /absolute/path/to/evidence`（需要 FFmpeg、Pillow、NumPy）。脚本要求每段的 `verified.json`、`f帧号-列名.png` 和掩膜图；逐像素检查裁片并复算 9 个单帧掩膜内 MAE。原始视频、模型和整段 RGB 缓存不入库。
+- 单图表来自[既有 CORNE-Val 记录](../../../examples/corne_comparison4.json)，只取 `object` 条件。[配对清单](../../../assets/corne.tsv) 中 `000111` 缺少输入图，四项交集为 218 对。该实验与这次视频评测分开。早期四方法视频存档与九段压缩视频实验仍可用 `python archive_verify.py` 核验（需要 Pillow），不用于本报告的视频主表。
 
-```sh
-python verify.py
-```
-
-脚本只读检查；不运行扩散模型，不下载数据。核对项目[配对清单](../../../assets/corne.tsv)、[单图记录](../../../examples/corne_comparison4.json)与[视频记录](../../../examples/prove_m_summary.json)；由完整精度的均值计算差值和百分比，由配对改善比例还原计数。先检查记录的 SHA-256（文本统一为 LF）。如替换实验，须先核对版本和正文，再更新脚本中归档指纹，最后 `python verify.py --write` 重建表格并重新编译，不能把另一版结果直接沿用到原文。
-
-- 走廊案例用 456 × 256 的每个顶部单元格为坐标系，左上角为原点，包含标题。对半开区间 `[393,450) × [145,179)` 的 57 × 34 个像素逐 RGB 通道求相对最右侧参考帧的平均绝对差，取值范围 0–255。
-- [逐帧复核脚本](paired_audit.py) 从 [开发集](../experiments/paired/development.csv) 与 [留出集](../experiments/paired/heldout.csv) 的逐帧 L1 及掩膜像素数重算结果，检查时点划分、跨时间缺口的排除、每片误差与回填比例、退步帧数、事后选例和 7 项判据。两条开发片段共 162 帧，仅作方法设计与示例；其余 9 段每段剔除已见的 5 帧，留下 684 个时点，其中 23 个时点掩膜为空（均在 M_0003），661 个可评分。它们并非 9 个从未看过的新场景。
-- [第三阶段的 SATR 与独立合成确认](../experiments/challengers/README.md) 与上面的 V1/V2 取样结果分开。九段压缩存档使用估计掩膜，24 段合成确认使用已知掩膜；均不是重新运行模型。
-- [冻结方案](../experiments/STAGE2_PROTOCOL.md) 规定存档、V1、V2 统一按整数 BT.601 把 YUV 转成 RGB。按整段累计像素绝对差除以通道数和掩膜面积，未回填像素也计分，再将各段等权平均。同位置残差变化只取相邻时点的掩膜交集，不是光流误差。图 5 来自这次配对比较，不能与早期 PNG 或另一条 RGB 解码路径混用。
-- [开发集门框诊断](../experiments/paired/door.json)：去掉顶部 33 行后，事后选取窗口 `x=47, y=20, w=40, h=100`。在两种方法都能取样的行上测量水平边缘绝对偏差。五个来源帧的中位数分别从 3 像素降为 0；这不是整个画面的误差。
-- 表 4 采用[按横竖布局重解码的结果](../experiments/paired/heldout.json)。旧版把三段竖屏混排，相关聚合结果作废。修正后 V2 的 MAE 从 9.703 降至 9.406，但同位置残差略升，车库片段退步，方案不启用。
-- 图像与视频主表是 [1e9216e](https://github.com/Churchya/diffusion-proj/commit/1e9216e) 归档实验。[d766ffb](https://github.com/Churchya/diffusion-proj/commit/d766ffb) 修改了视频掩膜与采样；`aa29178` 的部分示例已更新。报告不把旧表当作修订版的新测结果。核对 JSON 不等同于重新跑推理，也不能从汇总表恢复逐片分布。
-
-## 如需重新评测
-
-使用所需版本的独立检出目录，按[主项目说明](../../../README.md)准备模型、子模块、CORNE-Val 数据和 ObjectClear 所需依赖。视频评测另需 [PROVE-M 原始配对视频](https://xiaomi-research.github.io/prove/)、FFmpeg/ffprobe、RAFT-Large 与 LPIPS AlexNet 权重。下列命令从**项目根目录**运行，每次选择新的输出目录：
-
-```sh
-python run.py --inspect
-python run.py --backend sdxl --limit 0 --output runs/report-sdxl
-python run.py --backend objectclear --limit 0 --output runs/report-objectclear
-python run.py --backend osor --limit 0 --output runs/report-osor
-python eval_corne_enhanced.py --limit 0 --output runs/report-alpha
-python eval_prove_m.py --prove-dir assets/prove-bench/PROVE-M --output runs/report-prove
-```
-
-视频目录应含 `videos/`、`masks/` 和 `gts/` 三组同名 MP4。图像按 `(mask, sample)` 取交集，视频按 `(video, mode)` 配对核对。仓库的 `make_corne_comparison4.py` 写有旧运行目录名，需先改为本次实际目录，或直接从逐样本 CSV 计算。报告中的归档数字不随这组命令自动改变。
-
-## 版式和资料来源
-
-参考 [huanhongxin 的非官方复旦课程报告模板](https://github.com/huanhongxin/fudan-course-report-template) 的版式，采用 CTeX、动态页眉、三线表和 GB/T 7714 数字顺序文献。针对课程要求的 6–8 页，将封面、摘要与引言合为一页，省去学位论文声明及独立目录页，独立实现 [course-report.sty](course-report.sty)。校名图由 TeX Live 中 [Xiangdong Zeng 的 fduthesis](https://ctan.org/pkg/fduthesis) 提供，不另分发校徽或模板源文件。本版不是学校统一制定的格式。
-
-- [课程说明](../README.md) · [复旦课程仓库 L6](https://github.com/fudan-generative-vision/diffusion-genAI-course/blob/main/slides/L6-Machine-Learning-Frameworks-and-Tools.pdf)
-- [OSOR 论文](https://arxiv.org/abs/2606.28094) · [官方代码与权重](https://github.com/Zhouqm-Git/osor) · [CORNE-Val](https://huggingface.co/datasets/QinmingZhou/CORNE-Val)
-- [SDXL Inpainting 0.1](https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1) · [ObjectClear](https://github.com/zjx0101/ObjectClear) · [ProPainter](https://arxiv.org/abs/2309.03897)
-- [HomoGen](https://openaccess.thecvf.com/content/CVPR2025/papers/Ding_HomoGen_Enhanced_Video_Inpainting_via_Homography_Propagation_and_Diffusion_CVPR_2025_paper.pdf) · [RAFT](https://arxiv.org/abs/2003.12039) · [PROVE](https://xiaomi-research.github.io/prove/) · [LPIPS](https://arxiv.org/abs/1801.03924)
+[课程要求](../requirements.md) · [项目演示](../../../demo/README.md) · [单段复跑](../../evaluation/README.md#单段复跑)

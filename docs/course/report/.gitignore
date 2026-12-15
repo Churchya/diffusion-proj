@@ -1,0 +1,12 @@
+# Prepared from the upstream Fudan course template. Not for redistribution.
+/course-upstream.tex
+/*.aux
+/*.log
+/*.out
+/*.bbl
+/*.blg
+/*.toc
+/*.fls
+/*.fdb_latexmk
+/*.synctex.gz
+/fdu-source.tex

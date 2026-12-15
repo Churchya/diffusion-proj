@@ -1,0 +1,30 @@
+% The two series are independently sorted; a dot at zero is an exact tie.
+\newcommand{\gainplot}[2]{%
+\begin{tikzpicture}[x=.078cm,y=.093cm,font=\fontsize{9bp}{11bp}\selectfont]
+  \node[font=\small\bfseries] at (40,23.7) {#1};
+  \foreach \y in {-5,0,5,10,15,20} {
+    \draw[black!19,line width=.35pt] (0,\y)--(81,\y);
+    \node[left,inner sep=2pt] at (0,\y) {$\y$};
+  }
+  \draw[black!72,line width=.45pt] (0,0)--(81,0);
+  \foreach \x/\d in #2 {
+    \ifdim\d pt>0pt
+      \draw[line width=1.46pt,black!83] (\x,0)--(\x,\d);
+    \else
+      \ifdim\d pt<0pt
+        \draw[line width=1.46pt,black!58] (\x,0)--(\x,\d);
+      \else
+        \fill[black!65] (\x,0) circle[radius=.67pt];
+      \fi
+    \fi
+  }
+  \foreach \x in {1,20,40,60,80} {
+    \node[below,inner sep=2pt] at (\x,-5) {\x};
+  }
+\end{tikzpicture}}
+\begin{plate}
+\gainplot{原版 OSOR $-$ 完整方法}{\AgainstOriginal}\hfill%
+\gainplot{时序版 $-$ 完整方法}{\AgainstTemporal}
+\captionof{figure}{80 段视频的掩膜内 MAE 降幅（RGB 强度级，正值表示改善）。横轴是各图由大到小独立排列的序号。右图的 44 个零点对应回填前后 RGB 完全相同的视频。}
+\label{fig:gains}
+\end{plate}

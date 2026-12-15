@@ -1,0 +1,24 @@
+% Data flow for inference. No clean reference enters either branch.
+\begin{plate}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>={Stealth[length=1.7mm]},
+  box/.style={draw=black!85,line width=.5pt,minimum height=1.05cm,align=center,inner sep=4pt},
+  arrow/.style={->,line width=.55pt}]
+  \node[box,minimum width=2.30cm] (x) at (1.15,0) {输入视频\\逐帧掩膜};
+  \node[box,minimum width=2.92cm] (flow) at (4.45,.89) {相邻帧光流\\对齐潜空间噪声};
+  \node[box,minimum width=3.20cm] (gen) at (8.39,.89) {一步扩散与解码\\软掩膜时序融合};
+  \node[box,minimum width=2.92cm] (reg) at (4.45,-.89) {背景仿射配准\\映射到公共坐标};
+  \node[box,minimum width=3.20cm] (atlas) at (8.39,-.89) {可见像素筛选\\跨帧颜色共识};
+  \node[box,minimum width=2.40cm] (mix) at (11.96,0) {可靠区域回填\\其余保留生成};
+  \node[anchor=west,inner sep=1pt] (final) at (13.83,0) {输出};
+  \draw[arrow] (x.east)--++(.32,0)|-(flow.west);
+  \draw[arrow] (x.east)--++(.32,0)|-(reg.west);
+  \draw[arrow] (flow)--(gen);
+  \draw[arrow] (reg)--(atlas);
+  \draw[arrow] (gen.east)-|(mix.north);
+  \draw[arrow] (atlas.east)-|(mix.south);
+  \draw[arrow,dashed] (gen.south)--(atlas.north);
+  \draw[arrow] (mix)--(final);
+\end{tikzpicture}
+\captionof{figure}{推理流程。上支路生成时序预测，下支路在视频中寻找可见背景。虚线表示用时序预测筛掉可能仍有阴影或反光的来源像素。无物体参考视频只在评分时读取。}
+\label{fig:pipe}
+\end{plate}

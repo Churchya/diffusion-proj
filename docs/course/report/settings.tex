@@ -1,0 +1,37 @@
+% Additional mathematics, data figures, typography and PDF metadata.
+\usepackage{amssymb,caption,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\defaultCJKfontfeatures{}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase,BoldFont=lmmonolt10-bold.otf]
+\hypersetup{bookmarksnumbered=true,plainpages=false,pageanchor=false,
+  pdfsubject={复旦大学课程项目技术报告：\CourseName}}
+\ctexset{
+  section={beforeskip=10pt,afterskip=6pt,aftername=\quad},
+  subsection={number=\chinese{subsection},name={（,）},beforeskip=6pt,afterskip=3pt,aftername=\enspace}}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=5pt,hypcap=false}
+\captionsetup[table]{position=above}
+\setlength{\bibsep}{2pt}
+\renewcommand{\subsectionmark}[1]{}
+\renewcommand{\bibsection}{\section*{参考文献}\markright{结论与参考文献}}
+\setlength{\emergencystretch}{1em}
+\setlength{\arrayrulewidth}{.45pt}
+\setlength{\intextsep}{7pt}
+\newcommand{\T}{\mathrm{T}}
+\newcommand{\M}{\mathrm{M}}
+\newcommand{\Warp}{\mathcal{W}}
+\newcommand{\clipid}[1]{\texttt{M\_00#1}}
+\newcommand{\mathsmall}{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}%
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}
+\newenvironment{plate}{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering}
+  {\end{minipage}\par\smallskip}
+\newcommand{\spreadtable}{\small\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{3pt}}
+\newcommand{\imgcell}[2]{\includegraphics[width=.195\linewidth]{figures/#1-#2.png}}
+\newcommand{\imgrow}[1]{\noindent\imgcell{#1}{input}\hfill\imgcell{#1}{upstream}\hfill%
+  \imgcell{#1}{internal}\hfill\imgcell{#1}{coherent}\hfill\imgcell{#1}{gt}\par}
+\newcommand{\imglabel}[1]{\makebox[.195\linewidth][c]{\small\bfseries #1}}
+\input{numbers.tex}
