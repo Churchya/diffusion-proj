@@ -115,11 +115,15 @@ def check_proof(page, width):
             assert not page.locator("#proof-status").is_visible()
             key.click()
             pixels((0, 1, 2, 5), True)
-    page.locator('[data-suite="except_14_and_probe2"]').click()
-    assert "47" in page.locator("#suite-main").text_content()
-    assert "10.9%" in page.locator("#evaluation .section-lead").text_content()
-    page.locator('[data-suite="full80"]').click()
-    assert "15.1081" in page.locator("#evaluation table").text_content()
+    evaluation = page.locator("#evaluation")
+    assert evaluation.locator("[data-suite]").count() == 0
+    assert evaluation.locator(".section-status").text_content() == "PROVE-M · 80 段 × 81 帧"
+    assert evaluation.locator("#suite-main").text_content().startswith("80 段中，62 段")
+    assert evaluation.locator(".scores tbody tr.ours td").all_text_contents() == [
+        "Coherent Video-OSOR", "15.1081", "0.010330", "26.6330",
+    ]
+    assert evaluation.locator('a[href="/archive/scores.csv"][download]').count() == 1
+    assert "13.1%" in evaluation.locator(".section-lead").text_content()
     assert "48.1%" in page.locator("#evaluation .section-lead").text_content()
     page.evaluate('location.hash="#results"')
     page.locator("#scene-picker button").nth(2).click()

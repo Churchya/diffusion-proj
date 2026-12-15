@@ -13,7 +13,7 @@
     <style>
       #video :is(.scene-bar, .proof-grid, #proof-status, .proof-controls, .proof-notes),
       #image-demo :is(.section-status, .demo-steps, .demo-grid, .demo-results),
-      #scene-picker, #evaluation .choices { display: none; }
+      #scene-picker { display: none; }
     </style>
   </noscript>
 </head>
@@ -106,10 +106,6 @@
       </div>
       <p class="section-lead">相比逐帧运行原版 OSOR，Coherent Video-OSOR 的掩码内平均绝对误差降低 <strong>13.1%</strong>，光流对齐后的跨帧误差降低 <strong>48.1%</strong>。</p>
       <div class="data-head">
-        <div role="group" class="choices" aria-label="评测范围">
-          <button type="button" data-suite="full80" aria-pressed="true">全部 80 段</button>
-          <button type="button" data-suite="except_14_and_probe2" aria-pressed="false" disabled>排除已看样例 · 64 段</button>
-        </div>
         <a class="source" href="/archive/scores.csv" download>逐段数据 CSV ↓</a>
       </div>
       <div class="table-wrap">
@@ -122,7 +118,7 @@
           </tbody>
         </table>
       </div>
-      <div class="proof-stats" aria-live="polite">
+      <div class="proof-stats">
         <p id="suite-main">80 段中，62 段的掩码内 MAE 低于原版，18 段更高。跨帧误差在 80 段上均降低。</p>
         <p id="suite-extra">在同一份时序结果上加入背景回填，MAE 再降 8.3%：32 段改善，44 段持平，4 段变差。</p>
       </div>

@@ -90,11 +90,11 @@
 .source-guide summary:hover, .paper-fold > summary:hover { color: var(--red-2); }
 #evaluation .section-lead { max-width: 55em; margin-bottom: 18px; }
 #evaluation strong { color: var(--teal); }
-#evaluation .data-head { margin: 0; gap: 4px 12px; }
+#evaluation .data-head { margin: 0; justify-content: flex-end; }
 #evaluation .scores td { color: var(--ink); font-variant-numeric: tabular-nums; }
 #evaluation .ours td { color: var(--teal); }
 #evaluation .scores th, #evaluation .scores td { padding-block: 16px; }
-#evaluation .choices button:disabled { opacity: .6; }
+
 .proof-stats {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px;
   font: 18px/1.75 var(--cn-serif); margin: 24px 0 12px;
@@ -150,7 +150,7 @@
   #evaluation .section-head { gap: 8px 12px; }
   #evaluation .section-status { font-size: 12px; }
   #evaluation .scores :is(th, td) { padding-block: 12px; }
-  #evaluation .choices { gap: 16px; }
+
   #evaluation .data-head .source { margin: 0 0 8px; }
   .proof-stats { font-size: 16px; }
   .proof-files { gap: 4px 12px; }
