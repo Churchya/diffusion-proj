@@ -24,4 +24,4 @@
 python demo_cli.py video --mode coherent --input INPUT.mp4 --mask MASK.mp4 --output OUTPUT.mp4 --seed 42 --resolution 512
 ```
 
-需要预装模型权重、依赖及与输入对齐的掩膜，不包含自动目标跟踪。此前归档的网页样例仍是原版本，不作为终版输出。
+需要预装模型权重、依赖及与输入对齐的掩膜，不包含自动目标跟踪。[新版演示](../../demo/README.md)的主视频区展示本次评测的同帧结果；网页中的早期归档单独标识，不作为终版输出。
