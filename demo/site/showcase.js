@@ -114,7 +114,17 @@
     sheet.src = "/archive/paired-comparison.png";
   }
   study.addEventListener("toggle", loadStudy);
-  const openFromHash = () => { if (location.hash === "#study") study.open = true; };
+  const archive = document.getElementById("archive");
+  function openFromHash() {
+    const id = location.hash.slice(1);
+    if (!["archive", "study", "motion", "recovery", "problem"].includes(id)) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (id !== "problem") archive.open = true;
+    if (target.tagName === "DETAILS") target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+  }
+  archive.addEventListener("toggle", () => { if (!archive.open) film.pause(); });
   window.addEventListener("hashchange", openFromHash);
   openFromHash();
   loadStudy();

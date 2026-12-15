@@ -1,0 +1,138 @@
+{
+  "grid": [
+    3,
+    2
+  ],
+  "order": [
+    "input",
+    "upstream",
+    "coherent",
+    "mask",
+    "internal",
+    "gt"
+  ],
+  "fps": 16,
+  "frames": 81,
+  "clips": {
+    "M_0043": {
+      "keyframe": 60,
+      "tile": [
+        912,
+        512
+      ],
+      "video_tile": [
+        570,
+        320
+      ],
+      "masked_mae": {
+        "upstream": 32.37503249317887,
+        "internal": 29.370381433174032,
+        "coherent": 12.502236637367558
+      },
+      "rgb_sha256": {
+        "upstream": "467f0fe3b67f2f915b99a33a08bf3dddb5e7f2656418a6f0b7c6ef8d4ac22fc5",
+        "internal": "4cb4ec88dca3844730c57417fa31bce0c9afa3b687741fc02154ff7f8854220a",
+        "coherent": "0cf344c893ccac2095bc63126a4f20a38e79cfc210da839b16661f152ed52f0b"
+      },
+      "source_sha256": {
+        "videos": "49cdc354714502a2997e43f6093c772e726a520b6c98bd8ae04c0bf822398750",
+        "masks": "e54a3da53e611fb9795290f936d8596cb7f0920d1fe612bdfb9ec09256596e8d",
+        "gts": "849535d3aeca65049bd1aa30581396cd798eb7b8a14139bfe8ce9f97d50a77ff"
+      },
+      "file_sha256": {
+        "M_0043.webp": "026e57c812ed0eb198ec32766439f8959d0044aee9bc4354323d8a029e33598c",
+        "M_0043.webm": "51e1ab4e842abfdb599fd0445b1aad69bb0ee5c3fca0cec24533f6b15f758701"
+      }
+    },
+    "M_0061": {
+      "keyframe": 20,
+      "tile": [
+        912,
+        512
+      ],
+      "video_tile": [
+        570,
+        320
+      ],
+      "masked_mae": {
+        "upstream": 16.797720906860818,
+        "internal": 14.318447167198839,
+        "coherent": 7.532292041982967
+      },
+      "rgb_sha256": {
+        "upstream": "2a3d9b2a4858544ec74e31e35fd2bb325597c0a5307d325458e88907ffc838de",
+        "internal": "b844caa9eab15fbe14242491265b18156585b074c9dc1b7f3844dfef469642e4",
+        "coherent": "c4107ebb719f1feae3fe7a4fd62ae13bcabac6f4f1075a4bae7086397b5ccf73"
+      },
+      "source_sha256": {
+        "videos": "3184a2f4450746107591f5db9aa2c6762a2c8ab3114ad64e4e8b31e778af5f24",
+        "masks": "f790b79c6f0e6702ff4f38816c3d91fea966cad561a05cc017a85e567beec2bd",
+        "gts": "a84053e678624d80396239ec9d239eb9f09b887366bc1a97ff73389f5a43b58a"
+      },
+      "file_sha256": {
+        "M_0061.webp": "82b43fa0ff116a21fcf30d286401c041502134f1657a80fb6f386e72008bbcd6",
+        "M_0061.webm": "b47ac092113ab149df84c9a7e98f32de21741110e17fc018fdc6d648dd5ba23c"
+      }
+    },
+    "M_0058": {
+      "keyframe": 40,
+      "tile": [
+        512,
+        912
+      ],
+      "video_tile": [
+        320,
+        570
+      ],
+      "masked_mae": {
+        "upstream": 6.991762018647953,
+        "internal": 10.916312895536944,
+        "coherent": 10.916312895536944
+      },
+      "rgb_sha256": {
+        "upstream": "67cb57395049a459205d9224fe5603f1077b7e30f5d837b84c754ed9ad65c872",
+        "internal": "925fd2fab064b1b4d170573f2288b08fc9a6a7748a9bfb8d238c6316398758bb",
+        "coherent": "925fd2fab064b1b4d170573f2288b08fc9a6a7748a9bfb8d238c6316398758bb"
+      },
+      "source_sha256": {
+        "videos": "bce7ac8255370483ccb0a014120d75839a2d1142b5ba503e10fb1b38e3bd596c",
+        "masks": "469af39990f965f439839098e06580b911a274b3b1219a4a19300dff1d8b6581",
+        "gts": "cb7cead52247e5866f3903171c21ca1eaa4789cbf5c457e153d8ad2135a426df"
+      },
+      "file_sha256": {
+        "M_0058.webp": "e84c42c51003eb02e4254cc518d2401740e764abb3454d25ac8b7ab7e5846053",
+        "M_0058.webm": "c453e0a399cfb1ebf7b5e3ffe76c69f1fe298db61b60f8530ae8dead72c79b30"
+      }
+    },
+    "M_0076": {
+      "keyframe": 40,
+      "tile": [
+        512,
+        912
+      ],
+      "video_tile": [
+        320,
+        570
+      ],
+      "masked_mae": {
+        "upstream": 5.6771417117069305,
+        "internal": 6.158000585262344,
+        "coherent": 7.368621072044601
+      },
+      "rgb_sha256": {
+        "upstream": "a8e01edf6eedca200eed8e7459ac269c967b32c46c9fb43f90608a21377454b1",
+        "internal": "1f34863c98f00d6ba8a8442c6e0fde1967ec2999c2920c92be0d27addd7532cb",
+        "coherent": "4f35c14164c52b007c3e784a39e17d16382c26135df6a253be0b039d9ff074cc"
+      },
+      "source_sha256": {
+        "videos": "d6c8249e78381a5d940fc41bf48bdb4c16380da26d1a99c1dd416cbd9ca43e2f",
+        "masks": "95a55c578bf1316894c90a459efddcfb297e5324c90b248df77bf2782b373028",
+        "gts": "42a98dabaea68de564817fe66a69939cf94fbd15dd4cbbd991792f0be4fc70ca"
+      },
+      "file_sha256": {
+        "M_0076.webp": "873f5375216cad15c2289febbbe1df647d6dc4e1450994ece38806a9aa6a5872",
+        "M_0076.webm": "48c6435244e2c78026c2788ad01add07df479e43936420110cb5c6569a424d32"
+      }
+    }
+  }
+}

@@ -1,22 +1,6 @@
 (() => {
   "use strict";
 
-  /* Reveal on scroll */
-  const reveals = [...document.querySelectorAll(".reveal")];
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach((element) => observer.observe(element));
-  } else {
-    reveals.forEach((element) => element.classList.add("in"));
-  }
-
   /* Active nav link */
   const navLinks = [...document.querySelectorAll(".nav a")];
   const sections = navLinks
@@ -69,6 +53,7 @@
     drawing: false,
     last: null,
     ready: { osor: false, sdxl: false },
+    preview: false,
   };
 
   const setStatus = (text, tone = "") => {
@@ -218,7 +203,7 @@
   const updateRun = () => {
     const required = state.method === "compare" ? ["osor", "sdxl"] : [state.method];
     const ready = required.every((key) => state.ready[key]);
-    runButton.disabled = state.busy || !ready;
+    runButton.disabled = state.preview || state.busy || !ready;
     runButton.textContent = state.method === "compare"
       ? "运行对比"
       : `运行 ${state.method.toUpperCase()}`;
@@ -239,6 +224,7 @@
     dataCanvas.width = image.naturalWidth;
     dataCanvas.height = image.naturalHeight;
     clearMask();
+    display.style.pointerEvents = "";
     state.blob = blob;
     state.name = name || "image.png";
     imageLabel.textContent = name || "uploaded image";
@@ -258,7 +244,7 @@
         paintMaskOverlay();
       }
       resetResults();
-      setStatus("示例已加载。红色区域是输入 mask；可以直接运行，也可以重新画。");
+      setStatus(state.preview ? "离线预览：可试画掩码，不运行模型。" : "示例已加载。红色区域是输入掩码，可直接运行或重新画。");
     } catch (error) {
       setStatus(`示例加载失败：${error.message}`, "error");
     }
@@ -328,12 +314,13 @@
       const response = await fetch("/api/status", { cache: "no-store" });
       if (!response.ok) throw new Error("status");
       const status = await response.json();
+      state.preview = Boolean(status.preview);
       state.ready = { osor: Boolean(status.osor), sdxl: Boolean(status.sdxl) };
       const readyCount = Number(state.ready.osor) + Number(state.ready.sdxl);
       liveBadge.textContent = status.preview ? "Preview" : readyCount === 2 ? "Ready" : status.loading.length ? `Loading ${readyCount}/2` : "Not ready";
       liveBadge.classList.toggle("ready", readyCount === 2);
       if (!state.busy) {
-        if (status.preview) setStatus("当前为离线预览；结果图来自预先生成的示例。");
+        if (status.preview) setStatus("离线预览：上传照片可试画掩码，不运行模型。");
         else if (readyCount === 2) setStatus("模型就绪。画好 mask 后运行。");
         else if (status.loading.length) setStatus("正在后台加载模型，首次约 2–3 分钟…");
         else setStatus("模型未就绪。请检查启动日志。");
@@ -344,7 +331,7 @@
       if (!state.busy) setStatus("Demo 后端未连接。", "error");
     }
     updateRun();
-    setTimeout(pollStatus, 3000);
+    if (!state.preview) setTimeout(pollStatus, 3000);
   }
 
   /* Build sample thumbnails */
@@ -365,7 +352,7 @@
 
   /* Canvas interaction */
   display.addEventListener("pointerdown", (event) => {
-    if (state.busy) return;
+    if (state.busy || !state.blob) return;
     state.drawing = true;
     display.setPointerCapture(event.pointerId);
     const p = point(event);
@@ -403,7 +390,7 @@
     try {
       await loadBlob(file, file.name);
       resetResults();
-      setStatus("图片已加载。画好 mask 后运行。");
+      setStatus(state.preview ? "可试画掩码，当前为离线预览。" : "图片已加载。画好掩码后运行。");
     } catch (error) {
       setStatus(`图片加载失败：${error.message}`, "error");
     }
@@ -448,6 +435,7 @@
       if (ids[0] === "000078") await showExampleResults();
     } else {
       image.src = "/static/img/hero-before.jpg";
+      image.onload = () => { if (!state.blob) display.style.pointerEvents = "none"; };
       image.alt = "预计算示例输入，上传图片后可以编辑蒙版";
       imageLabel.textContent = "预计算示例";
       await showExampleResults();

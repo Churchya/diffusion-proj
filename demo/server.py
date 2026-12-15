@@ -115,6 +115,11 @@ _ARCHIVE.update({
     )
 })
 
+_ARCHIVE.update({
+    name: ROOT / "docs" / "evaluation" / name
+    for name in ("summary.json", "scores.csv")
+})
+
 _ARCHIVE["paired-comparison.png"] = (
     ROOT / "docs" / "course" / "experiments" / "paired" / "comparison.png"
 )

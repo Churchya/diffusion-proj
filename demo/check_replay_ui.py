@@ -119,6 +119,83 @@ def check_panel(page, name, width):
         verify_pixels(page, name, first, 1, initial, cases[first])
 
 
+def check_proof(page, width):
+    """Check the released gallery against raw keyframe pixels and timestamps."""
+    plates = IMAGES.parent / "plates"
+    spec = json.loads((plates / "catalog.json").read_text(encoding="utf-8"))
+    origins = {"M_0043": (190, 0), "M_0061": (214, 0), "M_0058": (0, 356), "M_0076": (0, 188)}
+    grid = page.locator('.proof-grid[aria-busy="false"]')
+    rail = page.locator("#proof-scrub")
+    frame = page.locator("#proof-frame")
+    play = page.locator("#proof-play")
+    key = page.locator("#proof-key")
+    grid.wait_for(state="visible")
+    for clip, item in spec["clips"].items():
+        if clip != "M_0043" and width not in (375, 1440):
+            continue
+        k = item["keyframe"]
+        w, h = item["tile"]
+        if clip != "M_0043":
+            page.locator(f'[data-clip="{clip}"]').click()
+            grid.wait_for(state="visible")
+        assert frame.text_content() == f"{k} / 80"
+        assert clip in page.locator("#proof-poster").get_attribute("href")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        def pixels(cols, zoom):
+            x, y = origins[clip] if zoom else (0, 0)
+            size = [512, 512] if zoom else [w, h]
+            actual = grid.locator("canvas").evaluate_all(
+                """cells => cells.map(c => [c.width, c.height, ...c.getContext('2d')
+                .getImageData(238, 235, 1, 1).data.slice(0, 3)])""")
+            expected = [[*size, *im.getpixel(((i % 3) * w + x + 238, (i // 3) * h + y + 235))]
+                        for i in cols]
+            assert actual == expected, (clip, actual, expected)
+
+        with Image.open(plates / f"{clip}.webp") as im:
+            pixels((0, 1, 2, 5), True)
+            page.select_option("#proof-method", "4")
+            page.select_option("#proof-source", "3")
+            pixels((3, 4, 2, 5), True)
+            page.locator("#proof-zoom").click()
+            pixels((3, 4, 2, 5), False)
+            page.locator("#proof-zoom").click()
+            page.select_option("#proof-method", "1")
+            page.select_option("#proof-source", "0")
+            grid.locator("button").nth(2).click()
+            assert page.locator("#proof-lightbox").is_visible()
+            page.locator('.light-methods button[value="5"]').click()
+            actual = page.locator("#proof-lightbox canvas").evaluate(
+                """c => [c.width, c.height, ...c.getContext('2d')
+                   .getImageData(238, 235, 1, 1).data.slice(0, 3)]""")
+            assert actual == [w, h, *im.getpixel((2*w + 238, h + 235))]
+            page.keyboard.press("Escape")
+            assert not page.locator("#proof-lightbox").is_visible()
+
+            rail.press("ArrowRight")
+            page.wait_for_function("k => document.querySelector('#proof-frame').value === k + ' / 80'", arg=k + 1)
+            drag(page, rail, width <= 390)
+            page.wait_for_function("() => /^1[5-9] |^2[0-5] /.test(document.querySelector('#proof-frame').value)")
+            key.click()
+            pixels((0, 1, 2, 5), True)
+            play.click()
+            page.wait_for_function("() => +document.querySelector('#proof-scrub').value < 16")
+            play.click()
+            assert not page.locator("#proof-status").is_visible()
+            key.click()
+            pixels((0, 1, 2, 5), True)
+    page.locator('[data-suite="except_14_and_probe2"]').click()
+    assert "47" in page.locator("#suite-main").text_content()
+    assert "10.9%" in page.locator("#evaluation .section-lead").text_content()
+    page.locator('[data-suite="full80"]').click()
+    assert "15.1081" in page.locator("#evaluation table").text_content()
+    assert "48.1%" in page.locator("#evaluation .section-lead").text_content()
+    page.evaluate('location.hash="#results"')
+    page.locator("#scene-picker button").nth(2).click()
+    assert page.locator(".sheet svg").first.get_attribute("viewBox") == "0 508 320 212"
+
+
+
 def run(browser, url, width, expect_gallery):
     mobile = width <= 390
     page = browser.new_page(viewport={"width": width, "height": 935},
@@ -135,7 +212,9 @@ def run(browser, url, width, expect_gallery):
     page.route("**/*", local_only)
     page.on("pageerror", lambda e: issues.append(str(e)))
     page.on("response", lambda r: issues.append((r.status, r.url)) if r.status >= 400 else None)
-    page.goto(url + "/#motion", wait_until="domcontentloaded")
+    page.goto(url + "/#video", wait_until="domcontentloaded")
+    check_proof(page, width)
+    page.evaluate('location.hash="#motion"')
     check_panel(page, "motion", width)
     if expect_gallery:
         page.evaluate('location.hash="#recovery"')
@@ -144,7 +223,7 @@ def run(browser, url, width, expect_gallery):
     page.locator("#study-pairs").wait_for(state="visible")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not issues, issues
-    print("Verified", width, "px: M_0006", "+ recovery" if expect_gallery else "")
+    print("Verified", width, "px: Coherent + M_0006", "+ recovery" if expect_gallery else "")
     page.close()
 
 
