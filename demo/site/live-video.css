@@ -1,4 +1,4 @@
-#live-video:empty, #live-video [hidden], #live-video-link[hidden] { display: none; }
+#live-video:empty, #live-video .video-pair[hidden], #live-video [hidden], #live-video-link[hidden] { display: none; }
 #live-video {
   border-top: 1px solid var(--line);
   margin-top: 24px;
