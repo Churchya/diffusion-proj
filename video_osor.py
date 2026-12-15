@@ -303,6 +303,7 @@ class VideoOSORConfig:
     alpha_center_w: float = 0.50      # Bidirectional temporal alpha center weight
     edit_flow_beta: float = 0.50      # Alpha-scoped temporal fusion weight inside edited region (mode="ours")
     pixel_flow_beta: float = 0.45     # Full-frame pixel-space EMA weight (baseline mode="pixel_flow")
+    visible_refine: bool = False  # optional, ours only; use two-sided observed RGB
 
 
 class VideoOSORPipeline:
@@ -325,12 +326,17 @@ class VideoOSORPipeline:
         Process video frames (T, H, W, 3) uint8 and binary masks (T, H, W) uint8.
         Returns (output_frames_uint8, inference_seconds).
         """
+        if cfg.visible_refine and cfg.mode != "ours":
+            raise ValueError("visible refinement requires mode=ours")
+        if masks_np.shape != frames_np.shape[:3]:
+            raise ValueError("a matching mask is required for every input frame")
         t_len, h, w, _ = frames_np.shape
         frames_t = torch.from_numpy(frames_np).permute(0, 3, 1, 2).float() / 255.0
         masks_t = (torch.from_numpy(masks_np).unsqueeze(1).float() / 255.0).clamp(0.0, 1.0)
 
         needs_flow = cfg.mode in ("pixel_flow", "ours_na", "ours")
-        torch.cuda.synchronize(self.device)
+        if self.device.type == "cuda":
+            torch.cuda.synchronize(self.device)
         t0 = time.perf_counter()
 
         flows = precomputed_flows
@@ -370,7 +376,8 @@ class VideoOSORPipeline:
                 prev_out_t = x_out
                 outputs[t] = (x_out[0].permute(1, 2, 0).cpu().numpy() * 255.0).round().astype(np.uint8)
 
-            torch.cuda.synchronize(self.device)
+            if self.device.type == "cuda":
+                torch.cuda.synchronize(self.device)
             return outputs, time.perf_counter() - t0
 
         # --- Our diffusion-native modes: "ours_na" and "ours" ---
@@ -466,7 +473,11 @@ class VideoOSORPipeline:
             prev_out_t = x_out
             outputs[t] = (x_out[0].permute(1, 2, 0).cpu().numpy() * 255.0).round().astype(np.uint8)
 
-        torch.cuda.synchronize(self.device)
+        if cfg.visible_refine:
+            from visible_refine import refine
+            outputs = refine(frames_np, masks_np, outputs, flows)
+        if self.device.type == "cuda":
+            torch.cuda.synchronize(self.device)
         return outputs, time.perf_counter() - t0
 
     def remove_video_file(
@@ -477,12 +488,14 @@ class VideoOSORPipeline:
         mode: str = "ours",
         short_side: int = 512,
         seed: int = 42,
+        visible_refine: bool = False,
     ) -> Dict[str, float]:
         """High-level file-to-file API ready for a frontend demo backend."""
         frames, fps = read_video_rgb(Path(video_path), short_side=short_side)
         h, w = frames.shape[1], frames.shape[2]
         masks = read_mask_video(Path(mask_path), target_wh=(w, h), max_frames=frames.shape[0])
-        out_frames, elapsed = self.process_sequence(frames, masks, VideoOSORConfig(mode=mode, seed=seed))
+        cfg = VideoOSORConfig(mode=mode, seed=seed, visible_refine=visible_refine)
+        out_frames, elapsed = self.process_sequence(frames, masks, cfg)
         write_video_rgb(out_frames, Path(output_path), fps=fps)
         return {
             "frames": int(frames.shape[0]),

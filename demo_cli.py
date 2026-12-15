@@ -49,6 +49,8 @@ def main():
     p_vid.add_argument("--mask", type=Path, required=True)
     p_vid.add_argument("--output", type=Path, required=True)
     p_vid.add_argument("--mode", choices=("vanilla", "pixel_flow", "mod1_alpha", "ours"), default="ours")
+    p_vid.add_argument("--visible-refine", action="store_true",
+                       help="Experimental: correct masked residuals only where past and future visible RGB agree (--mode ours)")
     p_vid.add_argument("--resolution", type=int, default=512)
     p_vid.add_argument("--seed", type=int, default=42)
     p_vid.add_argument("--device", default="cuda:0")
@@ -72,6 +74,8 @@ def main():
             alpha.resize(orig_size, Image.Resampling.BICUBIC).save(args.alpha_out)
         print(json.dumps({"status": "ok", "output": str(args.output), "size": list(orig_size)}))
     else:
+        if args.visible_refine and args.mode != "ours":
+            parser.error("--visible-refine requires --mode ours")
         pipe = VideoOSORPipeline(device=args.device, load_flow=(args.mode in ("pixel_flow", "ours")))
         info = pipe.remove_video_file(
             video_path=args.input,
@@ -80,6 +84,7 @@ def main():
             mode=args.mode,
             short_side=args.resolution,
             seed=args.seed,
+            visible_refine=args.visible_refine,
         )
         print(json.dumps({"status": "ok", "output": str(args.output), **info}, ensure_ascii=False))
 
