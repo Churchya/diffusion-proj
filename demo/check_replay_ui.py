@@ -54,16 +54,21 @@ def check_proof(page, width):
     """Check the released gallery against raw keyframe pixels and timestamps."""
     plates = IMAGES.parent / "plates"
     spec = json.loads((plates / "catalog.json").read_text(encoding="utf-8"))
-    origins = {"M_0043": (190, 0), "M_0061": (214, 0), "M_0058": (0, 356), "M_0076": (0, 188)}
+    origins = {"M_0043": (190, 0), "M_0058": (0, 356)}
+    assert {"M_0061", "M_0076"} <= spec["clips"].keys(), "Keep archived media catalog intact"
+    tabs = page.locator("#video [data-clip]")
+    assert tabs.evaluate_all("els => els.map(el => el.dataset.clip)") == list(origins)
+    assert tabs.all_text_contents() == ["帆船摆件", "地面残影"]
     grid = page.locator('.proof-grid[aria-busy="false"]')
     rail = page.locator("#proof-scrub")
     frame = page.locator("#proof-frame")
     play = page.locator("#proof-play")
     key = page.locator("#proof-key")
     grid.wait_for(state="visible")
-    for clip, item in spec["clips"].items():
+    for clip in origins:
         if clip != "M_0043" and width not in (375, 1440):
             continue
+        item = spec["clips"][clip]
         k = item["keyframe"]
         w, h = item["tile"]
         if clip != "M_0043":

@@ -23,11 +23,6 @@
 .proof .plate-title { margin-bottom: 8px; }
 .proof .scene-bar { margin: 0 0 14px; gap: 0 12px; }
 .proof .choices button { padding-block: 12px; }
-.proof .choices button:nth-child(3) { position: relative; }
-.proof .choices button:nth-child(3)::before {
-  position: absolute; left: calc(clamp(14px, 3vw, 36px) * -.5); top: 33%;
-  content: ""; height: 34%; width: 1px; background: var(--line);
-}
 .proof-tools, .proof-controls, .proof-files, .proof-notes { display: flex; align-items: center; gap: 16px; }
 #proof-id, #proof-info, #proof-frame {
   font: 13px/1.45 var(--mono); color: var(--muted); white-space: nowrap;
@@ -127,8 +122,7 @@
   .pipeline h3 { margin-bottom: 4px; font-size: 20px; }
   .pipeline p { font-size: 15px; }
   .proof .scene-bar { flex-direction: column; align-items: stretch; border-bottom: none; margin-bottom: 6px; }
-  .proof .choices { justify-content: space-between; border-block-end: 1px solid var(--line); }
-  .proof .choices button:nth-child(3)::before { display: none; }
+  .proof .choices { border-block-end: 1px solid var(--line); }
   .proof-tools { justify-content: space-between; }
   #proof-zoom { min-height: 38px; }
   #evaluation .scores td:first-child { white-space: normal; }
@@ -160,7 +154,6 @@
 }
 @media (max-width: 390px) {
   .proof-grid figcaption { font-size: 12px; }
-  .proof .choices { gap: 4px; }
   .proof .choices button { font-size: 13px; }
   .proof-files { gap: 4px 10px; }
   #proof-info { font-size: 12px; }
