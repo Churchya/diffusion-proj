@@ -193,6 +193,7 @@ demo/
 ├── replay_windows.py  # 只看输入选取窗口
 ├── check_replay_ui.py # 启动本地预览，检查触屏、键盘和像素
 ├── build_replay.py    # 核对或重建 M_0006 同帧对照图
+├── live_video.py      # 短片与掩码校验、共享模型推理、MP4 返回
 ├── server.py          # FastAPI：静态页、/archive 白名单、推理和样例 API
 ├── site/
 │   ├── index.html     # 展示页
@@ -200,7 +201,8 @@ demo/
 │   ├── showcase.css   # 单图与视频对照排版
 │   ├── showcase.js    # 联系表切换、同步回放、静图回退
 │   ├── motion.js      # 四格同步选帧与局部回放
-│   ├── coherent.js    # 同帧查看、放大、范围切换和复现命令
+│   ├── coherent.js    # 同帧查看、放大和方法切换
+│   ├── live-video.js  # 短视频上传、模型推理与下载
 │   ├── coherent.css   # 终版回放与响应式布局
 │   ├── plates/        # 四组六路回放、无损关键帧与校验清单
 │   ├── fonts/         # Fraunces 300 正斜体与 OFL 许可
@@ -236,22 +238,25 @@ python -m venv --system-site-packages .venv
 
 首次启动会在后台加载两个模型（约 2–3 分钟）；加载完成后在 V100 32GB 上 OSOR 约 2–5 秒，SDXL 约 3–11 秒（取决于输入尺寸）。上方单图指标来自 RTX 5090，和现场 demo 的耗时不是同一套硬件。
 
-## 单图 API
+## 网页 API
 
 | 路径 | 说明 |
 | --- | --- |
-| `GET /api/status` | 返回 `{osor, sdxl, loading, device, preview}` |
+| `GET /api/status` | 返回 `{osor, sdxl, video, loading, device, preview}` |
 | `GET /api/samples` | 列出已安装且输入图、mask 齐全的示例 ID |
 | `POST /api/remove` | multipart：`image`、`mask`、`method`（`osor`/`sdxl`）、`seed`；返回 PNG，耗时在 `X-Seconds` |
+| `POST /api/remove-video` | 请求头 `X-Video-OSOR: 1`，multipart：`video`、`mask`；返回 MP4，帧数和耗时见 `X-Frames`、`X-Seconds` |
 | `GET /samples/{id}/shot` | CORNE-Val 输入图 |
 | `GET /samples/{id}/mask` | CORNE-Val 物体 mask |
 
+运行 `python -m unittest demo.test_live_video` 可在 CPU 上检查视频上传限制、容器读写和错误处理。测试用替身代替 GPU 模型，需要 FastAPI 测试客户端、NumPy 及含 libx264 的 FFmpeg/FFprobe。
+
 ## 设计说明
 
-页面按“contact sheet / 暗房灯箱”处理：浅纸色叙事页，深色 demo 区，红色 grease-pencil mask，结果图直接并排。没有使用渐变、玻璃拟态、嵌套卡片或装饰性动画。详细取舍见 `DESIGN.md`。
+页面按“contact sheet / 暗房灯箱”处理：纸色背景，图片与视频分栏切换，原片与结果并排。没有使用渐变、玻璃拟态、嵌套卡片或装饰性动画。详细取舍见 `DESIGN.md`。
 
 ## 限制
 
-- 网页现场推理只接入 SDXL 与原版 OSOR；ObjectClear 在单图对照中。视频推理另用 CLI。
-- 单卡顺序推理；`/api/remove` 有推理锁，避免并发请求抢显存。
-- mask 只支持画笔，不支持自动分割；这是有意保留的“模拟用户粗略圈选”设置。
+- 图片上传使用 SDXL 或原版 OSOR；视频上传使用 Coherent Video-OSOR。ObjectClear 只在单图对照中展示。
+- 单卡顺序推理；图片和视频共享推理锁。另一个任务占用显卡时，视频请求返回 409。
+- 图片可手绘掩码，视频需提供逐帧掩码。网页不做自动分割。

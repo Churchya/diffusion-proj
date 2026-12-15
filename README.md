@@ -55,7 +55,7 @@ python -m pip install fastapi uvicorn python-multipart Pillow
 DEMO_PRELOAD=0 python demo/server.py
 ```
 
-打开[本地演示页](http://127.0.0.1:7860/)回放视频。配置好模型后，把 `DEMO_PRELOAD=0` 改为 `DEMO_PRELOAD=1` 重启服务，即可上传单图、绘制掩码并运行推理。[Windows 预览与远程端口转发](demo/README.md)
+打开[本地演示页](http://127.0.0.1:7860/)回放视频。配置好模型后，把 `DEMO_PRELOAD=0` 改为 `DEMO_PRELOAD=1` 重启服务，即可上传图片并手绘掩码。配置 FFmpeg、FFprobe 并缓存 RAFT 权重后，还可在 [Video](http://127.0.0.1:7860/#live-video) 中上传原片与匹配的掩码视频，运行视频擦除。[Windows 预览与远程端口转发](demo/README.md)
 
 ## 处理自己的视频
 
