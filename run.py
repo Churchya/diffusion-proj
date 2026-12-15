@@ -120,8 +120,6 @@ def make_backend(args):
 
         return predict
 
-    from torchvision.transforms.functional import to_tensor
-
     weights = ASSETS / "osor-phase2.pth"
     if not weights.is_file():
         raise FileNotFoundError(weights)
@@ -152,6 +150,14 @@ def make_backend(args):
         lora_rank=config.lora.rank, model_t=config.model_t,
         device=str(device), weight_dtype=torch.bfloat16,
     )
+
+    return osor_predictor(model, device)
+
+
+def osor_predictor(model, device):
+    """Use the same upstream image inference for offline and shared live weights."""
+    import torch
+    from torchvision.transforms.functional import to_tensor
 
     def predict(image, mask, seed):
         torch.manual_seed(seed)

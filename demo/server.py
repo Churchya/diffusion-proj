@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 from types import SimpleNamespace
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
@@ -28,12 +28,14 @@ SITE = Path(__file__).resolve().parent / "site"
 sys.path.insert(0, str(ROOT))
 
 import run  # noqa: E402
+from demo import live_video  # noqa: E402
 
 DEVICE = os.environ.get("DEMO_DEVICE", "cuda:0")
 RESOLUTION = int(os.environ.get("DEMO_RESOLUTION", "512"))
 PRELOAD = os.environ.get("DEMO_PRELOAD", "1") != "0"
 SAMPLE_IDS = ("000078", "000000", "000032", "000100")
 PREDICTORS = {}
+VIDEO_PIPE = None
 LOADING = set()
 LOCK = threading.Lock()
 INFERENCE_LOCK = threading.Lock()
@@ -55,6 +57,7 @@ def prepare(image, mask):
 
 
 def get_predictor(method):
+    global VIDEO_PIPE
     backend = "osor" if method == "osor" else "sdxl"
     if backend in PREDICTORS:
         return PREDICTORS[backend]
@@ -69,7 +72,14 @@ def get_predictor(method):
                     objectclear_steps=20,
                     objectclear_guidance=1.0,
                 )
-                PREDICTORS[backend] = run.make_backend(args)
+                if backend == "osor":
+                    # One Phase-II checkpoint for stills and video. Image inference
+                    # remains upstream infer(); only the video route uses coherent.
+                    from video_osor import VideoOSORPipeline
+                    VIDEO_PIPE = VideoOSORPipeline(device=DEVICE, load_flow=False)
+                    PREDICTORS[backend] = run.osor_predictor(VIDEO_PIPE.osor.model, DEVICE)
+                else:
+                    PREDICTORS[backend] = run.make_backend(args)
             finally:
                 LOADING.discard(backend)
     return PREDICTORS[backend]
@@ -82,6 +92,16 @@ def preload():
             print(f"[demo] loaded {method}", flush=True)
         except Exception as error:
             print(f"[demo] preload {method} failed: {error!r}", flush=True)
+
+    if VIDEO_PIPE is not None:
+        LOADING.add("video")
+        try:
+            live_video.prepare_video(VIDEO_PIPE)
+            print("[demo] loaded video", flush=True)
+        except Exception as error:
+            print(f"[demo] video unavailable: {error!r}", flush=True)
+        finally:
+            LOADING.discard("video")
 
 
 def sample_path(sample, kind):
@@ -139,6 +159,7 @@ def status():
     return {
         "osor": "osor" in PREDICTORS,
         "sdxl": "sdxl" in PREDICTORS,
+        "video": PRELOAD and VIDEO_PIPE is not None and VIDEO_PIPE.flow is not None,
         "loading": sorted(LOADING),
         "device": DEVICE,
         "preview": not PRELOAD,
@@ -157,6 +178,11 @@ def list_samples():
 @app.get("/samples/{sample}/{kind}")
 def sample(sample: str, kind: str):
     return FileResponse(sample_path(sample, kind), media_type="image/png")
+
+
+@app.post("/api/remove-video")
+async def remove_video(request: Request):
+    return await live_video.remove(request, VIDEO_PIPE if PRELOAD else None, INFERENCE_LOCK, RESOLUTION)
 
 
 @app.post("/api/remove")

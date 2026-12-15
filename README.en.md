@@ -55,7 +55,7 @@ python -m pip install fastapi uvicorn python-multipart Pillow
 DEMO_PRELOAD=0 python demo/server.py
 ```
 
-Open the [local demo](http://127.0.0.1:7860/) to replay the videos. Once the models are installed, restart with `DEMO_PRELOAD=1` for live image uploads and hand-drawn masks. [Windows preview and SSH port forwarding](demo/README.md)
+Open the [local demo](http://127.0.0.1:7860/) to replay the videos. Once the models are installed, restart with `DEMO_PRELOAD=1` for live image uploads and hand-drawn masks. With FFmpeg, FFprobe and cached RAFT weights, you can also upload an MP4 clip and matching mask video under Video. [Windows preview and SSH port forwarding](demo/README.md)
 
 ## Process a video
 

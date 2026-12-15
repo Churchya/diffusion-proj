@@ -227,6 +227,7 @@ class RAFTFlowEstimator:
         batch_size: int = 8,
         num_iters: int = 12,
         complete_bg: bool = True,
+        check_time=None,
     ) -> Dict[str, List[Optional[torch.Tensor]]]:
         """
         Compute bidirectional adjacent flows for a sequence frames_t: (T, 3, H, W) in [0, 1].
@@ -243,6 +244,8 @@ class RAFTFlowEstimator:
         valid_f: List[Optional[torch.Tensor]] = [None] * t_len
 
         for start in range(0, t_len - 1, batch_size):
+            if check_time is not None:
+                check_time()
             end = min(start + batch_size, t_len - 1)
             prev_imgs = frames_t[start:end]          # t
             next_imgs = frames_t[start + 1 : end + 1]  # t+1
@@ -323,6 +326,9 @@ class VideoOSORPipeline:
         masks_np: np.ndarray,
         cfg: VideoOSORConfig,
         precomputed_flows: Optional[Dict[str, List[Optional[torch.Tensor]]]] = None,
+        *,
+        flow_batch_size: int = 8,
+        check_time=None,
     ) -> Tuple[np.ndarray, float]:
         """
         Process video frames (T, H, W, 3) uint8 and binary masks (T, H, W) uint8.
@@ -352,7 +358,10 @@ class VideoOSORPipeline:
         flows = precomputed_flows
         if needs_flow and flows is None:
             assert self.flow is not None, "RAFT flow estimator not loaded"
-            flows = self.flow.compute_sequence_flows(frames_t, masks_t, num_iters=8, complete_bg=True)
+            flows = self.flow.compute_sequence_flows(
+                frames_t, masks_t, num_iters=8, complete_bg=True,
+                batch_size=flow_batch_size, check_time=check_time,
+            )
 
         outputs = np.empty_like(frames_np)
 
@@ -401,6 +410,8 @@ class VideoOSORPipeline:
         prev_noise: Optional[torch.Tensor] = None
 
         for t in range(t_len):
+            if check_time is not None:
+                check_time()
             lq = frames_t[t : t + 1].to(self.device)
             m = masks_t[t : t + 1].to(self.device)
             lh, lw = h // 8, w // 8
@@ -462,6 +473,8 @@ class VideoOSORPipeline:
         comp = CompositingConfig(enabled=True, deterministic_vae=True, union_input_mask=True)
         prev_out_t: Optional[torch.Tensor] = None
         for t in range(t_len):
+            if check_time is not None:
+                check_time()
             lq = frames_t[t : t + 1].to(self.device)
             m = masks_t[t : t + 1].to(self.device)
             z_lq = z_lqs[t].to(self.device)
@@ -488,6 +501,8 @@ class VideoOSORPipeline:
             outputs = refine(frames_np, masks_np, outputs, flows)
         elif reconstruct:
             # Reconstruct only what the input reveals, before the single video encode.
+            if check_time is not None:
+                check_time()
             outputs = refine_atlas(frames_np, masks_np, outputs)
         if self.device.type == "cuda":
             torch.cuda.synchronize(self.device)
