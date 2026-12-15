@@ -1,6 +1,6 @@
 # 基于一步扩散与跨帧背景重建的视频物体擦除
 
-谌令涵、刘宇阳 · 复旦大学 · Diffusion Generative AI for Computer Vision and Science
+复旦大学 · Diffusion Generative AI for Computer Vision and Science
 
 **[技术报告（8 页 A4）](report.pdf)** · [正文](report.tex) · [逐视频数据](../../evaluation/scores.csv) · [分组统计](../../evaluation/summary.json) · [参考文献](references.bib)
 
