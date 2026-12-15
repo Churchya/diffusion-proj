@@ -95,7 +95,7 @@ section[id] { scroll-margin-top: 70px; }
 
 .hero h1 {
   margin: 18px 0 0;
-  font-family: var(--serif);
+  font-family: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
   font-size: clamp(64px, 8vw, 118px);
   font-weight: 300;
   line-height: .9;
