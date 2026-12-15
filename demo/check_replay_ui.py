@@ -1,4 +1,4 @@
-"""Exercise the local FastAPI preview, including the optional recovery gallery.
+"""Exercise the local FastAPI preview, synchronized video proof, and still-image gallery.
 
 Run from the checkout: python demo/check_replay_ui.py [--browser PATH].
 Install the preview dependencies and Playwright first. If a supported Chrome
@@ -29,25 +29,6 @@ IMAGES = ROOT / "demo/site/img"
 WIDTHS = (320, 375, 450, 768, 1024, 1440)
 
 
-def verify_pixels(page, name, case, method, row, item=None):
-    """Check that each visible canvas samples the exact same source row."""
-    actual = page.locator(f".{name}-grid canvas").evaluate_all(
-        """cells => cells.map(c => [c.width, c.height,
-             ...c.getContext('2d').getImageData(11, 9, 1, 1).data.slice(0, 3)])"""
-    )
-    prefix = "m6" if name == "motion" else "recovery"
-    with Image.open(IMAGES / f"{prefix}-{case}.png") as image:
-        w = image.width // 5
-        h = image.height // (1 if case == "scene" else 16)
-        expected = [[w, h, *image.getpixel((11 + i*w, 9 + h*row))] for i in (0, method, 3, 4)]
-    assert actual == expected, (name, case, method, row)
-    if item:
-        old = "B" if method == 1 else "prior"
-        for label, key in (("result", "candidate"), ("prior", old)):
-            score = item["methods"][key]["whole_crop_mae"]
-            assert page.locator(f"#recovery-{label}").text_content() == f"{score:.2f}"
-
-
 def drag(page, rail, mobile):
     rail.scroll_into_view_if_needed()
     r = rail.bounding_box()
@@ -67,56 +48,6 @@ def drag(page, rail, mobile):
         page.mouse.down()
         page.mouse.move(r["x"] + r["width"] * .25, y, steps=8)
         page.mouse.up()
-
-
-def check_panel(page, name, width):
-    archived = name == "motion"
-    if archived:
-        cases = {"seat": None, "sign": None, "wall": None, "scene": None}
-        first, start, initial, key = "seat", 61, 0, "region"
-    else:
-        cases = json.loads((IMAGES / "recovery.json").read_text(encoding="utf-8"))["gallery"]
-        first, start, initial, key = "lamp", cases["lamp"]["first"], 7, "sample"
-    grid = page.locator(f".{name}-grid")
-    grid.wait_for(state="visible")
-    rail = page.locator(f"#{name}-scrub")
-    play = page.locator(f"#{name}-play")
-    verify_pixels(page, name, first, 1, initial, cases[first])
-    assert page.locator("#" + name).evaluate("a => a.scrollWidth <= a.clientWidth + 1")
-    rail.press("ArrowRight")
-    verify_pixels(page, name, first, 1, initial + 1, cases[first])
-    rail.press("End")
-    verify_pixels(page, name, first, 1, 15, cases[first])
-    page.select_option(f"#{name}-method", "2")
-    verify_pixels(page, name, first, 2, 15, cases[first])
-    drag(page, rail, width <= 390)
-    frame = int(rail.input_value())
-    assert start < frame < start + 9, frame
-    verify_pixels(page, name, first, 2, frame - start, cases[first])
-    play.click()
-    page.wait_for_function("([id, f]) => +document.getElementById(id).value !== f",
-                           arg=[name + "-scrub", frame])
-    play.click()
-    for case, item in cases.items():
-        page.locator(f'[data-{key}="{case}"]').click()
-        grid.wait_for(state="visible")
-        verify_pixels(page, name, case, 2, initial, item)
-        assert rail.is_visible() == (case != "scene")
-    if width == max(WIDTHS):
-        prefix, absent, wrong = ("m6", "wall", "sign") if archived else ("recovery", "weak", "gain")
-        page.route(f"**/img/{prefix}-{absent}.png", lambda route: route.abort())
-        page.route(f"**/img/{prefix}-{wrong}.png",
-                   lambda route: route.fulfill(path=IMAGES / "m6-scene.png"))
-        page.reload(wait_until="domcontentloaded")
-        grid.wait_for(state="visible")
-        for case, hint in ((absent, "无法读取"), (wrong, "尺寸")):
-            page.locator(f'[data-{key}="{case}"]').click()
-            page.wait_for_function("([id,t]) => document.getElementById(id).textContent.includes(t)",
-                                   arg=[name + "-status", hint])
-            assert not grid.is_visible()
-        page.locator(f'[data-{key}="{first}"]').click()
-        grid.wait_for(state="visible")
-        verify_pixels(page, name, first, 1, initial, cases[first])
 
 
 def check_proof(page, width):
@@ -220,12 +151,18 @@ def check_landing(browser, url, width, scripts):
         assert page.locator("a[href^='#']").evaluate_all(
             "links => links.every(a => document.getElementById(a.hash.slice(1)))"
         )
+        assert page.locator("#archive, .section-head .index").count() == 0
+        for title in ("#problem h2", "#methods h2", "#evaluation h2", "#try-title"):
+            assert page.locator(title).evaluate(
+                "e => e.getBoundingClientRect().left === e.parentElement.getBoundingClientRect().left"
+            ), f"Heading is indented: {title}, {width}px"
+        assert page.locator(".hero-panel .panel-index").all_text_contents() == ["01", "02", "03"]
         assert "demo_cli.py" not in page.locator("body").inner_text()
     finally:
         page.close()
 
 
-def run(browser, url, width, expect_gallery):
+def run(browser, url, width):
     mobile = width <= 390
     page = browser.new_page(viewport={"width": width, "height": 935},
                             is_mobile=mobile, has_touch=mobile, reduced_motion="reduce")
@@ -243,16 +180,9 @@ def run(browser, url, width, expect_gallery):
     page.on("response", lambda r: issues.append((r.status, r.url)) if r.status >= 400 else None)
     page.goto(url + "/#video", wait_until="domcontentloaded")
     check_proof(page, width)
-    page.evaluate('location.hash="#motion"')
-    check_panel(page, "motion", width)
-    if expect_gallery:
-        page.evaluate('location.hash="#recovery"')
-        check_panel(page, "recovery", width)
-    page.evaluate('location.hash="#study"')
-    page.locator("#study-pairs").wait_for(state="visible")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not issues, issues
-    print("Verified", width, "px: Coherent + M_0006", "+ recovery" if expect_gallery else "")
+    print("Verified", width, "px: Coherent replay + still-image gallery")
     page.close()
 
 
@@ -263,9 +193,6 @@ def main():
     parser.add_argument("--browser", help="Chrome/Edge executable (default: local or Playwright Chromium)")
     opts = parser.parse_args()
     exe = opts.browser or shutil.which("google-chrome") or shutil.which("chromium")
-    html = (ROOT / "demo/site/index.html").read_text(encoding="utf-8")
-    gallery = (IMAGES / "recovery.json").is_file()
-    assert ('id="recovery"' in html) == gallery, "Gallery markup and data must ship together"
     with closing(socket.socket()) as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -296,7 +223,7 @@ def main():
                     for scripts in (True, False):
                         check_landing(browser, url, width, scripts)
                 for width in WIDTHS:
-                    run(browser, url, width, gallery)
+                    run(browser, url, width)
             finally:
                 browser.close()
     finally:
