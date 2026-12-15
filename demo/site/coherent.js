@@ -294,25 +294,3 @@
     buttons[1].disabled = true;
   }
 })();
-
-// Keep the command usable even on LAN previews without Clipboard API access.
-(() => {
-  const button = document.getElementById("command-copy");
-  const code = document.getElementById("video-command");
-  let reset;
-  button.addEventListener("click", async () => {
-    clearTimeout(reset);
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      button.textContent = "已复制";
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(code);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      button.textContent = "已选中，请复制";
-    }
-    reset = setTimeout(() => { button.textContent = "复制命令"; }, 3000);
-  });
-})();

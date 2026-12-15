@@ -196,6 +196,35 @@ def check_proof(page, width):
 
 
 
+def check_landing(browser, url, width, scripts):
+    # A transparent ancestor still passes Playwright's usual visibility check.
+    # Test normal motion explicitly: reduced motion once hid a broken reveal.
+    page = browser.new_page(viewport={"width": width, "height": 900},
+                            is_mobile=width < 600, java_script_enabled=scripts,
+                            reduced_motion="no-preference")
+    try:
+        page.route("**/*", lambda route: route.continue_()
+                   if urlsplit(route.request.url).netloc == urlsplit(url).netloc else route.abort())
+        page.goto(url + "/", wait_until="load")
+        for selector in (".hero h1", ".hero-note", "#problem h2", "#problem .prose",
+                         "#methods h2", "#evaluation h2", "#results h2", "#try-title"):
+            element = page.locator(selector)
+            assert element.is_visible() and element.evaluate(
+                "el => el.checkVisibility({checkOpacity: true, checkVisibilityCSS: true})"
+            ), f"Invisible: {selector}, {width}px, scripts={scripts}"
+        photos = page.locator(".hero-panel img, #problem img")
+        assert photos.count() == 4 and photos.evaluate_all(
+            "els => els.every(el => el.naturalWidth && el.checkVisibility({checkOpacity: true}))"
+        )
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.locator("a[href^='#']").evaluate_all(
+            "links => links.every(a => document.getElementById(a.hash.slice(1)))"
+        )
+        assert "demo_cli.py" not in page.locator("body").inner_text()
+    finally:
+        page.close()
+
+
 def run(browser, url, width, expect_gallery):
     mobile = width <= 390
     page = browser.new_page(viewport={"width": width, "height": 935},
@@ -263,6 +292,9 @@ def main():
             browser = pw.chromium.launch(executable_path=exe, headless=True,
                                          args=["--disable-background-networking", "--disable-sync"])
             try:
+                for width in (390, 1440):
+                    for scripts in (True, False):
+                        check_landing(browser, url, width, scripts)
                 for width in WIDTHS:
                     run(browser, url, width, gallery)
             finally:

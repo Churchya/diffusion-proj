@@ -15,12 +15,10 @@
   src: url("fonts/fraunces-i.ttf") format("truetype");
 }
 
-/* Only the video, evaluation, and reproduction components add styles. */
-.byline { margin: 10px 0 6px; font: 14px/1.5 var(--sans); color: var(--muted); }
-.byline span { margin-left: 18px; }
+/* Video replay and evaluation */
 .proof { padding-block: 12px 22px; border-bottom: 1px solid var(--line); }
 .proof .plate-title h3 { margin: 0; font: 500 clamp(20px, 2vw, 28px)/1.4 var(--cn-serif); }
-.proof :is(button, select, input):not(:disabled), #command-copy, summary { cursor: pointer; }
+.proof :is(button, select, input):not(:disabled), summary { cursor: pointer; }
 :where(button, a, summary, select, input):focus-visible { outline: 2px solid var(--red-2); outline-offset: 3px; }
 .proof .plate-title { margin-bottom: 8px; }
 .proof .scene-bar { margin: 0 0 14px; gap: 0 12px; }
@@ -34,7 +32,7 @@
 #proof-id, #proof-info, #proof-frame {
   font: 13px/1.45 var(--mono); color: var(--muted); white-space: nowrap;
 }
-.proof-tools button, #proof-key, #command-copy {
+.proof-tools button, #proof-key {
   padding: 0;
   font: 500 14px/1.5 var(--sans);
   color: var(--ink);
@@ -44,7 +42,7 @@
   text-decoration-color: var(--line);
   text-underline-offset: 5px;
 }
-.proof-tools button:hover, #proof-key:hover, #command-copy:hover {
+.proof-tools button:hover, #proof-key:hover {
   color: var(--red-2); text-decoration-color: currentColor;
 }
 .proof-grid {
@@ -114,37 +112,15 @@
 .archive-intro { font: 15px/1.75 var(--sans); margin: 0 0 20px; color: var(--muted); }
 .archive-fold .table-wrap { margin-bottom: 12px; }
 
-.run-code {
-  display: flex; gap: 18px; justify-content: space-between; align-items: center;
-  border-block: 1px solid var(--line); padding-block: 18px; margin-bottom: 12px;
-}
-.run-code code { font: 14px/1.65 var(--mono); overflow-wrap: anywhere; }
-#command-copy { flex: none; min-height: 38px; }
-#repro .section-lead { margin-bottom: 14px; }
-.repro-grid { margin-top: 40px; }
-.repro-item { min-width: 0; }
-.repro-item a { display: inline-block; margin: 0 10px 8px 0; overflow-wrap: anywhere; }
-
 @media (max-width: 1080px) {
-
-
-
-
-  .byline { margin: 8px 0 0; }
   .proof-notes { display: block; }
   #proof-metric { margin-top: 4px; }
   .proof-grid figcaption { font-size: 14px; }
-
 }
 @media (min-width: 1081px) and (max-height: 790px) {
-
-
   .proof { padding-top: 18px; }
 }
 @media (max-width: 820px) {
-
-
-
   .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .proof-stats, .pipeline { grid-template-columns: 1fr; gap: 8px; }
   .pipeline article { padding-block: 12px; }
@@ -158,16 +134,10 @@
   #evaluation .scores td:first-child { white-space: normal; }
   #evaluation .scores td:first-child span { display: block; }
   #proof-note { font-size: 16px; }
-
-
   #proof-metric { white-space: normal; }
   .proof-controls { gap: 12px; }
 }
 @media (max-width: 600px) {
-
-
-
-  .byline { font-size: 13px; }
   .proof { padding-block: 18px 24px; }
   .proof .plate-title { gap: 5px; margin-bottom: 2px; }
   .proof-grid { gap: 5px 8px; }
@@ -177,8 +147,6 @@
   #proof-play { padding-inline: 12px; min-height: 42px; }
   #proof-key, #proof-metric, #proof-zoom { font-size: 13px; }
   #proof-frame { font-size: 12px; }
-
-
   #evaluation .section-head { gap: 8px 12px; }
   #evaluation .section-status { font-size: 12px; }
   #evaluation .scores :is(th, td) { padding-block: 12px; }
@@ -189,9 +157,6 @@
   .proof-files > * { font-size: 12px; }
   .paper-fold > summary { font-size: 17px; }
   .paper-fold > summary span { display: block; margin-left: 18px; }
-  .run-code { display: block; padding-block: 12px; }
-  .run-code code { display: block; font-size: 13px; }
-  #command-copy { margin-top: 6px; }
 }
 @media (max-width: 390px) {
   .proof-grid figcaption { font-size: 12px; }
@@ -199,7 +164,6 @@
   .proof .choices button { font-size: 13px; }
   .proof-files { gap: 4px 10px; }
   #proof-info { font-size: 12px; }
-
   #evaluation .scores td { font-size: 11px; }
   #evaluation .scores td:first-child { max-width: 68px; }
   #evaluation .scores tr > :not(:first-child) { padding-inline: 3px; }

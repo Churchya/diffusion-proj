@@ -720,54 +720,28 @@ th:nth-child(n+2), td:nth-child(n+2) { text-align: right; }
   .ghost, .upload { flex: 1; min-height: 44px; padding-inline: 6px; }
 }
 
-/* reproduce */
-.repro-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  padding-top: 18px;
+/* Project credits */
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 24px 0 36px;
   border-top: 1px solid var(--line);
-}
-.repro-item h3 {
-  margin: 0 0 8px;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  font: 14px/1.6 var(--cn-serif);
   color: var(--muted);
 }
-.repro-item p {
-  margin: 0 0 10px;
-  font-family: var(--serif);
-  font-size: 22px;
-  line-height: 1.2;
-  letter-spacing: -.02em;
-}
-.repro-item a {
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--red);
-  font-family: var(--mono);
-  font-size: 13px;
-  text-decoration: none;
-}
-
-
-/* reveal */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity .6s ease, transform .6s ease;
-}
-.js .reveal.in { opacity: 1; transform: none; }
+.credits div { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.credits a { font-family: var(--serif); text-decoration: none; }
+.credits a:hover { color: var(--red-2); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal, .js .reveal.in { opacity: 1; transform: none; transition: none; }
 }
 
 @media (max-width: 1080px) {
   .hero { padding-top: 48px; padding-bottom: 40px; }
-  .split, .methods, .demo-grid, .repro-grid { grid-template-columns: 1fr; }
+  .split, .methods, .demo-grid { grid-template-columns: 1fr; }
   .demo-results { grid-template-columns: minmax(0, 480px); justify-content: center; }
   .section-head { flex-wrap: wrap; }
   .nav { display: none; }
@@ -804,5 +778,4 @@ th:nth-child(n+2), td:nth-child(n+2) { text-align: right; }
   .facts li { grid-template-columns: 88px 1fr; }
   .callout { display: none; }
   .samples { grid-template-columns: repeat(2, 1fr); }
-  .footer-inner { flex-direction: column; }
 }

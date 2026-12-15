@@ -7,9 +7,15 @@
   <meta name="description" content="Coherent Video-OSOR：从单图到视频，查看同步方法对比与 PROVE-M 评测。">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/static/coherent.css">
-  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="/static/style.css">
   <link rel="stylesheet" href="/static/showcase.css">
+  <noscript>
+    <style>
+      #video :is(.scene-bar, .proof-grid, #proof-status, .proof-controls, .proof-notes),
+      #image-demo :is(.section-status, .demo-steps, .demo-grid, .demo-results),
+      #scene-picker, #evaluation .choices { display: none; }
+    </style>
+  </noscript>
 </head>
 <body>
   <header class="topbar">
@@ -20,7 +26,6 @@
         <a href="#methods">Method</a>
         <a href="#evaluation">Results</a>
         <a href="#demo">Let's Try It</a>
-        <a href="#repro">Reproduce</a>
       </nav>
       <a class="repo" href="https://github.com/Churchya/diffusion-proj" target="_blank" rel="noreferrer">GitHub ↗</a>
     </div>
@@ -28,19 +33,18 @@
 
   <main id="top">
     <section class="hero wrap">
-      <div class="hero-copy reveal">
+      <div class="hero-copy">
         <h1>Out of <em>the Mask</em></h1>
-        <p class="hero-cn">基于一步扩散与跨帧背景重建的视频物体擦除</p>
-        <p class="byline">刘宇阳　谌令涵 <span>复旦大学</span></p>
+        <p class="hero-cn">从单张照片到短视频的物体与阴影擦除</p>
         <p class="lede">圈住物体，影子和倒影却留在圈外。怎样把它们一起擦掉，又不重画整片背景？</p>
         <div class="glance">
           <div><span>原版 OSOR</span><p>用一步扩散估计<b>物体之外</b>还需要擦掉的阴影和反射。</p><a href="#methods">方法原理 ↓</a></div>
           <div><span>OSOR + Alpha</span><p>在像素层保留原图，218 对图像上的背景改动降至原版的<b>约 1/43</b>。</p><a href="#results">单图对照 ↓</a></div>
-          <div><span>Coherent Video-OSOR</span><p>让相邻帧的擦除更连贯，再从其他帧找回被遮挡的背景。</p><a href="#demo">试试视频对比 ↓</a></div>
+          <div><span>Coherent Video-OSOR</span><p>从其他帧找回被挡住的背景。相比逐帧 OSOR，擦除区误差降低 <b>13.1%</b>。</p><a href="#demo">视频对照 ↓</a></div>
         </div>
       </div>
 
-      <div class="hero-visual reveal" aria-label="同一张图的输入、OSOR 和 SDXL 结果">
+      <div class="hero-visual" aria-label="同一张图的输入、OSOR 和 SDXL 结果">
         <figure class="hero-panel">
           <div class="hero-frame"><img src="/static/img/hero-before.jpg" alt="输入图片，吹叶机被红色 mask 圈出"></div>
           <figcaption><span class="panel-index">01</span><b>输入 + mask</b><span>只圈住吹叶机，左侧阴影在圈外。</span></figcaption>
@@ -54,16 +58,16 @@
           <figcaption><span class="panel-index">03</span><b>SDXL · 25 steps</b><span>圈内留下白色残留，阴影也还在。</span></figcaption>
         </figure>
       </div>
-      <p class="hero-note reveal"><b>看这里：</b>红色 mask 外的左侧阴影。OSOR 把它一起擦掉；SDXL 的结果里还留着这道影子。</p>
+      <p class="hero-note"><b>看这里：</b>红色 mask 外的左侧阴影。OSOR 把它一起擦掉；SDXL 的结果里还留着这道影子。</p>
     </section>
 
     <section id="problem" class="section wrap">
-      <div class="section-head reveal">
+      <div class="section-head">
         <span class="index">01</span>
         <h2>Problem</h2>
       </div>
       <div class="split">
-        <div class="prose reveal">
+        <div class="prose">
           <p class="pull">物体没了，影子还在。</p>
           <p>交互式擦除通常让用户用画笔圈出目标。这个 mask 往往只覆盖物体本身；阴影、反射、烟尘和地面残留会延伸到圈外。</p>
           <p>只补圈内，影子可能还在；重画整张图，又可能丢掉完好的背景细节。到了视频里，逐帧擦除还会让纹理闪动，也看不到其他帧里露出的背景。</p>
@@ -73,7 +77,7 @@
             <li><span>Question</span> 一步扩散能不能把两者一起擦掉？</li>
           </ul>
         </div>
-        <figure class="annotated reveal">
+        <figure class="annotated">
           <img src="/static/img/problem-detail.jpg" alt="吹叶机与左侧阴影的局部放大">
           <span class="callout c-mask">user mask</span>
           <span class="callout c-effect">shadow / reflection</span>
@@ -92,7 +96,7 @@
         <article><h3>时序对齐</h3><p>用背景光流对齐噪声，双向平滑编辑范围。只在需要擦除的地方融合相邻帧，减少画面跳变。</p></article>
         <article><h3>跨帧背景重建</h3><p>对齐其他帧中露出的背景，筛掉可能带有阴影的观测。至少三帧颜色一致、支持范围足够才回填，否则保留时序版结果。</p></article>
       </div>
-      <p class="measure">强视差、运动背景和长期遮挡仍可能留下残影。<a class="source" href="#repro">用自己的视频复现 ↓</a></p>
+      <p class="measure">强视差、运动背景和长期遮挡仍可能留下残影。</p>
     </section>
 
 
@@ -260,7 +264,9 @@
         </div>
       </dialog>
       <p id="proof-status" role="status">正在读取同帧对照…</p>
-      <noscript><a class="source" href="/static/plates/M_0043.webp">打开帧 60 六路原图 ↗</a></noscript>
+      <noscript>
+        <a href="/static/plates/M_0043.webp"><img alt="帆船摆件，第 60 帧。上排：输入、原版、终版；下排：掩码、时序版、参考图。" src="/static/plates/M_0043.webp" loading="lazy"></a>
+      </noscript>
       <div class="proof-controls">
         <button type="button" id="proof-play" disabled>播放</button>
         <input id="proof-scrub" disabled type="range" min="0" max="80" value="60" step="1" aria-label="同帧对照，帧号从 0 开始">
@@ -291,8 +297,9 @@
           <h2>Image demo</h2>
           <span class="section-status"><span id="live-badge" class="badge">Loading</span></span>
         </div>
-        <p class="section-lead">上传一张照片并涂出物体，比较 SDXL 和原版 OSOR。此处仅支持单图；处理新视频请用下方命令；上方提供预生成视频回放。</p>
+        <p class="section-lead">在照片上圈出一个物体，看看两种方法会怎样处理圈外的影子。</p>
 
+        <noscript><a class="source" href="#results">查看单图对照 ↑</a></noscript>
         <ol class="demo-steps">
           <li><b>01</b> 在左图用红色画笔圈出物体</li>
           <li><b>02</b> 选“对比”，点“运行对比”</li>
@@ -582,38 +589,18 @@
       </details>
       </details>
     </div>
-
-    <section id="repro" class="section wrap">
-      <div class="section-head">
-        <span class="index">05</span>
-        <h2>Reproduce</h2>
-      </div>
-      <p class="section-lead">用自己的视频运行 Coherent Video-OSOR</p>
-      <div class="run-code">
-        <code id="video-command">python demo_cli.py video --mode coherent --input INPUT.mp4 --mask MASK.mp4 --output OUTPUT.mp4 --seed 42 --resolution 512</code>
-        <button type="button" id="command-copy">复制命令</button>
-      </div>
-      <p class="measure">准备逐帧对齐的原片和二值掩码，白色表示要擦除的物体。推理需要 GPU、OSOR 权重、RAFT、SciPy 与 FFmpeg，不读取干净参考。省略 <code>--mode coherent</code> 会运行旧默认时序版，不做背景回填。</p>
-      <div class="repro-grid">
-        <div class="repro-item">
-          <h3>Checkpoint</h3>
-          <p>OSOR-SDXL Phase II</p>
-          <a href="https://huggingface.co/QinmingZhou/OSOR" target="_blank" rel="noreferrer">QinmingZhou/OSOR ↗</a>
-        </div>
-        <div class="repro-item">
-          <h3>Benchmark</h3>
-          <p>PROVE-M · 80 clips</p>
-          <a href="https://huggingface.co/datasets/xiaomi-research/PROVE-Bench/tree/d87b93bd84c5144b6bacd9a6431e16980e064eaf" target="_blank" rel="noreferrer">PROVE-Bench ↗</a>
-          <a href="https://huggingface.co/datasets/QinmingZhou/CORNE-Val" target="_blank" rel="noreferrer">CORNE-Val ↗</a>
-        </div>
-        <div class="repro-item">
-          <h3>Code</h3>
-          <p>Out of the Mask</p>
-          <a href="https://github.com/Churchya/diffusion-proj" target="_blank" rel="noreferrer">diffusion-proj ↗</a>
-        </div>
-      </div>
-    </section>
   </main>
+
+  <footer id="repro" class="wrap">
+    <div class="credits">
+      <span>刘宇阳　谌令涵　·　复旦大学</span>
+      <div>
+        <a href="https://huggingface.co/QinmingZhou/OSOR" target="_blank" rel="noreferrer">OSOR ↗</a>
+        <a href="https://huggingface.co/datasets/xiaomi-research/PROVE-Bench/tree/d87b93bd84c5144b6bacd9a6431e16980e064eaf" target="_blank" rel="noreferrer">PROVE-Bench ↗</a>
+        <a href="https://huggingface.co/datasets/QinmingZhou/CORNE-Val" target="_blank" rel="noreferrer">CORNE-Val ↗</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="/static/coherent.js"></script>
   <script src="/static/app.js"></script>
