@@ -47,6 +47,21 @@ $env:DEMO_PRELOAD = '0'
 
 打开 [单图](http://127.0.0.1:7860/#results)、[视频](http://127.0.0.1:7860/#video)、[同帧放大](http://127.0.0.1:7860/#motion)、[跨帧回填](http://127.0.0.1:7860/#recovery)或[早期实验 V2](http://127.0.0.1:7860/#study)。依赖安装只需一次，之后可离线运行。若校园服务器已经运行预览，只需 SSH 转发，不必安装本地依赖。
 
+## 可选：在原 Video-OSOR 推理中启用双向可见背景校正
+
+已有原视频、同帧掩码视频、OSOR/RAFT 权重及 FFmpeg/FFprobe 的环境，可以用同一个随机种子分别运行：
+
+```sh
+python demo_cli.py video --input input.mp4 --mask mask.mp4 --output baseline.mp4 --mode ours --seed 42
+python demo_cli.py video --input input.mp4 --mask mask.mp4 --output refined.mp4 --mode ours --seed 42 --visible-refine
+```
+
+不开开关就走原本的 Video-OSOR。开启后在已有推理的输出上校正：前后帧都要提供可见、颜色相符、双向对齐的背景观测；其他像素保留原输出。它与下方的 SATR-G 存档回填实验不是同一算法，不能把该实验的数字当成这个开关的实测收益。当前已通过 CPU 注入测试，真实权重的端到端画质对照仍待验证。
+
+```sh
+python -m unittest -v test_visible_refine
+```
+
 ## 结果来源
 
 - 单图来自 [CORNE-Val 联系表](../examples/corne_comparison4.jpg)，表格取 [四种方法统计](../examples/corne_comparison4.json) 的 `mask_conditions.object`（218 对，不混入其他掩码条件）。PSNR 以干净参考图为准，背景改动以输入图为准；改进幅度相对原版 OSOR 计算。
