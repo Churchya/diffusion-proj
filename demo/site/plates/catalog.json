@@ -133,6 +133,66 @@
         "M_0076.webp": "873f5375216cad15c2289febbbe1df647d6dc4e1450994ece38806a9aa6a5872",
         "M_0076.webm": "48c6435244e2c78026c2788ad01add07df479e43936420110cb5c6569a424d32"
       }
+    },
+    "M_0053": {
+      "keyframe": 60,
+      "tile": [
+        912,
+        512
+      ],
+      "video_tile": [
+        570,
+        320
+      ],
+      "masked_mae": {
+        "upstream": 11.018955211503007,
+        "internal": 10.079235429332075,
+        "coherent": 4.45878577944488
+      },
+      "rgb_sha256": {
+        "coherent": "5d64a8f49c0a4472122c0b2f28e674926d80e0546aa5bc5a864caecf3ad5829c",
+        "internal": "645562168afcf8110c6a7bb81e7cbc9c81e55dd3a44e9a30774760b696c43264",
+        "upstream": "2ec820f727e42a4c67151310195ec5a01acae87abdd3d22031da334ee4f64c72"
+      },
+      "source_sha256": {
+        "videos": "9a268f417d89c4a84c871e4495b3b96f3701b889ad195ad3433b5c28e23573d4",
+        "masks": "ace3d086bd9c8750f1dc84213d090ac084aecabf40e4f41e42a40da04f520ec9",
+        "gts": "57068668a93525435c57efa322eb6cc786847e836233f2a0aab8e6d45bda26ab"
+      },
+      "file_sha256": {
+        "M_0053.webp": "26e63a1b2ecd4ffedbfdba1abc379c676303c7cf39519ca39d71d11e5f39cf7a",
+        "M_0053.webm": "a09e60d4c6cb245254f57a32a94ae8034246aa94ade608f30e6435b2070322d2"
+      }
+    },
+    "M_0017": {
+      "keyframe": 75,
+      "tile": [
+        912,
+        512
+      ],
+      "video_tile": [
+        570,
+        320
+      ],
+      "masked_mae": {
+        "upstream": 7.6851429662295665,
+        "internal": 7.322551191697777,
+        "coherent": 3.3885862753209164
+      },
+      "rgb_sha256": {
+        "coherent": "c76e80bf33751f080fc94a6a88e106ad2f97a52c0de260085096445317e3788d",
+        "internal": "804dadef687b32b6ee51c80ab86249be3b474146efb7f01918329a93915b173e",
+        "upstream": "973f546126ee146521c48d010f5b1cb77b4071f77fddb80ef4b0500c5738e5f2"
+      },
+      "source_sha256": {
+        "videos": "fdebdbe2efc44434c44b091e68a98f1401acee7e09715f80345be789a5fbdda4",
+        "masks": "1f088146615ee5504a30a394443630c6190e2f68d01335ababc2875f933d34e5",
+        "gts": "681a4458eb12dec7cab3fcceef3a6b5f14a37b30a99b520125f9eadd0480e8be"
+      },
+      "file_sha256": {
+        "M_0017.webp": "968fb00fede9b53dda084e392954801ed10f9847b7129bf8ecae5ff611dc816d",
+        "M_0017.webm": "595efba00eaeaa9fff263619c072fec857f97f0874f8783936e4a2e253a0fba8"
+      }
     }
   }
 }

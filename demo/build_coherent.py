@@ -27,7 +27,7 @@ from video_osor import read_mask_video, read_video_rgb  # noqa: E402
 
 # Representative zero-based frames, selected after evaluation for illustration.
 # Frame/ROI choices below never enter a score, a mask, or the model.
-KEYS = {"M_0043": 60, "M_0061": 20, "M_0058": 40, "M_0076": 40}
+KEYS = {"M_0043": 60, "M_0061": 20, "M_0058": 40, "M_0076": 40, "M_0053": 60, "M_0017": 75}
 ORDER = ("input", "upstream", "coherent", "mask", "internal", "gt")
 MODES = ("upstream", "internal", "coherent")
 OUT = ROOT / "demo/site/plates"

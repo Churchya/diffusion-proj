@@ -54,11 +54,11 @@ def check_proof(page, width):
     """Check the released gallery against raw keyframe pixels and timestamps."""
     plates = IMAGES.parent / "plates"
     spec = json.loads((plates / "catalog.json").read_text(encoding="utf-8"))
-    origins = {"M_0043": (190, 0), "M_0058": (0, 356)}
+    origins = {'M_0043': (190, 0), 'M_0053': (390, 0), 'M_0017': (0, 0), 'M_0058': (0, 356)}
     assert {"M_0061", "M_0076"} <= spec["clips"].keys(), "Keep archived media catalog intact"
     tabs = page.locator("#video [data-clip]")
     assert tabs.evaluate_all("els => els.map(el => el.dataset.clip)") == list(origins)
-    assert tabs.all_text_contents() == ["帆船摆件", "地面残影"]
+    assert tabs.all_text_contents() == ['帆船摆件', '厨房三轮车', '走廊行人', '地面残影']
     grid = page.locator('.proof-grid[aria-busy="false"]')
     rail = page.locator("#proof-scrub")
     frame = page.locator("#proof-frame")
