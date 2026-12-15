@@ -197,7 +197,7 @@ def compile_poster():
         require(fonts and all(re.search(r"\byes\s+(?:no|yes)\s+(?:no|yes)\s+\d+\s+\d+\s*$", s) for s in fonts),
                 "unembedded font")
         text = re.sub(r"\s+", "", run("pdftotext", "-enc", "UTF-8", "-layout", pdf, "-"))
-        for word in ("YuyangLiu", "谌令涵", "CoherentVideo-OSOR", "13.1%", "48.1%", "10.9%", "46.3%",
+        for word in ("YuyangLiu·LinghanChen", "CoherentVideo-OSOR", "13.1%", "48.1%", "10.9%", "46.3%",
                      "17.3825", "15.1081", "0.010330", "15.9923", "0.010804"):
             require(word in text, "missing PDF text: " + word)
         run("pdftoppm", "-singlefile", "-scale-to", "3200", "-png", pdf, str(build / "poster"))
