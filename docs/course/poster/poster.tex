@@ -1,0 +1,155 @@
+% !TeX program = xelatex
+% Based on Gemini (Anish Athalye, MIT), upstream and changes in README.md.
+\documentclass[final]{beamer}
+\usepackage[size=custom,width=84.1,height=59.4,scale=0.93]{beamerposter}
+\usepackage{lmodern}
+\usetheme{gemini}
+\usecolortheme{gemini}
+\usepackage{xeCJK,booktabs,graphicx,tikz,amsmath}
+\DeclareFontFamily{OMX}{postex}{}
+\DeclareFontShape{OMX}{postex}{m}{n}{<->cmex10}{}
+\SetSymbolFont{largesymbols}{normal}{OMX}{postex}{m}{n}
+\usetikzlibrary{arrows.meta}
+\setCJKmainfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{blue}{HTML}{123C69}
+\definecolor{darkblue}{HTML}{09294D}
+\definecolor{jade}{HTML}{007366}
+\definecolor{clay}{HTML}{A13E27}
+\definecolor{ink}{HTML}{192D42}
+\definecolor{grey}{HTML}{40556B}
+\definecolor{gridline}{HTML}{CAD7DF}
+\setbeamercolor{headline}{fg=white,bg=blue}
+\setbeamercolor{headline rule}{bg=jade}
+\setbeamercolor{block body}{fg=ink,bg=white}
+\setbeamercolor{block separator}{bg=gridline}
+\newcommand\sizep[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\setbeamerfont{headline title}{size=\sizep{54}{67}}
+\setbeamerfont{headline author}{size=\sizep{29}{37}}
+\setbeamerfont{headline institute}{size=\sizep{23}{29}}
+\setbeamerfont{block title}{size=\sizep{30}{39}}
+\setbeamerfont{block body}{size=\sizep{22}{33}}
+\setbeamerfont{footline}{size=\sizep{18}{23}}
+\newlength{\sepwidth}\setlength{\sepwidth}{.02\paperwidth}
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+\newcommand{\key}[1]{{\bfseries\color{jade}#1}}
+\newcommand{\desc}[1]{\par{\sizep{19}{27}\color{grey}#1\par}}
+\newcommand{\fig}[2]{\desc{\textbf{\color{blue}图 #1}\enspace #2}}
+\newcommand{\field}[1]{{\bfseries\color{blue}#1}\enspace}
+\newcommand{\cell}[2]{\includegraphics[width=.194\linewidth]{figures/#1-#2.png}}
+\newcommand{\striprow}[1]{\par\noindent\cell{#1}{input}\hfill\cell{#1}{B}\hfill\cell{#1}{prior}\hfill\cell{#1}{candidate}\hfill\cell{#1}{reference}\par}
+\newcommand{\clab}[1]{\makebox[.194\linewidth][c]{\bfseries#1}}
+\newcommand{\scene}[4]{%
+ \node[anchor=east] at (-.08,-#1) {M#4};
+ \fill[jade] (0,-#1-.23) rectangle (#2,-#1+.23);
+ \node[anchor=west] at (#2+.05,-#1) {#3};}
+\title{从一步扩散到跨帧回填：视频擦除能找回被遮挡的背景吗？}
+\author{Yuyang Liu\qquad Leon (Churchya)}
+\institute{复旦大学\qquad Diffusion Generative AI for Computer Vision and Science\qquad 2026}
+\footercontent{\textbf{Out of the Mask}\hfill 复旦大学\quad 扩散生成式人工智能课程项目\hfill \href{https://github.com/Churchya/diffusion-proj}{github.com/Churchya/diffusion-proj}}
+\begin{document}
+\begin{frame}[t]
+\vspace{.25cm}
+\begin{columns}[t]
+\separatorcolumn
+\begin{column}{.256\paperwidth}
+\begin{block}{引言：稳定的画面也可能是错的}
+逐帧擦除行人后，车灯可能变成一片平滑的车身。即使每帧都一样，这个背景仍然是错的。
+
+\key{能用前后帧露出的纹理，恢复被挡住的结构吗？}
+\end{block}
+\begin{block}{方法：从生成到观测}
+\field{单帧合成}固定 OSOR [1] 的权重，取编码分布的众数。按软掩膜 $A$ 合成解码结果 $q$ 和输入 $x$：
+\par{\centering\sizep{26}{33}$b=A\odot q+(1-A)\odot x$。\par}
+当 $A=0$，保留原像素；若漏掉阴影，阴影也会保留。
+
+\field{视频对齐}用 RAFT [2] 估计光流，再从背景拟合相机运动。沿背景运动对齐噪声与软掩膜，只在编辑区融合相邻帧，得到 Video-OSOR。
+\par\smallskip
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sizep{18}{22},>=Stealth]
+\foreach \offset/\person/\lbl in {0/1/前帧,7/2.9/当前帧,14/4.8/后帧}{
+ \begin{scope}[shift={(\offset,0)}]
+ \fill[blue!7] (0,0) rectangle (5.8,3.45);
+ \fill[blue!25] (0,.5) rectangle (5.8,2.7);
+ \draw[blue,line width=3pt] (0,1.34)--(5.8,1.34);
+ \fill[jade] (2.9,1.6) ellipse (.64 and .39);
+ \fill[clay!85] (\person-.68,0) rectangle (\person+.68,2.33);
+ \fill[clay!85] (\person,2.77) circle (.4);
+ \node at (2.9,-.60) {\lbl};
+ \end{scope}}
+ \draw[jade,line width=2.5pt,->] (2.9,2.11) to[out=65,in=140] (9.7,3.6);
+ \draw[jade,line width=2.5pt,->] (16.9,2.11) to[out=115,in=40] (10.1,3.6);
+\end{tikzpicture}
+\raggedright
+\fig{1}{红色为移动前景。只有在前后帧中露出的车灯（绿色）才能提供直接观测。}
+\field{时序残差校正（SATR-G）}先用邻帧结果降噪，再纳入改动较小的输出。至少两个可靠来源相符时，才用可见原像素回填。若整帧都缺少可见证据，就保留原结果。
+\end{block}
+\begin{block}{评测设计}
+\field{存档回归}9 段 PROVE-M [3] 压缩对照视频，按红色覆盖层估计掩膜。684 帧中有 661 帧掩膜非空。逐段计算掩膜内 RGB 平均绝对误差（MAE，0 至 255），再对各段等权平均。
+
+\field{合成对照}另取 24 段已知掩膜的合成序列，模拟背景填补。V2 与 SATR-G 的 MAE 分别为 7.559 和 3.404。两组数据分别计分，均未重跑扩散模型。
+\end{block}
+\end{column}
+\separatorcolumn
+\begin{column}{.394\paperwidth}
+\begin{block}{同帧对照：哪些细节被找了回来？}
+\par{\sizep{21}{26}\clab{输入}\hfill\clab{Video-OSOR}\hfill\clab{仿射回填 V2}\hfill\clab{\color{jade}SATR-G}\hfill\clab{干净参考帧}\par}
+\striprow{lamp}
+\desc{\field{(a) 车灯，M08 · 帧 60}两种回填都恢复了车灯轮廓。第 53 至 68 帧的裁片 MAE 分别为 6.89 和 6.86。该片段仅用于开发，不计入九段回归。}
+\medskip
+\striprow{gain}
+\desc{\field{(b) 柜体，M05 · 帧 30}第 23 至 38 帧中，整块裁片 MAE 从 31.04 降至 28.80。观察墙角，SATR-G 复原了部分斜边，但墙面仍有色块。}
+\medskip
+\striprow{weak}
+\desc{\field{(c) 同一场景，M05 · 帧 68}右侧的灭火器仍然缺失。第 61 至 76 帧中，整块裁片 MAE 反而从 20.73 升至 \textbf{\color{clay}20.98}。}
+\medskip
+\striprow{seat}
+\desc{\field{(d) 扶手，M06 · 帧 68}右侧座椅的银色扶手仍然缺失。第 61 至 76 帧的裁片 MAE 虽然从 12.30 降至 12.11，但结构并未恢复。}
+\medskip
+\fig{2}{每行在同一时刻、同一位置截取 $128\times128$ 像素，帧号从 0 开始。红色覆盖标记待移除物体。参考帧只用于评测。裁片 MAE 按连续 16 帧计算，不是单帧分数。M05 两个片段按误差变化事后选取，(b) 至 (d) 均比较 Video-OSOR 与 SATR-G。}
+\end{block}
+\end{column}
+\separatorcolumn
+\begin{column}{.27\paperwidth}
+\begin{block}{结果：九段存档的误差均下降}
+SATR-G 将 Video-OSOR 的掩膜内 MAE 从 9.703 降至 8.489，平均下降 \key{12.51\%}。移除改善最大的 M03 后，其他八段仍下降 8.03\%。
+\par\centering
+\begin{tikzpicture}[x=3.32cm,y=.97cm,font=\sizep{18}{22},text=ink]
+\foreach \tick in {0,1,2,3,4,5}{
+ \draw[gridline,line width=1pt] (\tick,-.5)--(\tick,-9.55);
+ \node[anchor=south] at (\tick,-.55) {\tick};}
+\input{figures/deltas.tex}
+\end{tikzpicture}
+\raggedright
+\fig{3}{逐段 MAE 降幅（Video-OSOR 减去 SATR-G），单位为 RGB 通道值。M03 改善最大，M07 仅下降 0.103。}
+\medskip
+\desc{\field{表 1}九段存档的回填方法比较。末列统计单帧 MAE 较 Video-OSOR 增加超过 1 的帧数。}
+\par{\sizep{19}{27}\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+方法 & MAE $\downarrow$ & 时序误差 $\downarrow$ & 退步帧 \\
+\midrule
+Video-OSOR & 9.703 & 4.071 & 基准\\
+V2 & 9.406 & 4.082 & 18\\
+SATR-W & 8.759 & 3.629 & \textbf{1}\\
+\key{SATR-G} & \key{8.489} & \key{3.583} & 6\\
+\bottomrule
+\end{tabular*}\par}
+\desc{时序误差衡量相邻帧同位置的有符号误差变化。SATR-W 是检测光照变化的另一种方案，大幅退步的帧更少。}
+\end{block}
+\begin{block}{结论与局限}
+\key{跨帧观测可以补回一部分真实纹理。}但 661 帧中仍有 60 帧误差上升，且持续遮挡的结构可能无法恢复。
+
+九段存档用于筛选方案，仍需在独立原始视频和真实掩膜上复验。
+\end{block}
+\begin{block}{参考文献}
+{\sizep{17.5}{24.5}\raggedright\setlength{\parskip}{4bp}
+[1] Zhou et al. OSOR: One-Step Diffusion Inpainting for Effect-Aware Object Removal. ECCV, 2026.\par
+[2] Teed \& Deng. RAFT: Recurrent All-Pairs Field Transforms for Optical Flow. ECCV, 2020.\par
+[3] Li et al. PROVE: A Perceptual RemOVal cohErence Benchmark for Visual Media. ACM MM, 2026.\par}
+\end{block}
+\end{column}
+\separatorcolumn
+\end{columns}
+\end{frame}
+\end{document}
