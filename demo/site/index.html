@@ -3,41 +3,203 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Out of the Mask · 基于一步扩散与跨帧背景重建的视频物体擦除</title>
-  <meta name="description" content="Coherent Video-OSOR 同帧回放、PROVE-M 80 段评测、单图擦除与复现说明。">
+  <title>Out of the Mask · 视频物体擦除</title>
+  <meta name="description" content="Coherent Video-OSOR：从单图到视频，查看同步方法对比与 PROVE-M 评测。">
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/coherent.css">
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="/static/style.css">
   <link rel="stylesheet" href="/static/showcase.css">
-  <link rel="stylesheet" href="/static/coherent.css">
-  <link rel="preload" href="/static/plates/M_0043.webp" as="image">
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#top"><span class="brand-mark"></span> Diffusion AI4S 课程项目</a>
-      <nav class="nav" aria-label="章节">
-        <a href="#video">视频对照</a>
-        <a href="#evaluation">实验结果</a>
-        <a href="#methods">方法</a>
-        <a href="#results">单图</a>
-        <a href="#demo">试用</a>
-        <a href="#repro">复现</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#problem">Problem</a>
+        <a href="#methods">Method</a>
+        <a href="#evaluation">Results</a>
+        <a href="#demo">Let's Try It</a>
+        <a href="#repro">Reproduce</a>
       </nav>
       <a class="repo" href="https://github.com/Churchya/diffusion-proj" target="_blank" rel="noreferrer">GitHub ↗</a>
     </div>
   </header>
 
   <main id="top">
-    <div class="hero wrap">
-      <h1>Out of <em>the Mask</em></h1>
-      <div>
+    <section class="hero wrap">
+      <div class="hero-copy reveal">
+        <h1>Out of <em>the Mask</em></h1>
         <p class="hero-cn">基于一步扩散与跨帧背景重建的视频物体擦除</p>
         <p class="byline">刘宇阳　谌令涵 <span>复旦大学</span></p>
+        <p class="lede">圈住物体，影子和倒影却留在圈外。怎样把它们一起擦掉，又不重画整片背景？</p>
+        <div class="glance">
+          <div><span>原版 OSOR</span><p>用一步扩散估计<b>物体之外</b>还需要擦掉的阴影和反射。</p><a href="#methods">方法原理 ↓</a></div>
+          <div><span>OSOR + Alpha</span><p>在像素层保留原图，218 对图像上的背景改动降至原版的<b>约 1/43</b>。</p><a href="#results">单图对照 ↓</a></div>
+          <div><span>Coherent Video-OSOR</span><p>让相邻帧的擦除更连贯，再从其他帧找回被遮挡的背景。</p><a href="#demo">试试视频对比 ↓</a></div>
+        </div>
       </div>
-    </div>
-    <section id="video" class="wrap proof" aria-labelledby="proof-title">
+
+      <div class="hero-visual reveal" aria-label="同一张图的输入、OSOR 和 SDXL 结果">
+        <figure class="hero-panel">
+          <div class="hero-frame"><img src="/static/img/hero-before.jpg" alt="输入图片，吹叶机被红色 mask 圈出"></div>
+          <figcaption><span class="panel-index">01</span><b>输入 + mask</b><span>只圈住吹叶机，左侧阴影在圈外。</span></figcaption>
+        </figure>
+        <figure class="hero-panel osor">
+          <div class="hero-frame"><img src="/static/img/hero-osor.jpg" alt="OSOR 擦除结果"></div>
+          <figcaption><span class="panel-index">02</span><b>OSOR · 1 step</b><span>机器和左侧阴影一起消失。</span></figcaption>
+        </figure>
+        <figure class="hero-panel sdxl">
+          <div class="hero-frame"><img src="/static/img/hero-sdxl.jpg" alt="SDXL 擦除结果"></div>
+          <figcaption><span class="panel-index">03</span><b>SDXL · 25 steps</b><span>圈内留下白色残留，阴影也还在。</span></figcaption>
+        </figure>
+      </div>
+      <p class="hero-note reveal"><b>看这里：</b>红色 mask 外的左侧阴影。OSOR 把它一起擦掉；SDXL 的结果里还留着这道影子。</p>
+    </section>
+
+    <section id="problem" class="section wrap">
+      <div class="section-head reveal">
+        <span class="index">01</span>
+        <h2>Problem</h2>
+      </div>
+      <div class="split">
+        <div class="prose reveal">
+          <p class="pull">物体没了，影子还在。</p>
+          <p>交互式擦除通常让用户用画笔圈出目标。这个 mask 往往只覆盖物体本身；阴影、反射、烟尘和地面残留会延伸到圈外。</p>
+          <p>只补圈内，影子可能还在；重画整张图，又可能丢掉完好的背景细节。到了视频里，逐帧擦除还会让纹理闪动，也看不到其他帧里露出的背景。</p>
+          <ul class="facts">
+            <li><span>Mask</span> 用户圈出的物体区域</li>
+            <li><span>Effect</span> 圈外的阴影、反射和残留</li>
+            <li><span>Question</span> 一步扩散能不能把两者一起擦掉？</li>
+          </ul>
+        </div>
+        <figure class="annotated reveal">
+          <img src="/static/img/problem-detail.jpg" alt="吹叶机与左侧阴影的局部放大">
+          <span class="callout c-mask">user mask</span>
+          <span class="callout c-effect">shadow / reflection</span>
+          <figcaption>局部放大：红色 mask 只圈住吹叶机，左侧阴影在圈外。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="methods" class="section wrap">
+      <div class="section-head">
+        <span class="index">02</span><h2>Method</h2>
+      </div>
+      <p class="section-lead">Coherent Video-OSOR 先做一步擦除，再用其他帧实际拍到的背景修正结果。以帆船摆件为例：第 60 帧看不见的部分，在片头露了出来。</p>
+      <div class="pipeline">
+        <article><h3>一步扩散</h3><p>沿用 OSOR 权重。每帧去噪一次，同时估计物体、阴影和反射可能覆盖的范围。</p></article>
+        <article><h3>时序对齐</h3><p>用背景光流对齐噪声，双向平滑编辑范围。只在需要擦除的地方融合相邻帧，减少画面跳变。</p></article>
+        <article><h3>跨帧背景重建</h3><p>对齐其他帧中露出的背景，筛掉可能带有阴影的观测。至少三帧颜色一致、支持范围足够才回填，否则保留时序版结果。</p></article>
+      </div>
+      <p class="measure">强视差、运动背景和长期遮挡仍可能留下残影。<a class="source" href="#repro">用自己的视频复现 ↓</a></p>
+    </section>
+
+
+    <section id="evaluation" class="section wrap">
+      <div class="section-head">
+        <span class="index">03</span>
+        <h2>Results</h2>
+        <span class="section-status">PROVE-M · 80 段 × 81 帧</span>
+      </div>
+      <p class="section-lead">相比逐帧运行原版 OSOR，Coherent Video-OSOR 的擦除区平均绝对误差降低 <strong>13.1%</strong>，跨帧误差降低 <strong>48.1%</strong>。</p>
+      <div class="data-head">
+        <div role="group" class="choices" aria-label="评测范围">
+          <button type="button" data-suite="full80" aria-pressed="true">全部 80 段</button>
+          <button type="button" data-suite="except_14_and_probe2" aria-pressed="false" disabled>排除已看样例 · 64 段</button>
+        </div>
+        <a class="source" href="/archive/scores.csv" download>逐段数据 CSV ↓</a>
+      </div>
+      <div class="table-wrap">
+        <table class="scores" aria-label="全量视频评测">
+          <thead><tr><th>方法</th><th>擦除区 <span>MAE ↓</span></th><th>跨帧 <span>误差 ↓</span></th><th>全图 <span>PSNR ↑</span></th></tr></thead>
+          <tbody>
+            <tr><td>原版 OSOR</td><td>17.3825</td><td>0.019902</td><td>25.5738</td></tr>
+            <tr><td>时序版<span>（无背景回填）</span></td><td>16.4729</td><td>0.010918</td><td>26.3904</td></tr>
+            <tr class="ours"><td>Coherent Video-OSOR</td><td>15.1081</td><td>0.010330</td><td>26.6330</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="proof-stats" aria-live="polite">
+        <p id="suite-main">80 段中，62 段的擦除区 MAE 低于原版，18 段更高。跨帧误差在 80 段上均降低。</p>
+        <p id="suite-extra">单独看背景回填，MAE 再降 8.3%：32 段改善，44 段持平，4 段变差。</p>
+      </div>
+      <p class="measure">每段等权。MAE 比较掩码内的 RGB 值（0–255），跨帧误差衡量光流对齐后擦除区的差异，PSNR 单位为 dB。评测使用公开版中的 80 段，含模拟镜头运动。<a class="source" href="/archive/summary.json" target="_blank" rel="noreferrer">分组统计 ↗</a></p>
+    </section>
+
+    <section id="results" class="section wrap">
+      <div class="section-head">
+        <h2>Still images</h2>
+        <span class="section-status">CORNE-Val · 单图对照</span>
+      </div>
+      <p class="section-lead">只圈物体。先看它的影子还在不在，再看远处的墙面、地板有没有变色。</p>
+
+      <div class="scene-bar">
+        <div id="scene-picker" class="choices" role="group" aria-label="单图场景">
+          <button type="button" aria-pressed="true">卧室</button>
+          <button type="button" aria-pressed="false">白墙</button>
+          <button type="button" aria-pressed="false">桌面</button>
+          <button type="button" aria-pressed="false">冲浪板</button>
+        </div>
+        <a class="source" href="/archive/corne_comparison4.jpg" target="_blank" rel="noreferrer">全部原图 ↗</a>
+      </div>
+      <!-- Each cell in this contact sheet is 320 × 240. Skip the baked-in title strip. -->
+      <div class="sheet" role="group" aria-label="卧室，四种方法与干净参考图">
+        <figure>
+          <svg viewBox="0 28 320 212" aria-hidden="true"><image href="/archive/corne_comparison4.jpg" width="1920" height="960"/></svg>
+          <figcaption>输入 <small>红色为掩码</small></figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="320 28 320 212" aria-hidden="true"><image href="/archive/corne_comparison4.jpg" width="1920" height="960"/></svg>
+          <figcaption>SDXL <small>25 步</small></figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="640 28 320 212" aria-hidden="true"><image href="/archive/corne_comparison4.jpg" width="1920" height="960"/></svg>
+          <figcaption>ObjectClear <small>20 步</small></figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="960 28 320 212" aria-hidden="true"><image href="/archive/corne_comparison4.jpg" width="1920" height="960"/></svg>
+          <figcaption>原版 OSOR <small>1 步</small></figcaption>
+        </figure>
+        <figure class="ours">
+          <svg viewBox="1280 28 320 212" aria-hidden="true"><image href="/archive/corne_comparison4.jpg" width="1920" height="960"/></svg>
+          <figcaption>OSOR + Alpha <small>1 步</small></figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="1600 28 320 212" aria-hidden="true"><image href="/archive/corne_comparison4.jpg" width="1920" height="960"/></svg>
+          <figcaption>干净参考图 <small>GT</small></figcaption>
+        </figure>
+      </div>
+      <div class="data-head">
+        <h3>218 对图像 <span>只圈物体</span></h3>
+        <a class="source" href="/archive/corne_comparison4.json" target="_blank" rel="noreferrer">评测数据 ↗</a>
+      </div>
+      <div class="table-wrap" role="region" aria-label="单图四种方法评测">
+        <table class="scores">
+          <thead><tr><th>方法</th><th>全图 <span>PSNR ↑</span></th><th>物体 <span>PSNR ↑</span></th><th>圈外效应 <span>PSNR ↑</span></th><th>背景<span>改动 ↓</span></th><th>耗时 ↓</th></tr></thead>
+          <tbody>
+            <tr><td>SDXL</td><td>16.13</td><td>10.11</td><td>12.80</td><td>0.14119</td><td>1.13 s</td></tr>
+            <tr><td>ObjectClear</td><td>31.67</td><td>21.14</td><td>22.54</td><td>0.00572</td><td>1.36 s</td></tr>
+            <tr><td>原版 OSOR</td><td>28.22</td><td>22.83</td><td>23.58</td><td>0.01799</td><td>0.17 s</td></tr>
+            <tr class="ours"><td>OSOR + Alpha</td><td>33.17</td><td>22.88</td><td>23.83</td><td>0.00042</td><td>0.18 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="measure">PSNR（dB）与干净参考图比较。背景改动指物体、阴影和反射区域之外，相对输入图的平均绝对误差。耗时为 RTX 5090 单图中位数。</p>
+      <p class="finding">相比原版 OSOR，全图 PSNR 提高 <strong>4.95 dB</strong>，背景改动降至约 <strong>1/43</strong>。物体区域只提高了 0.05 dB，主要改善发生在背景。</p>
+    </section>
+
+
+    <section id="demo" aria-labelledby="try-title">
+      <div class="section wrap">
+        <div class="section-head">
+          <span class="index">04</span>
+          <h2 id="try-title">Let's Try It</h2>
+        </div>
+        <p class="section-lead">切换视频，拖动进度条，看不同方法在同一帧擦掉了什么、保留了什么。</p>
+        <section id="video" class="proof" aria-labelledby="proof-title">
       <div class="plate-title">
-        <h2 id="proof-title">擦掉行人，帆船还在吗？</h2>
+        <h3 id="proof-title">视频对照</h3>
         <span>PROVE-M · 预生成回放</span>
       </div>
       <div class="scene-bar">
@@ -121,153 +283,74 @@
         <p>来源：xiaomi-research/PROVE-Bench 公开版 d87b93bd（Apache-2.0），选取 M_0043、M_0061、M_0058、M_0076。原始输入、掩码和参考帧均已缩放、拼接；模型输出来自本项目的评测。</p>
       </details>
     </section>
-
-    <section id="evaluation" class="section wrap">
-      <div class="section-head">
-        <span class="index">01</span>
-        <h2>Results</h2>
-        <span class="section-status">PROVE-M · 80 段 × 81 帧</span>
       </div>
-      <p class="section-lead">相比逐帧运行原版 OSOR，Coherent Video-OSOR 的擦除区平均绝对误差降低 <strong>13.1%</strong>，跨帧误差降低 <strong>48.1%</strong>。</p>
-      <div class="data-head">
-        <div role="group" class="choices" aria-label="评测范围">
-          <button type="button" data-suite="full80" aria-pressed="true">全部 80 段</button>
-          <button type="button" data-suite="except_14_and_probe2" aria-pressed="false" disabled>排除已看样例 · 64 段</button>
+    <section id="image-demo" class="demo">
+      <div class="wrap">
+        <div class="section-head">
+
+          <h2>Image demo</h2>
+          <span class="section-status"><span id="live-badge" class="badge">Loading</span></span>
         </div>
-        <a class="source" href="/archive/scores.csv" download>逐段数据 CSV ↓</a>
-      </div>
-      <div class="table-wrap">
-        <table class="scores" aria-label="全量视频评测">
-          <thead><tr><th>方法</th><th>擦除区 <span>MAE ↓</span></th><th>跨帧 <span>误差 ↓</span></th><th>全图 <span>PSNR ↑</span></th></tr></thead>
-          <tbody>
-            <tr><td>原版 OSOR</td><td>17.3825</td><td>0.019902</td><td>25.5738</td></tr>
-            <tr><td>时序版<span>（无背景回填）</span></td><td>16.4729</td><td>0.010918</td><td>26.3904</td></tr>
-            <tr class="ours"><td>Coherent Video-OSOR</td><td>15.1081</td><td>0.010330</td><td>26.6330</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="proof-stats" aria-live="polite">
-        <p id="suite-main">80 段中，62 段的擦除区 MAE 低于原版，18 段更高。跨帧误差在 80 段上均降低。</p>
-        <p id="suite-extra">单独看背景回填，MAE 再降 8.3%：32 段改善，44 段持平，4 段变差。</p>
-      </div>
-      <p class="measure">每段等权。MAE 比较掩码内的 RGB 值（0–255），跨帧误差衡量光流对齐后擦除区的差异，PSNR 单位为 dB。评测使用公开版中的 80 段，含模拟镜头运动。<a class="source" href="/archive/summary.json" target="_blank" rel="noreferrer">分组统计 ↗</a></p>
-    </section>
+        <p class="section-lead">上传一张照片并涂出物体，比较 SDXL 和原版 OSOR。此处仅支持单图；处理新视频请用下方命令；上方提供预生成视频回放。</p>
 
-    <section id="methods" class="section wrap">
-      <div class="section-head">
-        <span class="index">02</span><h2>Coherent Video-OSOR</h2>
-      </div>
-      <p class="section-lead">帆船在第 60 帧被挡住，片头却清晰可见。把镜头运动对齐后，就能从其他时刻找回它。</p>
-      <div class="pipeline">
-        <article><h3>一步扩散</h3><p>沿用 OSOR 权重。每帧去噪一次，同时估计物体、阴影和反射可能覆盖的范围。</p></article>
-        <article><h3>时序对齐</h3><p>用背景光流对齐噪声，双向平滑编辑范围。只在需要擦除的地方融合相邻帧，减少画面跳变。</p></article>
-        <article><h3>跨帧背景重建</h3><p>对齐其他帧中露出的背景，筛掉可能带有阴影的观测。至少三帧颜色一致、支持范围足够才回填，否则保留时序版结果。</p></article>
-      </div>
-      <p class="measure">强视差、运动背景和长期遮挡仍可能留下残影。<a class="source" href="#repro">用自己的视频复现 ↓</a></p>
-    </section>
+        <ol class="demo-steps">
+          <li><b>01</b> 在左图用红色画笔圈出物体</li>
+          <li><b>02</b> 选“对比”，点“运行对比”</li>
+          <li><b>03</b> 看下方 OSOR 和 SDXL 的完整结果</li>
+        </ol>
 
+        <div class="demo-grid">
+          <div class="editor-panel">
+            <div class="editor-top">
+              <span class="mono-label">Input / mask</span>
+              <span class="mono-label" id="image-label">CORNE 000078</span>
+            </div>
+            <div class="canvas-stage">
+              <div class="canvas-shell" id="canvas-shell">
+                <img id="editor-image" alt="待编辑图片">
+                <canvas id="mask-display" aria-label="画笔 mask"></canvas>
+              </div>
+            </div>
+            <div class="editor-tools">
+              <div class="tool-group">
+                <label for="brush">画笔 <output id="brush-value">32</output></label>
+                <input id="brush" type="range" min="8" max="80" value="32">
+              </div>
+              <button id="clear-mask" class="ghost" type="button">清除 mask</button>
+              <label class="upload"><input id="upload" type="file" accept="image/*">上传图片</label>
+            </div>
+            <div class="samples" id="samples" aria-label="CORNE-Val samples"></div>
+            <p class="editor-hint">红色 = 你要擦除的物体。尝试只圈住吹叶机，把左侧阴影留给模型。</p>
+          </div>
 
-    <section id="results" class="section wrap">
-      <div class="section-head">
-        <span class="index">03</span>
-        <h2>Still images</h2>
-        <span class="section-status">CORNE-Val · 单图对照</span>
-      </div>
-      <p class="section-lead">只圈物体。先看它的影子还在不在，再看远处的墙面、地板有没有变色。</p>
-
-      <div class="scene-bar">
-        <div id="scene-picker" class="choices" role="group" aria-label="单图场景">
-          <button type="button" aria-pressed="true">卧室</button>
-          <button type="button" aria-pressed="false">白墙</button>
-          <button type="button" aria-pressed="false">桌面</button>
-          <button type="button" aria-pressed="false">冲浪板</button>
+          <aside class="demo-panel">
+            <div class="segmented" role="group" aria-label="Run mode">
+              <button type="button" data-method="compare" class="active">对比</button>
+              <button type="button" data-method="osor">OSOR</button>
+              <button type="button" data-method="sdxl">SDXL</button>
+            </div>
+            <button id="run" class="run" type="button" disabled>运行对比</button>
+            <p id="demo-status" class="demo-status" aria-live="polite">正在加载模型…</p>
+            <p class="demo-note">下方先显示预生成示例，现场运行需要模型权重与 GPU。V100 32GB 的首次加载约需 2–3 分钟；上方单图评测使用 RTX 5090。</p>
+          </aside>
         </div>
-        <a class="source" href="/archive/corne_comparison4.jpg" target="_blank" rel="noreferrer">全部原图 ↗</a>
-      </div>
-      <!-- Each cell in this contact sheet is 320 × 240. Skip the baked-in title strip. -->
-      <div class="sheet" role="group" aria-label="卧室，四种方法与干净参考图">
-        <figure>
-          <svg viewBox="0 28 320 212" aria-hidden="true"><image href="/archive/corne_comparison4.jpg" width="1920" height="960"/></svg>
-          <figcaption>输入 <small>红色为掩码</small></figcaption>
-        </figure>
-        <figure>
-          <svg viewBox="320 28 320 212" aria-hidden="true"><image href="/archive/corne_comparison4.jpg" width="1920" height="960"/></svg>
-          <figcaption>SDXL <small>25 步</small></figcaption>
-        </figure>
-        <figure>
-          <svg viewBox="640 28 320 212" aria-hidden="true"><image href="/archive/corne_comparison4.jpg" width="1920" height="960"/></svg>
-          <figcaption>ObjectClear <small>20 步</small></figcaption>
-        </figure>
-        <figure>
-          <svg viewBox="960 28 320 212" aria-hidden="true"><image href="/archive/corne_comparison4.jpg" width="1920" height="960"/></svg>
-          <figcaption>原版 OSOR <small>1 步</small></figcaption>
-        </figure>
-        <figure class="ours">
-          <svg viewBox="1280 28 320 212" aria-hidden="true"><image href="/archive/corne_comparison4.jpg" width="1920" height="960"/></svg>
-          <figcaption>OSOR + Alpha <small>1 步</small></figcaption>
-        </figure>
-        <figure>
-          <svg viewBox="1600 28 320 212" aria-hidden="true"><image href="/archive/corne_comparison4.jpg" width="1920" height="960"/></svg>
-          <figcaption>干净参考图 <small>GT</small></figcaption>
-        </figure>
-      </div>
-      <div class="data-head">
-        <h3>218 对图像 <span>只圈物体</span></h3>
-        <a class="source" href="/archive/corne_comparison4.json" target="_blank" rel="noreferrer">评测数据 ↗</a>
-      </div>
-      <div class="table-wrap" role="region" aria-label="单图四种方法评测">
-        <table class="scores">
-          <thead><tr><th>方法</th><th>全图 <span>PSNR ↑</span></th><th>物体 <span>PSNR ↑</span></th><th>圈外效应 <span>PSNR ↑</span></th><th>背景<span>改动 ↓</span></th><th>耗时 ↓</th></tr></thead>
-          <tbody>
-            <tr><td>SDXL</td><td>16.13</td><td>10.11</td><td>12.80</td><td>0.14119</td><td>1.13 s</td></tr>
-            <tr><td>ObjectClear</td><td>31.67</td><td>21.14</td><td>22.54</td><td>0.00572</td><td>1.36 s</td></tr>
-            <tr><td>原版 OSOR</td><td>28.22</td><td>22.83</td><td>23.58</td><td>0.01799</td><td>0.17 s</td></tr>
-            <tr class="ours"><td>OSOR + Alpha</td><td>33.17</td><td>22.88</td><td>23.83</td><td>0.00042</td><td>0.18 s</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="measure">PSNR（dB）与干净参考图比较。背景改动指物体、阴影和反射区域之外，相对输入图的平均绝对误差。耗时为 RTX 5090 单图中位数。</p>
-      <p class="finding">相比原版 OSOR，全图 PSNR 提高 <strong>4.95 dB</strong>，背景改动降至约 <strong>1/43</strong>。物体区域只提高了 0.05 dB，主要改善发生在背景。</p>
 
-      <details id="problem" class="paper-fold">
-        <summary>单图原理：只圈住吹叶机，影子为什么还在？</summary>
-      <div class="hero-visual" aria-label="同一张图的输入、OSOR 和 SDXL 结果">
-        <figure class="hero-panel">
-          <div class="hero-frame"><img src="/static/img/hero-before.jpg" alt="输入图片，吹叶机被红色 mask 圈出"></div>
-          <figcaption><span class="panel-index">01</span><b>输入 + mask</b><span>只圈住吹叶机，左侧阴影在圈外。</span></figcaption>
-        </figure>
-        <figure class="hero-panel osor">
-          <div class="hero-frame"><img src="/static/img/hero-osor.jpg" alt="OSOR 擦除结果"></div>
-          <figcaption><span class="panel-index">02</span><b>OSOR · 1 step</b><span>机器和左侧阴影一起消失。</span></figcaption>
-        </figure>
-        <figure class="hero-panel sdxl">
-          <div class="hero-frame"><img src="/static/img/hero-sdxl.jpg" alt="SDXL 擦除结果"></div>
-          <figcaption><span class="panel-index">03</span><b>SDXL · 25 steps</b><span>圈内留下白色残留，阴影也还在。</span></figcaption>
-        </figure>
+        <div class="demo-results">
+          <figure class="result" id="result-osor">
+            <div class="result-frame"><img alt="OSOR 结果"><span>未运行</span></div>
+            <figcaption><b>OSOR · 1 step</b><span id="time-osor">—</span></figcaption>
+          </figure>
+          <figure class="result" id="result-sdxl">
+            <div class="result-frame"><img alt="SDXL 结果"><span>未运行</span></div>
+            <figcaption><b>SDXL · 25 steps</b><span id="time-sdxl">—</span></figcaption>
+          </figure>
+        </div>
       </div>
-      <div class="methods">
-        <article class="method">
-          <div class="method-head"><h3>SDXL-Inpainting</h3><span class="method-tag">Baseline</span></div>
-          <p>25 步去噪，根据掩码补全物体所在位置。圈外的影子没有明确的擦除指令，容易留下。</p>
-          <div class="ticks-row"><div class="ticks ticks-25" aria-hidden="true"></div><span>25×</span></div>
-          <div class="spec"><span>Steps</span><b>25</b></div>
-          <div class="spec"><span>Conditioning</span><b>Object mask</b></div>
-          <div class="spec"><span>Precision</span><b>FP16</b></div>
-        </article>
-        <article class="method osor">
-          <div class="method-head"><h3>OSOR-SDXL</h3><span class="method-tag">Phase II</span></div>
-          <p>一步扩散预测软掩码 Alpha，把阴影和反射纳入编辑范围。原版在潜空间混合，整张图都要经过解码。</p>
-          <div class="ticks-row"><div class="ticks ticks-one" aria-hidden="true"></div><span>1×</span></div>
-          <div class="spec"><span>Steps</span><b>1</b></div>
-          <div class="spec"><span>Conditioning</span><b>Alpha / incomplete mask</b></div>
-          <div class="spec"><span>Precision</span><b>BF16</b></div>
-        </article>
-      </div>
-      <p class="method-note"><b>我们的改动：</b>沿用 OSOR Phase II 权重，不再训练。编码时关闭随机采样，解码后再用 Alpha 混合生成图和原图。Alpha 为 0 的地方，直接保留原来的像素。</p>
-      </details>
     </section>
 
-    <div class="wrap archive-wrap">
+    </section>
+
+    <div class="wrap">
       <details id="archive" class="paper-fold archive-fold">
         <summary>早期视频实验 <span>历史存档 · 非 Coherent Video-OSOR</span></summary>
         <p class="archive-intro">以下是旧版 Video-OSOR 的压缩回放与探索性实验，使用旧流程和计分口径。<a href="#video">返回终版同帧对照 ↑</a></p>
@@ -499,70 +582,6 @@
       </details>
       </details>
     </div>
-
-    <section id="demo" class="demo">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="index">04</span>
-          <h2>Image demo</h2>
-          <span class="section-status"><span id="live-badge" class="badge">Loading</span></span>
-        </div>
-        <p class="section-lead">上传一张照片并涂出物体，比较 SDXL 和原版 OSOR。此处仅支持单图；处理新视频请用下方命令。</p>
-
-        <ol class="demo-steps">
-          <li><b>01</b> 在左图用红色画笔圈出物体</li>
-          <li><b>02</b> 选“对比”，点“运行对比”</li>
-          <li><b>03</b> 看下方 OSOR 和 SDXL 的完整结果</li>
-        </ol>
-
-        <div class="demo-grid">
-          <div class="editor-panel">
-            <div class="editor-top">
-              <span class="mono-label">Input / mask</span>
-              <span class="mono-label" id="image-label">CORNE 000078</span>
-            </div>
-            <div class="canvas-stage">
-              <div class="canvas-shell" id="canvas-shell">
-                <img id="editor-image" alt="待编辑图片">
-                <canvas id="mask-display" aria-label="画笔 mask"></canvas>
-              </div>
-            </div>
-            <div class="editor-tools">
-              <div class="tool-group">
-                <label for="brush">画笔 <output id="brush-value">32</output></label>
-                <input id="brush" type="range" min="8" max="80" value="32">
-              </div>
-              <button id="clear-mask" class="ghost" type="button">清除 mask</button>
-              <label class="upload"><input id="upload" type="file" accept="image/*">上传图片</label>
-            </div>
-            <div class="samples" id="samples" aria-label="CORNE-Val samples"></div>
-            <p class="editor-hint">红色 = 你要擦除的物体。尝试只圈住吹叶机，把左侧阴影留给模型。</p>
-          </div>
-
-          <aside class="demo-panel">
-            <div class="segmented" role="group" aria-label="Run mode">
-              <button type="button" data-method="compare" class="active">对比</button>
-              <button type="button" data-method="osor">OSOR</button>
-              <button type="button" data-method="sdxl">SDXL</button>
-            </div>
-            <button id="run" class="run" type="button" disabled>运行对比</button>
-            <p id="demo-status" class="demo-status" aria-live="polite">正在加载模型…</p>
-            <p class="demo-note">下方先显示预生成示例，现场运行需要模型权重与 GPU。V100 32GB 的首次加载约需 2–3 分钟；上方单图评测使用 RTX 5090。</p>
-          </aside>
-        </div>
-
-        <div class="demo-results">
-          <figure class="result" id="result-osor">
-            <div class="result-frame"><img alt="OSOR 结果"><span>未运行</span></div>
-            <figcaption><b>OSOR · 1 step</b><span id="time-osor">—</span></figcaption>
-          </figure>
-          <figure class="result" id="result-sdxl">
-            <div class="result-frame"><img alt="SDXL 结果"><span>未运行</span></div>
-            <figcaption><b>SDXL · 25 steps</b><span id="time-sdxl">—</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
 
     <section id="repro" class="section wrap">
       <div class="section-head">
