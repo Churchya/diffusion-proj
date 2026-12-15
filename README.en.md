@@ -2,7 +2,6 @@
 
 <p align="center">
   <strong>Video Object Removal with One-Step Diffusion and Cross-Frame Background Reconstruction</strong><br>
-  刘宇阳 · 谌令涵 &nbsp;|&nbsp; Fudan University<br>
   <a href="README.md">简体中文</a> · <strong>English</strong>
 </p>
 

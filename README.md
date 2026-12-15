@@ -2,7 +2,6 @@
 
 <p align="center">
   <strong>基于一步扩散与跨帧背景重建的视频物体擦除</strong><br>
-  刘宇阳 · 谌令涵　｜　复旦大学<br>
   <strong>简体中文</strong> · <a href="README.en.md">English</a>
 </p>
 
