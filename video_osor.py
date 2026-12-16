@@ -20,6 +20,7 @@ import json
 import math
 import subprocess
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -227,6 +228,7 @@ class RAFTFlowEstimator:
         batch_size: int = 8,
         num_iters: int = 12,
         complete_bg: bool = True,
+        flow_scale: float = 1.0,
         check_time=None,
     ) -> Dict[str, List[Optional[torch.Tensor]]]:
         """
@@ -237,7 +239,19 @@ class RAFTFlowEstimator:
           - valid_b[t]: occlusion-free validity mask for warping t-1 -> t
           - valid_f[t]: occlusion-free validity mask for warping t+1 -> t
         """
-        t_len = frames_t.shape[0]
+        t_len, _, h, w = frames_t.shape
+        use_scaled = flow_scale < 0.99 and min(h, w) >= 128
+        if use_scaled:
+            sh = max(64, int(round(h * flow_scale / 8.0)) * 8)
+            sw = max(64, int(round(w * flow_scale / 8.0)) * 8)
+            work_frames = F.interpolate(frames_t, size=(sh, sw), mode="bilinear", align_corners=False)
+            scale_x = float(w) / float(sw)
+            scale_y = float(h) / float(sh)
+        else:
+            work_frames = frames_t
+            scale_x = 1.0
+            scale_y = 1.0
+
         flow_b: List[Optional[torch.Tensor]] = [None] * t_len
         flow_f: List[Optional[torch.Tensor]] = [None] * t_len
         valid_b: List[Optional[torch.Tensor]] = [None] * t_len
@@ -247,10 +261,17 @@ class RAFTFlowEstimator:
             if check_time is not None:
                 check_time()
             end = min(start + batch_size, t_len - 1)
-            prev_imgs = frames_t[start:end]          # t
-            next_imgs = frames_t[start + 1 : end + 1]  # t+1
+            prev_imgs = work_frames[start:end]          # t
+            next_imgs = work_frames[start + 1 : end + 1]  # t+1
             fb = self.compute_pair(next_imgs, prev_imgs, num_iters=num_iters)  # (t+1) -> t
             ff = self.compute_pair(prev_imgs, next_imgs, num_iters=num_iters)  # t -> (t+1)
+            if use_scaled:
+                fb = F.interpolate(fb, size=(h, w), mode="bilinear", align_corners=False)
+                ff = F.interpolate(ff, size=(h, w), mode="bilinear", align_corners=False)
+                fb[:, 0] *= scale_x
+                fb[:, 1] *= scale_y
+                ff[:, 0] *= scale_x
+                ff[:, 1] *= scale_y
 
             for i in range(end - start):
                 idx = start + i  # pair (idx, idx+1)
@@ -309,6 +330,8 @@ class VideoOSORConfig:
     pixel_flow_beta: float = 0.45     # Full-frame pixel-space EMA weight (baseline mode="pixel_flow")
     visible_refine: bool = False  # optional, ours only; use two-sided observed RGB
     atlas_refine: bool = False    # legacy equivalent: ours + atlas_refine == coherent
+    batch_size: int = 4           # Mini-batch size for batched UNet + VAE in ours/coherent
+    flow_scale: float = 0.5       # Optical flow resolution scale for ours/coherent (0.5 = 4x faster RAFT)
 
 
 class VideoOSORPipeline:
@@ -344,7 +367,7 @@ class VideoOSORPipeline:
             raise ValueError("a matching mask is required for every input frame")
         reconstruct = cfg.mode == "coherent" or cfg.atlas_refine
         if reconstruct:
-            from background_atlas import refine_atlas
+            from background_atlas import _register as register_atlas, refine_atlas
         t_len, h, w, _ = frames_np.shape
         frames_t = torch.from_numpy(frames_np).permute(0, 3, 1, 2).float() / 255.0
         masks_t = (torch.from_numpy(masks_np).unsqueeze(1).float() / 255.0).clamp(0.0, 1.0)
@@ -355,158 +378,210 @@ class VideoOSORPipeline:
             torch.cuda.synchronize(self.device)
         t0 = time.perf_counter()
 
-        flows = precomputed_flows
-        if needs_flow and flows is None:
-            assert self.flow is not None, "RAFT flow estimator not loaded"
-            flows = self.flow.compute_sequence_flows(
-                frames_t, masks_t, num_iters=8, complete_bg=True,
-                batch_size=flow_batch_size, check_time=check_time,
-            )
+        # Overlap CPU background-atlas registration with GPU RAFT + OSOR diffusion!
+        reg_executor = None
+        reg_future = None
+        if reconstruct and t_len >= 4 and min(h, w) >= 16 and (masks_np != 0).any():
+            reg_executor = ThreadPoolExecutor(max_workers=1)
+            reg_future = reg_executor.submit(register_atlas, frames_np, masks_np != 0)
 
-        outputs = np.empty_like(frames_np)
-
-        if cfg.mode in ("vanilla", "pixel_flow", "mod1_alpha"):
-            comp = CompositingConfig(
-                enabled=(cfg.mode == "mod1_alpha"),
-                deterministic_vae=(cfg.mode == "mod1_alpha"),
-            )
-            prev_out_t: Optional[torch.Tensor] = None
-            for t in range(t_len):
-                lq = frames_t[t : t + 1].to(self.device)
-                m = masks_t[t : t + 1].to(self.device)
-                raw = self.osor.predict_raw(
-                    lq, m,
-                    deterministic_vae=comp.deterministic_vae,
-                    seed=cfg.seed + t,
-                )
-                if comp.enabled:
-                    alpha_px = F.interpolate(raw["alpha_latent"], size=(h, w), mode="bilinear", align_corners=False).clamp(0.0, 1.0)
-                    x_out = (alpha_px * raw["x_dec"] + (1.0 - alpha_px) * lq).clamp(0.0, 1.0)
+        try:
+            flows = precomputed_flows
+            if needs_flow and flows is None:
+                assert self.flow is not None, "RAFT flow estimator not loaded"
+                f_scale = cfg.flow_scale if self.device.type == "cuda" else 1.0
+                if f_scale < 0.99:
+                    fb_size = max(flow_batch_size, 16) if flow_batch_size == 8 else flow_batch_size
+                    flows = self.flow.compute_sequence_flows(
+                        frames_t, masks_t, batch_size=fb_size, num_iters=8, complete_bg=True,
+                        flow_scale=f_scale, check_time=check_time,
+                    )
                 else:
-                    x_out = raw["x_dec"]
+                    flows = self.flow.compute_sequence_flows(
+                        frames_t, masks_t, num_iters=8, complete_bg=True,
+                        batch_size=flow_batch_size, check_time=check_time,
+                    )
 
-                if cfg.mode == "pixel_flow" and t > 0 and prev_out_t is not None:
-                    f_b = flows["flow_b"][t].to(self.device)
-                    v_b = flows["valid_b"][t].to(self.device)
-                    warped_prev, in_b = warp_tensor(prev_out_t, f_b, mode="bilinear")
-                    blend_w = cfg.pixel_flow_beta * v_b * in_b
-                    x_out = (1.0 - blend_w) * x_out + blend_w * warped_prev
+            outputs = np.empty_like(frames_np)
+            bs = max(1, int(cfg.batch_size)) if self.device.type == "cuda" else 1
+            lh, lw = h // 8, w // 8
 
-                prev_out_t = x_out
-                outputs[t] = (x_out[0].permute(1, 2, 0).cpu().numpy() * 255.0).round().astype(np.uint8)
+            if cfg.mode in ("vanilla", "pixel_flow", "mod1_alpha"):
+                comp = CompositingConfig(
+                    enabled=(cfg.mode == "mod1_alpha"),
+                    deterministic_vae=(cfg.mode == "mod1_alpha"),
+                )
+                prev_out_t: Optional[torch.Tensor] = None
+                for s in range(0, t_len, bs):
+                    if check_time is not None:
+                        check_time()
+                    e = min(s + bs, t_len)
+                    lq_b = frames_t[s:e].to(self.device)
+                    m_b = masks_t[s:e].to(self.device)
+                    if bs == 1:
+                        raw = self.osor.predict_raw(
+                            lq_b, m_b,
+                            deterministic_vae=comp.deterministic_vae,
+                            seed=cfg.seed + s,
+                        )
+                    else:
+                        vn_list = []
+                        n_list = []
+                        for t in range(s, e):
+                            g = torch.Generator(device=self.device).manual_seed(cfg.seed + t)
+                            if not comp.deterministic_vae:
+                                vn_list.append(torch.randn((1, 4, lh, lw), generator=g, device=self.device, dtype=torch.float32))
+                            n_list.append(torch.randn((1, 4, lh, lw), generator=g, device=self.device, dtype=torch.float32))
+                        raw = self.osor.predict_raw(
+                            lq_b, m_b,
+                            noise=torch.cat(n_list, dim=0),
+                            vae_noise=(torch.cat(vn_list, dim=0) if vn_list else None),
+                            deterministic_vae=comp.deterministic_vae,
+                        )
 
+                    if comp.enabled:
+                        alpha_px_b = F.interpolate(raw["alpha_latent"], size=(h, w), mode="bilinear", align_corners=False).clamp(0.0, 1.0)
+                        x_out_b = (alpha_px_b * raw["x_dec"] + (1.0 - alpha_px_b) * lq_b).clamp(0.0, 1.0)
+                    else:
+                        x_out_b = raw["x_dec"]
+
+                    for i in range(e - s):
+                        t = s + i
+                        x_out = x_out_b[i : i + 1]
+                        if cfg.mode == "pixel_flow" and t > 0 and prev_out_t is not None:
+                            f_b = flows["flow_b"][t].to(self.device)
+                            v_b = flows["valid_b"][t].to(self.device)
+                            warped_prev, in_b = warp_tensor(prev_out_t, f_b, mode="bilinear")
+                            blend_w = cfg.pixel_flow_beta * v_b * in_b
+                            x_out = (1.0 - blend_w) * x_out + blend_w * warped_prev
+
+                        prev_out_t = x_out
+                        outputs[t] = (x_out[0].permute(1, 2, 0).cpu().numpy() * 255.0).round().astype(np.uint8)
+
+                if self.device.type == "cuda":
+                    torch.cuda.synchronize(self.device)
+                return outputs, time.perf_counter() - t0
+
+            # --- Diffusion-native modes: "ours_na", "ours" and "coherent" ---
+            # Step 1a: Pre-generate all variance-preserving flow-warped noises sequentially (~20ms)
+            gen = torch.Generator(device=self.device).manual_seed(cfg.seed)
+            noises: List[torch.Tensor] = []
+            prev_noise: Optional[torch.Tensor] = None
+            for t in range(t_len):
+                fresh_noise = torch.randn((1, 4, lh, lw), generator=gen, device=self.device, dtype=torch.float32)
+                if t == 0 or prev_noise is None:
+                    noise = fresh_noise
+                else:
+                    f_b_lat = downsample_flow(flows["flow_b"][t].to(self.device), scale=8)
+                    v_b_lat = downsample_mask(flows["valid_b"][t].to(self.device), scale=8)
+                    warped_noise, in_b = warp_tensor(prev_noise, f_b_lat, mode="bilinear")
+                    w_std = warped_noise.std(dim=(-2, -1), keepdim=True).clamp(min=1e-4)
+                    warped_noise = (warped_noise - warped_noise.mean(dim=(-2, -1), keepdim=True)) / w_std
+                    w_corr = (cfg.noise_corr * v_b_lat * in_b).clamp(0.0, 0.95)
+                    noise = w_corr * warped_noise + torch.sqrt((1.0 - w_corr * w_corr).clamp(min=0.0)) * fresh_noise
+                prev_noise = noise
+                noises.append(noise.cpu())
+
+            # Step 1b: Batched one-step diffusion (VAE encode + UNet + scheduler step)
+            z_lqs: List[torch.Tensor] = []
+            z_preds: List[torch.Tensor] = []
+            alphas: List[torch.Tensor] = []
+            for s in range(0, t_len, bs):
+                if check_time is not None:
+                    check_time()
+                e = min(s + bs, t_len)
+                lq_b = frames_t[s:e].to(self.device)
+                m_b = masks_t[s:e].to(self.device)
+                n_b = torch.cat(noises[s:e], dim=0).to(self.device)
+                raw = self.osor.predict_raw(lq_b, m_b, noise=n_b, deterministic_vae=True, decode=False)
+                for i in range(e - s):
+                    z_lqs.append(raw["z_lq"][i : i + 1].cpu())
+                    z_preds.append(raw["z_pred"][i : i + 1].cpu())
+                    alphas.append(raw["alpha_latent"][i : i + 1].cpu())
+
+            # Pass 2: One-Sided Bidirectional Temporal Effect-Alpha Stabilization
+            smooth_alphas: List[torch.Tensor] = []
+            side_w = (1.0 - cfg.alpha_center_w) / 2.0
+            for t in range(t_len):
+                a_cur = alphas[t].to(self.device)
+                acc = cfg.alpha_center_w * a_cur
+                w_sum = torch.full_like(a_cur, cfg.alpha_center_w)
+
+                if t > 0:
+                    f_b_lat = downsample_flow(flows["flow_b"][t].to(self.device), scale=8)
+                    v_b_lat = downsample_mask(flows["valid_b"][t].to(self.device), scale=8)
+                    a_prev_w, in_b = warp_tensor(alphas[t - 1].to(self.device), f_b_lat, mode="bilinear")
+                    wp = side_w * v_b_lat * in_b
+                    acc = acc + wp * a_prev_w
+                    w_sum = w_sum + wp
+
+                if t + 1 < t_len:
+                    f_f_lat = downsample_flow(flows["flow_f"][t].to(self.device), scale=8)
+                    v_f_lat = downsample_mask(flows["valid_f"][t].to(self.device), scale=8)
+                    a_next_w, in_f = warp_tensor(alphas[t + 1].to(self.device), f_f_lat, mode="bilinear")
+                    wn = side_w * v_f_lat * in_f
+                    acc = acc + wn * a_next_w
+                    w_sum = w_sum + wn
+
+                avg_alpha = (acc / w_sum.clamp(min=1e-6)).clamp(0.0, 1.0)
+                mask_lat = F.max_pool2d(masks_t[t : t + 1].to(self.device), kernel_size=8, stride=8)
+                safe_alpha = torch.maximum(torch.maximum(a_cur, mask_lat), avg_alpha)
+                smooth_alphas.append(safe_alpha.cpu())
+
+            # Pass 3: Batched VAE Decode + Alpha-Guided Pixel Compositing + Alpha-Scoped Bicubic Flow Fusion
+            comp = CompositingConfig(enabled=True, deterministic_vae=True, union_input_mask=True)
+            prev_out_t: Optional[torch.Tensor] = None
+            for s in range(0, t_len, bs):
+                if check_time is not None:
+                    check_time()
+                e = min(s + bs, t_len)
+                lq_b = frames_t[s:e].to(self.device)
+                m_b = masks_t[s:e].to(self.device)
+                zlq_b = torch.cat(z_lqs[s:e], dim=0).to(self.device)
+                zpred_b = torch.cat(z_preds[s:e], dim=0).to(self.device)
+                alat_b = torch.cat(smooth_alphas[s:e], dim=0).to(self.device)
+
+                x_out_b, alpha_px_b = self.osor.decode_with_alpha(lq_b, m_b, zlq_b, zpred_b, alat_b, comp)
+                alpha_px_b = torch.maximum(alpha_px_b, m_b)
+
+                for i in range(e - s):
+                    t = s + i
+                    x_out = x_out_b[i : i + 1]
+                    alpha_px = alpha_px_b[i : i + 1]
+                    if temporal_fusion and t > 0 and prev_out_t is not None and cfg.edit_flow_beta > 0.0:
+                        f_b = flows["flow_b"][t].to(self.device)
+                        v_b = flows["valid_b"][t].to(self.device)
+                        warped_prev, in_b = warp_tensor(prev_out_t, f_b, mode="bicubic")
+                        warped_prev = warped_prev.clamp(0.0, 1.0)
+                        fuse_w = (cfg.edit_flow_beta * alpha_px * v_b * in_b).clamp(0.0, 0.80)
+                        x_out = ((1.0 - fuse_w) * x_out + fuse_w * warped_prev).clamp(0.0, 1.0)
+
+                    prev_out_t = x_out
+                    outputs[t] = (x_out[0].permute(1, 2, 0).cpu().numpy() * 255.0).round().astype(np.uint8)
+
+            if cfg.visible_refine:
+                from visible_refine import refine
+                outputs = refine(frames_np, masks_np, outputs, flows)
+            elif reconstruct:
+                if check_time is not None:
+                    check_time()
+                pre_reg = None
+                if reg_future is not None:
+                    try:
+                        pre_reg = reg_future.result()
+                    except np.linalg.LinAlgError:
+                        pre_reg = None
+                outputs = refine_atlas(
+                    frames_np, masks_np, outputs,
+                    pre_registered=pre_reg,
+                    device=(self.device if self.device.type == "cuda" else None),
+                )
             if self.device.type == "cuda":
                 torch.cuda.synchronize(self.device)
             return outputs, time.perf_counter() - t0
-
-        # --- Diffusion-native modes: "ours_na", "ours" and "coherent" ---
-        # Pass 1: One-step diffusion with Variance-Preserving Flow-Warped Noise
-        # Store compact latents (4xH/8xW/8 bf16) and alpha (1xH/8xW/8 fp32) on CPU (~15MB for 81 frames!)
-        z_lqs: List[torch.Tensor] = []
-        z_preds: List[torch.Tensor] = []
-        alphas: List[torch.Tensor] = []
-
-        gen = torch.Generator(device=self.device).manual_seed(cfg.seed)
-        prev_noise: Optional[torch.Tensor] = None
-
-        for t in range(t_len):
-            if check_time is not None:
-                check_time()
-            lq = frames_t[t : t + 1].to(self.device)
-            m = masks_t[t : t + 1].to(self.device)
-            lh, lw = h // 8, w // 8
-            fresh_noise = torch.randn((1, 4, lh, lw), generator=gen, device=self.device, dtype=torch.float32)
-
-            if t == 0 or prev_noise is None:
-                noise = fresh_noise
-            else:
-                f_b_lat = downsample_flow(flows["flow_b"][t].to(self.device), scale=8)
-                v_b_lat = downsample_mask(flows["valid_b"][t].to(self.device), scale=8)
-                # Sub-pixel bilinear warp + exact per-channel re-standardization preserves N(0, I) smoothly
-                warped_noise, in_b = warp_tensor(prev_noise, f_b_lat, mode="bilinear")
-                w_std = warped_noise.std(dim=(-2, -1), keepdim=True).clamp(min=1e-4)
-                warped_noise = (warped_noise - warped_noise.mean(dim=(-2, -1), keepdim=True)) / w_std
-                w_corr = (cfg.noise_corr * v_b_lat * in_b).clamp(0.0, 0.95)
-                noise = w_corr * warped_noise + torch.sqrt((1.0 - w_corr * w_corr).clamp(min=0.0)) * fresh_noise
-
-            prev_noise = noise
-            raw = self.osor.predict_raw(lq, m, noise=noise, deterministic_vae=True, decode=False)
-            z_lqs.append(raw["z_lq"].cpu())
-            z_preds.append(raw["z_pred"].cpu())
-            alphas.append(raw["alpha_latent"].cpu())
-
-        # Pass 2: One-Sided Bidirectional Temporal Effect-Alpha Stabilization
-        # Crucial invariant: smooth_alpha >= max(alpha_cur, mask_lat) so temporal smoothing can ONLY
-        # rescue dropped shadow/reflection regions and NEVER shrinks below 1.0 on moving foreground objects
-        # (preventing semi-transparent foreground ghosting on rapidly moving limbs/objects).
-        smooth_alphas: List[torch.Tensor] = []
-        side_w = (1.0 - cfg.alpha_center_w) / 2.0
-        for t in range(t_len):
-            a_cur = alphas[t].to(self.device)
-            acc = cfg.alpha_center_w * a_cur
-            w_sum = torch.full_like(a_cur, cfg.alpha_center_w)
-
-            if t > 0:
-                f_b_lat = downsample_flow(flows["flow_b"][t].to(self.device), scale=8)
-                v_b_lat = downsample_mask(flows["valid_b"][t].to(self.device), scale=8)
-                a_prev_w, in_b = warp_tensor(alphas[t - 1].to(self.device), f_b_lat, mode="bilinear")
-                wp = side_w * v_b_lat * in_b
-                acc = acc + wp * a_prev_w
-                w_sum = w_sum + wp
-
-            if t + 1 < t_len:
-                f_f_lat = downsample_flow(flows["flow_f"][t].to(self.device), scale=8)
-                v_f_lat = downsample_mask(flows["valid_f"][t].to(self.device), scale=8)
-                a_next_w, in_f = warp_tensor(alphas[t + 1].to(self.device), f_f_lat, mode="bilinear")
-                wn = side_w * v_f_lat * in_f
-                acc = acc + wn * a_next_w
-                w_sum = w_sum + wn
-
-            avg_alpha = (acc / w_sum.clamp(min=1e-6)).clamp(0.0, 1.0)
-            mask_lat = F.max_pool2d(masks_t[t : t + 1].to(self.device), kernel_size=8, stride=8)
-            safe_alpha = torch.maximum(torch.maximum(a_cur, mask_lat), avg_alpha)
-            smooth_alphas.append(safe_alpha.cpu())
-
-        # Pass 3: Decode + Alpha-Guided Pixel Compositing + Alpha-Scoped Bicubic Flow Fusion
-        # Background pixels (alpha ≈ 0) remain 100% original & sharp; inside the OSOR-detected object+effect
-        # region (alpha > 0), background-completed flow propagates clean background & stabilizes flicker.
-        comp = CompositingConfig(enabled=True, deterministic_vae=True, union_input_mask=True)
-        prev_out_t: Optional[torch.Tensor] = None
-        for t in range(t_len):
-            if check_time is not None:
-                check_time()
-            lq = frames_t[t : t + 1].to(self.device)
-            m = masks_t[t : t + 1].to(self.device)
-            z_lq = z_lqs[t].to(self.device)
-            z_pred = z_preds[t].to(self.device)
-            a_lat = smooth_alphas[t].to(self.device)
-
-            x_out, alpha_px = self.osor.decode_with_alpha(lq, m, z_lq, z_pred, a_lat, comp)
-            # Ensure pixel alpha strictly covers the current user mask (zero foreground leakage at boundaries)
-            alpha_px = torch.maximum(alpha_px, m)
-
-            if temporal_fusion and t > 0 and prev_out_t is not None and cfg.edit_flow_beta > 0.0:
-                f_b = flows["flow_b"][t].to(self.device)
-                v_b = flows["valid_b"][t].to(self.device)
-                warped_prev, in_b = warp_tensor(prev_out_t, f_b, mode="bicubic")
-                warped_prev = warped_prev.clamp(0.0, 1.0)
-                fuse_w = (cfg.edit_flow_beta * alpha_px * v_b * in_b).clamp(0.0, 0.80)
-                x_out = ((1.0 - fuse_w) * x_out + fuse_w * warped_prev).clamp(0.0, 1.0)
-
-            prev_out_t = x_out
-            outputs[t] = (x_out[0].permute(1, 2, 0).cpu().numpy() * 255.0).round().astype(np.uint8)
-
-        if cfg.visible_refine:
-            from visible_refine import refine
-            outputs = refine(frames_np, masks_np, outputs, flows)
-        elif reconstruct:
-            # Reconstruct only what the input reveals, before the single video encode.
-            if check_time is not None:
-                check_time()
-            outputs = refine_atlas(frames_np, masks_np, outputs)
-        if self.device.type == "cuda":
-            torch.cuda.synchronize(self.device)
-        return outputs, time.perf_counter() - t0
+        finally:
+            if reg_executor is not None:
+                reg_executor.shutdown(wait=False)
 
     def remove_video_file(
         self,

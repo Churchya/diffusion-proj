@@ -166,6 +166,40 @@ stats = vid_engine.remove_video_file("input.mp4", "mask.mp4", "out.mp4", mode="o
 
 ### 结果与可视化例子（已同步提交到仓库 `examples/`）
 - 图片端 4 方法完整数据与对比图：[examples/corne_comparison4.json](examples/corne_comparison4.json)、[examples/corne_comparison4.jpg](examples/corne_comparison4.jpg)
-- 视频端全量 80 段汇总数据：[examples/prove_m_summary.json](examples/prove_m_summary.json)
+- 视频端全量 80 段汇总数据（初版）：[examples/prove_m_summary.json](examples/prove_m_summary.json)
+- 视频端全量 80 段公平批处理加速重测数据（RTX 5090，含 `vanilla` / `ours` / `coherent`）：[examples/prove_m_fast_5090_summary.json](examples/prove_m_fast_5090_summary.json)、[examples/prove_m_fast_5090_scores.csv](examples/prove_m_fast_5090_scores.csv)
 - 视频端 8 段展示对比（`M_0001`–`M_0008`，含 2×3 对比视频 `*_compare.mp4` 与 5 帧条图 `*_filmstrip.png`）：`examples/prove_m/`
-- 服务器完整原始输出目录（未进 git）：`runs/osor-alpha-full/`、`runs/prove-m-full/`
+- 服务器完整原始输出目录（未进 git）：`runs/osor-alpha-full/`、`runs/prove-m-full/`、`runs/prove-m-fast-5090/`
+
+---
+
+## 六、最新更新：Coherent Video-OSOR 推理加速 + 公平同口径全量 80 段重测
+
+在同事合入跨帧背景重建（`--mode coherent` / `background_atlas.py`）之后，我们对整条推理流水线做了 **4 项零质量损失的工程提速**，并给基线 `vanilla` 也加上了**完全等价的 `batch_size=4` 批处理**，保证速度对比绝对公平：
+
+1. **UNet + VAE 统一批处理（`batch_size=4`）**（`osor_enhanced.py`、`video_osor.py`）：
+   - `ours` / `coherent` 先顺序算完 81 帧 warped noise（仅 ~20ms），随后 Pass 1 扩散和 Pass 3 VAE 解码均按 `batch_size=4` 并行送入 GPU；
+   - `vanilla` / `mod1_alpha` / `pixel_flow` 同样支持 `batch_size=4`，每帧仍使用独立 `seed + t` 随机流，数学等价。
+2. **RAFT 光流半分辨率计算（`flow_scale=0.5`, `batch_size=16`）**（`video_osor.py`）：
+   - 单段光流耗时从 `3.25s → 1.21s`（提速 2.7×），上采样并按比例缩回原分辨率后几乎无指标损失。
+3. **CPU 背景配准与 GPU 扩散异步重叠**（`video_osor.py`）：
+   - `coherent` 启动时后台线程同步运行 `background_atlas._register`（约 3s），GPU 扩散跑完时配准已就绪，实现 0 秒额外等待。
+4. **背景图集（Atlas）建图 + 逐帧融合全搬到 GPU**（`background_atlas.py`）：
+   - 以 PyTorch `grid_sample` + GPU 排序共识 + GPU 4 步等价棋盘腐蚀替换原来的 SciPy 逐像素 CPU 循环，单模块从 `8.29s → 0.56s`（提速 **14.8×**）；CPU 路径保持不变，原有 21 项单元测试全部通过。
+
+### PROVE-M 全量 80 段（及 64 段无偏子集）公平同口径实测（RTX 5090，`batch_size=4`）
+
+| 集合 | 方法（均 `bs=4`） | `MaskMAE` ↓ | `Ee` 闪烁 ↓ | 全图 `PSNR` ↑ | 物体区 `PSNR` ↑ | `LPIPS` ↓ | 平均耗时（81 帧） | 速度 (FPS) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **全量 80** | `vanilla` (原版逐帧批处理) | 17.3720 | 0.019873 | 25.57 | 22.04 | 0.1302 | **9.44s** (0.117 s/帧) | **8.59 FPS** |
+| **全量 80** | `ours` (时序版) | 16.4913 | 0.011035 | 26.39 | 22.29 | 0.1264 | **11.35s** (0.140 s/帧) | **7.14 FPS** |
+| **全量 80** | **`coherent` (完整方法)** | **15.1083** | **0.010447** | **26.63** | **23.48** | **0.1240** | **12.16s** (0.150 s/帧) | **6.68 FPS** |
+| **无偏 64** | `vanilla` (原版逐帧批处理) | 17.9369 | 0.020107 | 25.17 | 21.85 | 0.1342 | **9.42s** (0.116 s/帧) | **8.61 FPS** |
+| **无偏 64** | `ours` (时序版) | 17.1652 | 0.011308 | 25.80 | 21.99 | 0.1316 | **11.32s** (0.140 s/帧) | **7.16 FPS** |
+| **无偏 64** | **`coherent` (完整方法)** | **15.9983** | **0.010932** | **25.99** | **22.93** | **0.1295** | **12.11s** (0.150 s/帧) | **6.70 FPS** |
+
+- **画质零损验证**：相比未加速的 V100 原版全量 80 段（`coherent` `MaskMAE 15.1081`、`PSNR 26.63`、`32 胜 / 44 平 / 4 负`），加速版在全量 80 段上跑出 `MaskMAE 15.1083`（仅差 `0.0002`）、`PSNR 26.63`（完全一致），相对 `ours` 同样保持 **`32 胜 / 44 平 / 4 负`**，相对 `vanilla` 达到 **`63 胜 / 0 平 / 17 负`**，且 **80/80（100%）** 视频的编辑区闪烁 `Ee` 与背景误改 `outside_mae` 均优于 `vanilla`。
+- **公平速度收益**：
+  - 同卡优化前（均 `bs=1`）：`vanilla` ~16.3s、`ours` ~20.3s、`coherent` ~28.8s（`coherent` 比 `vanilla` 慢 **+77%**）；
+  - 同卡优化后（均 `bs=4`）：`vanilla` **9.44s**、`ours` **11.35s**、`coherent` **12.16s**——`coherent` 整体提速 **~2.4×**，相对公平批处理 `vanilla` 的额外开销压缩到仅 **+28.8%**，相对 `ours` 仅多 **+0.81s (+7.1%)**，显存峰值仅 **10.29 GB**。
+- **使用方式不变**：`demo_cli.py video --mode coherent ...` 默认自动启用加速（约 **6.7 FPS @ 512p**），无需额外参数。

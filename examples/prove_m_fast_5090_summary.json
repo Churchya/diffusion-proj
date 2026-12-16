@@ -1,0 +1,550 @@
+{
+  "meta": {
+    "benchmark": "PROVE-M (80 videos x 81 frames, 512p short side)",
+    "hardware": "2x NVIDIA GeForce RTX 5090 (32 GB, sharded 0/2 and 1/2)",
+    "config": {
+      "batch_size": 4,
+      "flow_scale": 0.5,
+      "fair_batched_vanilla": true,
+      "async_atlas_registration": true,
+      "gpu_atlas_build_and_blend": true,
+      "seed": 42
+    },
+    "peak_vram_gb_bs4": 10.29
+  },
+  "vanilla": {
+    "videos": 80,
+    "psnr_full": {
+      "mean": 25.56966502574068,
+      "median": 24.75889056070592,
+      "count": 80
+    },
+    "psnr_mask": {
+      "mean": 22.04256739529868,
+      "median": 21.43314420237451,
+      "count": 80
+    },
+    "psnr_halo": {
+      "mean": 25.02453471036326,
+      "median": 24.43723776667511,
+      "count": 80
+    },
+    "masked_mae": {
+      "mean": 17.372001400589944,
+      "median": 14.357797622680664,
+      "count": 80
+    },
+    "outside_mae": {
+      "mean": 0.026594581821700557,
+      "median": 0.01306022796779871,
+      "count": 80
+    },
+    "lpips_full": {
+      "mean": 0.1302436293407493,
+      "median": 0.10812581919225644,
+      "count": 80
+    },
+    "warp_err_full": {
+      "mean": 0.012276718370731575,
+      "median": 0.010418420347604634,
+      "count": 80
+    },
+    "warp_err_edit": {
+      "mean": 0.019872680362025878,
+      "median": 0.016109408057469864,
+      "count": 80
+    },
+    "tlpips": {
+      "mean": 0.05285814709808619,
+      "median": 0.045061268314020714,
+      "count": 80
+    },
+    "seconds": {
+      "mean": 9.439197248779237,
+      "median": 9.37563681975007,
+      "count": 80
+    },
+    "sec_per_frame": {
+      "mean": 0.1165332993676449,
+      "median": 0.11574860271296383,
+      "count": 80
+    },
+    "fps": {
+      "mean": 8.587952732835928,
+      "median": 8.639414316804395,
+      "count": 80
+    }
+  },
+  "ours": {
+    "videos": 80,
+    "psnr_full": {
+      "mean": 26.387891230260077,
+      "median": 25.244287801186267,
+      "count": 80
+    },
+    "psnr_mask": {
+      "mean": 22.2926566940612,
+      "median": 21.78487989604583,
+      "count": 80
+    },
+    "psnr_halo": {
+      "mean": 25.40579584449852,
+      "median": 24.777863626533986,
+      "count": 80
+    },
+    "masked_mae": {
+      "mean": 16.491349983215333,
+      "median": 14.116064071655273,
+      "count": 80
+    },
+    "outside_mae": {
+      "mean": 0.017650532457832924,
+      "median": 0.0038251251680776477,
+      "count": 80
+    },
+    "lpips_full": {
+      "mean": 0.12639847656835537,
+      "median": 0.10625443600670055,
+      "count": 80
+    },
+    "warp_err_full": {
+      "mean": 0.007541062149057309,
+      "median": 0.006086486381074459,
+      "count": 80
+    },
+    "warp_err_edit": {
+      "mean": 0.011034595812951842,
+      "median": 0.009160113534600453,
+      "count": 80
+    },
+    "tlpips": {
+      "mean": 0.03527508924336871,
+      "median": 0.030566466047457653,
+      "count": 80
+    },
+    "seconds": {
+      "mean": 11.347535857046022,
+      "median": 11.272648693062365,
+      "count": 80
+    },
+    "sec_per_frame": {
+      "mean": 0.14009303527217312,
+      "median": 0.139168502383486,
+      "count": 80
+    },
+    "fps": {
+      "mean": 7.1443163501792855,
+      "median": 7.185534973857308,
+      "count": 80
+    }
+  },
+  "coherent": {
+    "videos": 80,
+    "psnr_full": {
+      "mean": 26.633363587097374,
+      "median": 25.55516710458358,
+      "count": 80
+    },
+    "psnr_mask": {
+      "mean": 23.482346420034443,
+      "median": 22.821331674898182,
+      "count": 80
+    },
+    "psnr_halo": {
+      "mean": 25.40579584449852,
+      "median": 24.777863626533986,
+      "count": 80
+    },
+    "masked_mae": {
+      "mean": 15.108286911249161,
+      "median": 11.994515895843506,
+      "count": 80
+    },
+    "outside_mae": {
+      "mean": 0.017650532457832924,
+      "median": 0.0038251251680776477,
+      "count": 80
+    },
+    "lpips_full": {
+      "mean": 0.12403176219021488,
+      "median": 0.10757718131774002,
+      "count": 80
+    },
+    "warp_err_full": {
+      "mean": 0.007410408288919662,
+      "median": 0.005968524659976609,
+      "count": 80
+    },
+    "warp_err_edit": {
+      "mean": 0.010447247582718491,
+      "median": 0.008792586327762617,
+      "count": 80
+    },
+    "tlpips": {
+      "mean": 0.035046714883446836,
+      "median": 0.03025519621151034,
+      "count": 80
+    },
+    "seconds": {
+      "mean": 12.157951558637432,
+      "median": 12.099802552722394,
+      "count": 80
+    },
+    "sec_per_frame": {
+      "mean": 0.1500981673905856,
+      "median": 0.14938027842867152,
+      "count": 80
+    },
+    "fps": {
+      "mean": 6.675275312617717,
+      "median": 6.694327911607061,
+      "count": 80
+    }
+  },
+  "paired_deltas": {
+    "coherent_minus_vanilla": {
+      "videos": 80,
+      "psnr_full": {
+        "mean": 1.0636985613566947,
+        "better_fraction": 0.85
+      },
+      "psnr_mask": {
+        "mean": 1.4397790247357634,
+        "better_fraction": 0.875
+      },
+      "psnr_halo": {
+        "mean": 0.38126113413526186,
+        "better_fraction": 0.7875
+      },
+      "masked_mae": {
+        "mean": -2.2637144893407823,
+        "better_fraction": 0.7875
+      },
+      "outside_mae": {
+        "mean": -0.008944049363867635,
+        "better_fraction": 1.0
+      },
+      "lpips_full": {
+        "mean": -0.006211867150534404,
+        "better_fraction": 0.725
+      },
+      "warp_err_full": {
+        "mean": -0.004866310081811913,
+        "better_fraction": 1.0
+      },
+      "warp_err_edit": {
+        "mean": -0.00942543277930739,
+        "better_fraction": 1.0
+      },
+      "tlpips": {
+        "mean": -0.017811432214639353,
+        "better_fraction": 0.9875
+      }
+    },
+    "coherent_minus_ours": {
+      "videos": 80,
+      "psnr_full": {
+        "mean": 0.24547235683729302,
+        "better_fraction": 0.4
+      },
+      "psnr_mask": {
+        "mean": 1.1896897259732402,
+        "better_fraction": 0.4
+      },
+      "psnr_halo": {
+        "mean": 0.0,
+        "better_fraction": 0.0
+      },
+      "masked_mae": {
+        "mean": -1.3830630719661712,
+        "better_fraction": 0.4
+      },
+      "outside_mae": {
+        "mean": 0.0,
+        "better_fraction": 0.0
+      },
+      "lpips_full": {
+        "mean": -0.0023667143781404987,
+        "better_fraction": 0.3625
+      },
+      "warp_err_full": {
+        "mean": -0.0001306538601376477,
+        "better_fraction": 0.3625
+      },
+      "warp_err_edit": {
+        "mean": -0.0005873482302333514,
+        "better_fraction": 0.3625
+      },
+      "tlpips": {
+        "mean": -0.00022837435992187254,
+        "better_fraction": 0.225
+      }
+    },
+    "ours_minus_vanilla": {
+      "videos": 80,
+      "psnr_full": {
+        "mean": 0.8182262045194018,
+        "better_fraction": 0.8125
+      },
+      "psnr_mask": {
+        "mean": 0.2500892987625233,
+        "better_fraction": 0.85
+      },
+      "psnr_halo": {
+        "mean": 0.38126113413526186,
+        "better_fraction": 0.7875
+      },
+      "masked_mae": {
+        "mean": -0.880651417374611,
+        "better_fraction": 0.725
+      },
+      "outside_mae": {
+        "mean": -0.008944049363867635,
+        "better_fraction": 1.0
+      },
+      "lpips_full": {
+        "mean": -0.0038451527723939055,
+        "better_fraction": 0.725
+      },
+      "warp_err_full": {
+        "mean": -0.004735656221674265,
+        "better_fraction": 1.0
+      },
+      "warp_err_edit": {
+        "mean": -0.008838084549074037,
+        "better_fraction": 1.0
+      },
+      "tlpips": {
+        "mean": -0.017583057854717483,
+        "better_fraction": 0.9875
+      }
+    }
+  },
+  "full_80_win_tie_loss": {
+    "coherent_vs_vanilla_masked_mae": {
+      "videos": 80,
+      "wins": 63,
+      "ties": 0,
+      "losses": 17,
+      "mean_delta": -2.2637144893407823,
+      "reduction_pct": 13.03082147612484
+    },
+    "coherent_vs_ours_masked_mae": {
+      "videos": 80,
+      "wins": 32,
+      "ties": 44,
+      "losses": 4,
+      "mean_delta": -1.3830630719661712,
+      "reduction_pct": 8.386597054660982
+    }
+  },
+  "subset_64": {
+    "vanilla": {
+      "videos": 64,
+      "psnr_full": {
+        "mean": 25.173235330655384,
+        "median": 23.828868959309933,
+        "count": 64
+      },
+      "psnr_mask": {
+        "mean": 21.854516960317998,
+        "median": 20.799982044059274,
+        "count": 64
+      },
+      "psnr_halo": {
+        "mean": 24.659114146713094,
+        "median": 23.32942576386091,
+        "count": 64
+      },
+      "masked_mae": {
+        "mean": 17.936883859336376,
+        "median": 15.324313163757324,
+        "count": 64
+      },
+      "outside_mae": {
+        "mean": 0.028050270884705242,
+        "median": 0.013258942402899265,
+        "count": 64
+      },
+      "lpips_full": {
+        "mean": 0.134188790047501,
+        "median": 0.12092187543066196,
+        "count": 64
+      },
+      "warp_err_full": {
+        "mean": 0.012559600206741616,
+        "median": 0.01049756127013763,
+        "count": 64
+      },
+      "warp_err_edit": {
+        "mean": 0.020106757469855192,
+        "median": 0.01697276169603849,
+        "count": 64
+      },
+      "tlpips": {
+        "mean": 0.05388676318625585,
+        "median": 0.04666419508866966,
+        "count": 64
+      },
+      "seconds": {
+        "mean": 9.418431977450382,
+        "median": 9.356559682637453,
+        "count": 64
+      },
+      "sec_per_frame": {
+        "mean": 0.11627693799321459,
+        "median": 0.11551308250169695,
+        "count": 64
+      },
+      "fps": {
+        "mean": 8.606510511176104,
+        "median": 8.657029404339493,
+        "count": 64
+      }
+    },
+    "ours": {
+      "videos": 64,
+      "psnr_full": {
+        "mean": 25.79652249226122,
+        "median": 24.79919765375302,
+        "count": 64
+      },
+      "psnr_mask": {
+        "mean": 21.990581464624217,
+        "median": 21.49090415496933,
+        "count": 64
+      },
+      "psnr_halo": {
+        "mean": 24.914786004102613,
+        "median": 23.496821653781126,
+        "count": 64
+      },
+      "masked_mae": {
+        "mean": 17.16518221795559,
+        "median": 14.633820056915283,
+        "count": 64
+      },
+      "outside_mae": {
+        "mean": 0.019340531723457843,
+        "median": 0.005006055114790797,
+        "count": 64
+      },
+      "lpips_full": {
+        "mean": 0.13158835128742344,
+        "median": 0.1172817537078151,
+        "count": 64
+      },
+      "warp_err_full": {
+        "mean": 0.007886568429549698,
+        "median": 0.006566773186722871,
+        "count": 64
+      },
+      "warp_err_edit": {
+        "mean": 0.011308474793491835,
+        "median": 0.009826637364208014,
+        "count": 64
+      },
+      "tlpips": {
+        "mean": 0.036712247607238166,
+        "median": 0.032214370073052126,
+        "count": 64
+      },
+      "seconds": {
+        "mean": 11.321558034251211,
+        "median": 11.231635673902929,
+        "count": 64
+      },
+      "sec_per_frame": {
+        "mean": 0.13977232141050877,
+        "median": 0.13866216881361643,
+        "count": 64
+      },
+      "fps": {
+        "mean": 7.160259651665554,
+        "median": 7.211772442695461,
+        "count": 64
+      }
+    },
+    "coherent": {
+      "videos": 64,
+      "psnr_full": {
+        "mean": 25.9864942078951,
+        "median": 24.79919765375302,
+        "count": 64
+      },
+      "psnr_mask": {
+        "mean": 22.92918926892698,
+        "median": 21.905033338980086,
+        "count": 64
+      },
+      "psnr_halo": {
+        "mean": 24.914786004102613,
+        "median": 23.496821653781126,
+        "count": 64
+      },
+      "masked_mae": {
+        "mean": 15.998336017131805,
+        "median": 13.888756275177002,
+        "count": 64
+      },
+      "outside_mae": {
+        "mean": 0.019340531723457843,
+        "median": 0.005006055114790797,
+        "count": 64
+      },
+      "lpips_full": {
+        "mean": 0.12952560036357658,
+        "median": 0.11276952885551217,
+        "count": 64
+      },
+      "warp_err_full": {
+        "mean": 0.007775601145879769,
+        "median": 0.006345152049703345,
+        "count": 64
+      },
+      "warp_err_edit": {
+        "mean": 0.010931507870713664,
+        "median": 0.009653227379810104,
+        "count": 64
+      },
+      "tlpips": {
+        "mean": 0.0366421148307154,
+        "median": 0.03353634565719403,
+        "count": 64
+      },
+      "seconds": {
+        "mean": 12.109010584594216,
+        "median": 12.037915508262813,
+        "count": 64
+      },
+      "sec_per_frame": {
+        "mean": 0.1494939578344965,
+        "median": 0.14861624084275077,
+        "count": 64
+      },
+      "fps": {
+        "mean": 6.70166430103431,
+        "median": 6.728739858726705,
+        "count": 64
+      }
+    },
+    "win_tie_loss": {
+      "coherent_vs_vanilla_masked_mae": {
+        "videos": 64,
+        "wins": 47,
+        "ties": 0,
+        "losses": 17,
+        "mean_delta": -1.9385478422045708,
+        "reduction_pct": 10.807606591016265
+      },
+      "coherent_vs_ours_masked_mae": {
+        "videos": 64,
+        "wins": 22,
+        "ties": 38,
+        "losses": 4,
+        "mean_delta": -1.1668462008237839,
+        "reduction_pct": 6.797750154980632
+      }
+    }
+  }
+}

@@ -126,10 +126,17 @@ def evaluate_sequence(
             tv = float(lpips_model(m_cur * 2.0 - 1.0, m_wp * 2.0 - 1.0).item())
             tlpips_vals.append(tv)
 
+    masked_mae = (
+        float(np.abs(pred_np.astype(np.float32) - gt_np.astype(np.float32))[masks_np > 127].mean())
+        if (masks_np > 127).any()
+        else None
+    )
+
     return {
         "psnr_full": psnr_full,
         "psnr_mask": psnr_mask,
         "psnr_halo": psnr_halo,
+        "masked_mae": masked_mae,
         "outside_mae": outside_mae,
         "lpips_full": lpips_full,
         "warp_err_full": float(fmean(warp_full_errs)) if warp_full_errs else None,
@@ -222,9 +229,9 @@ def save_comparison_assets(
 def summarize_rows(rows: List[dict], modes: List[str]) -> dict:
     summary = {}
     metrics = (
-        "psnr_full", "psnr_mask", "psnr_halo", "outside_mae",
+        "psnr_full", "psnr_mask", "psnr_halo", "masked_mae", "outside_mae",
         "lpips_full", "warp_err_full", "warp_err_edit", "tlpips",
-        "sec_per_frame", "fps",
+        "seconds", "sec_per_frame", "fps",
     )
     for mode in modes:
         mrows = [r for r in rows if r["mode"] == mode]
@@ -234,16 +241,23 @@ def summarize_rows(rows: List[dict], modes: List[str]) -> dict:
             rep[k] = {"mean": fmean(vals) if vals else None, "median": median(vals) if vals else None, "count": len(vals)}
         summary[mode] = rep
 
-    # Paired deltas: ours minus vanilla, ours minus pixel_flow, mod1_alpha minus vanilla
+    # Paired deltas
     by_mode = {m: {r["video"]: r for r in rows if r["mode"] == m} for m in modes}
     deltas = {}
-    for a, b in [("ours", "vanilla"), ("ours", "pixel_flow"), ("ours", "mod1_alpha"), ("mod1_alpha", "vanilla")]:
+    for a, b in [
+        ("coherent", "vanilla"),
+        ("coherent", "ours"),
+        ("ours", "vanilla"),
+        ("ours", "pixel_flow"),
+        ("ours", "mod1_alpha"),
+        ("mod1_alpha", "vanilla"),
+    ]:
         if a in by_mode and b in by_mode:
             common = sorted(set(by_mode[a]) & set(by_mode[b]))
             if not common:
                 continue
             d_rep = {"videos": len(common)}
-            for k in ("psnr_full", "psnr_mask", "psnr_halo", "outside_mae", "lpips_full", "warp_err_full", "warp_err_edit", "tlpips"):
+            for k in ("psnr_full", "psnr_mask", "psnr_halo", "masked_mae", "outside_mae", "lpips_full", "warp_err_full", "warp_err_edit", "tlpips"):
                 diffs = [
                     float(by_mode[a][v][k]) - float(by_mode[b][v][k])
                     for v in common
@@ -275,7 +289,8 @@ def run_eval(args):
         # Deduplicate by (video, mode)
         dedup = {(r["video"], r["mode"]): r for r in all_rows}
         merged_rows = [dedup[k] for k in sorted(dedup)]
-        modes_present = [m for m in DEFAULT_MODES if any(r["mode"] == m for r in merged_rows)]
+        all_known = ("vanilla", "pixel_flow", "mod1_alpha", "ours_na", "ours", "coherent")
+        modes_present = [m for m in all_known if any(r["mode"] == m for r in merged_rows)]
         with (args.output / "merged-per-video.csv").open("w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=list(merged_rows[0]))
             writer.writeheader()
@@ -323,19 +338,23 @@ def run_eval(args):
         t_min = min(orig_np.shape[0], masks_np.shape[0], gt_np.shape[0])
         orig_np, masks_np, gt_np = orig_np[:t_min], masks_np[:t_min], gt_np[:t_min]
 
-        # Precompute input background-completed flow ONCE (measure flow time separately and add honestly to flow-based methods)
-        frames_t = torch.from_numpy(orig_np).permute(0, 3, 1, 2).float() / 255.0
-        masks_t = (torch.from_numpy(masks_np).unsqueeze(1).float() / 255.0).clamp(0.0, 1.0)
-        gt_t = torch.from_numpy(gt_np).permute(0, 3, 1, 2).float() / 255.0
-
-        torch.cuda.synchronize(device)
-        t_flow0 = time.perf_counter()
-        input_flows = pipe.flow.compute_sequence_flows(frames_t, masks_t, num_iters=8, complete_bg=True)
-        torch.cuda.synchronize(device)
-        flow_seconds = time.perf_counter() - t_flow0
-
         # Independent GT optical flow for unbiased temporal evaluation
+        gt_t = torch.from_numpy(gt_np).permute(0, 3, 1, 2).float() / 255.0
         gt_flows = pipe.flow.compute_sequence_flows(gt_t, masks_t=None, num_iters=12, complete_bg=False)
+
+        # Only precompute input flow when pixel_flow is requested alongside vanilla
+        input_flows = None
+        flow_seconds = 0.0
+        if "pixel_flow" in modes:
+            frames_t = torch.from_numpy(orig_np).permute(0, 3, 1, 2).float() / 255.0
+            masks_t = (torch.from_numpy(masks_np).unsqueeze(1).float() / 255.0).clamp(0.0, 1.0)
+            torch.cuda.synchronize(device)
+            t_flow0 = time.perf_counter()
+            input_flows = pipe.flow.compute_sequence_flows(
+                frames_t, masks_t, batch_size=16, num_iters=8, complete_bg=True, flow_scale=args.flow_scale
+            )
+            torch.cuda.synchronize(device)
+            flow_seconds = time.perf_counter() - t_flow0
 
         saved_outputs = {}
         vanilla_cache = None
@@ -347,9 +366,11 @@ def run_eval(args):
                 alpha_center_w=args.alpha_center_w,
                 edit_flow_beta=args.edit_flow_beta,
                 pixel_flow_beta=args.pixel_flow_beta,
+                batch_size=args.batch_size,
+                flow_scale=args.flow_scale,
             )
-            uses_flow = mode in ("pixel_flow", "ours_na", "ours")
-            if mode == "pixel_flow" and vanilla_cache is not None:
+            uses_flow = mode in ("pixel_flow", "ours_na", "ours", "coherent")
+            if mode == "pixel_flow" and vanilla_cache is not None and input_flows is not None:
                 # Exact post-hoc pixel-space EMA over vanilla outputs (identical math, avoids redundant OSOR pass)
                 v_out_np, v_sec = vanilla_cache
                 torch.cuda.synchronize(device)
@@ -367,14 +388,12 @@ def run_eval(args):
                     prev_t = cur_t
                     out_np[ft] = (cur_t[0].permute(1, 2, 0).cpu().numpy() * 255.0).round().astype(np.uint8)
                 torch.cuda.synchronize(device)
-                proc_sec = v_sec + (time.perf_counter() - t_ema0)
+                total_sec = v_sec + (time.perf_counter() - t_ema0) + flow_seconds
             else:
-                out_np, proc_sec = pipe.process_sequence(
-                    orig_np, masks_np, cfg, precomputed_flows=(input_flows if uses_flow else None)
-                )
+                # True end-to-end timing (includes RAFT + diffusion + async atlas overlap)
+                out_np, total_sec = pipe.process_sequence(orig_np, masks_np, cfg, precomputed_flows=None)
                 if mode == "vanilla":
-                    vanilla_cache = (out_np, proc_sec)
-            total_sec = proc_sec + (flow_seconds if uses_flow else 0.0)
+                    vanilla_cache = (out_np, total_sec)
             sc = evaluate_sequence(out_np, orig_np, gt_np, masks_np, gt_flows, lpips_model, device)
             row = {
                 "video": vid_id,
@@ -383,7 +402,7 @@ def run_eval(args):
                 "height": h,
                 "width": w,
                 "seconds": total_sec,
-                "flow_seconds": flow_seconds if uses_flow else 0.0,
+                "flow_seconds": flow_seconds if mode == "pixel_flow" else 0.0,
                 "sec_per_frame": total_sec / max(t_min, 1),
                 "fps": t_min / max(total_sec, 1e-6),
                 **sc,
@@ -432,6 +451,8 @@ def main():
     parser.add_argument("--alpha-center-w", type=float, default=0.50)
     parser.add_argument("--edit-flow-beta", type=float, default=0.50)
     parser.add_argument("--pixel-flow-beta", type=float, default=0.45)
+    parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--flow-scale", type=float, default=0.5)
     parser.add_argument("--save-visuals", type=int, default=6)
     parser.add_argument("--shard", type=str, default="")
     parser.add_argument("--merge", action="store_true")

@@ -244,7 +244,190 @@ def _enough_support(supported, targets):
     return 3 * supported >= 2 * targets
 
 
-def refine_atlas(images: np.ndarray, masks: np.ndarray, baseline: np.ndarray, *, audit=None) -> np.ndarray:
+def _refine_atlas_torch(images, masks, transforms, frame_ids, baseline, targets, audit, device):
+    """GPU-accelerated atlas build + per-frame blending (mathematically equivalent to CPU path)."""
+    import torch
+    import torch.nn.functional as F
+
+    _, h, w, _ = images.shape
+    inverse = np.linalg.inv(transforms[frame_ids])
+    corners = np.array([[0, w - 1, w - 1, 0], [0, 0, h - 1, h - 1], [1, 1, 1, 1]])
+    points = (inverse @ corners)[:, :2]
+    x0, y0 = np.floor(np.min(points, axis=(0, 2))).astype(int) - 2
+    x1, y1 = np.ceil(np.max(points, axis=(0, 2))).astype(int) + 3
+    if x1 - x0 > 3 * w or y1 - y0 > 3 * h:
+        return baseline.copy()
+    inverse[:, 0, 2] -= x0
+    inverse[:, 1, 2] -= y0
+
+    ah, aw = int(y1 - y0), int(x1 - x0)
+    dev = torch.device(device)
+    n_f = len(frame_ids)
+
+    imgs_sel = torch.from_numpy(images[frame_ids]).to(dev)   # (N, H, W, 3) uint8
+    base_sel = torch.from_numpy(baseline[frame_ids]).to(dev) # (N, H, W, 3) uint8
+    masks_bool_t = torch.from_numpy(masks[frame_ids]).to(dev)  # (N, H, W) bool
+    inv_t = torch.from_numpy(inverse[:, :2].astype(np.float32)).to(dev)  # (N, 2, 3)
+
+    # Project masked coordinates to atlas canvas on GPU to find needed texels
+    needed_t = torch.zeros((ah, aw), dtype=torch.float32, device=dev)
+    proj_cache = []
+    for idx in range(n_f):
+        yx = torch.nonzero(masks_bool_t[idx], as_tuple=False)  # (K, 2)
+        if yx.numel() == 0:
+            proj_cache.append(None)
+            continue
+        yf = yx[:, 0].float()
+        xf = yx[:, 1].float()
+        mat = inv_t[idx]
+        u = mat[0, 0] * xf + mat[0, 1] * yf + mat[0, 2]
+        v = mat[1, 0] * xf + mat[1, 1] * yf + mat[1, 2]
+        ui = torch.round(u).long().clamp(0, aw - 1)
+        vi = torch.round(v).long().clamp(0, ah - 1)
+        needed_t[vi, ui] = 1.0
+        proj_cache.append((yx[:, 0], yx[:, 1], u, v))
+
+    needed_dil = F.max_pool2d(needed_t[None, None], kernel_size=7, stride=1, padding=3)[0, 0] > 0.5
+    rc = torch.nonzero(needed_dil, as_tuple=False)  # (M_all, 2) -> (row, col)
+    if rc.numel() == 0:
+        if audit is not None:
+            audit["supported_targets"] = 0
+        return baseline.copy()
+    rows_t = rc[:, 0]
+    cols_t = rc[:, 1]
+
+    # Precompute halos & stability masks on GPU once
+    halos_t = F.max_pool2d(masks_bool_t.float().unsqueeze(1), kernel_size=11, stride=1, padding=5).squeeze(1) > 0.5
+    delta = (imgs_sel.to(torch.int16) - base_sel.to(torch.int16)).abs().amax(dim=-1) <= 12
+    stable_t = delta[:, :-1, :-1] & delta[:, 1:, :-1] & delta[:, :-1, 1:] & delta[:, 1:, 1:]
+
+    imgs_nchw = imgs_sel.permute(0, 3, 1, 2).float()  # (N, 3, H, W)
+    tf_t = torch.from_numpy(transforms[frame_ids, :2].astype(np.float32)).to(dev)  # (N, 2, 3)
+    fids_t = torch.from_numpy(frame_ids.astype(np.int64)).to(dev)
+    f_idx = torch.arange(n_f, device=dev).unsqueeze(1)
+
+    color_t = torch.zeros((ah, aw, 3), dtype=torch.float32, device=dev)
+    support_t = torch.zeros((ah, aw), dtype=torch.float32, device=dev)
+
+    m_total = rows_t.shape[0]
+    block = 32768
+    for start in range(0, m_total, block):
+        u_idx = cols_t[start:start + block]
+        v_idx = rows_t[start:start + block]
+        m = u_idx.shape[0]
+        u_world = u_idx.float() + float(x0)
+        v_world = v_idx.float() + float(y0)
+        world = torch.stack([u_world, v_world, torch.ones_like(u_world)], dim=0)  # (3, M)
+
+        xy = torch.einsum("nij,jm->nim", tf_t, world)  # (N, 2, M)
+        x = xy[:, 0, :]
+        y = xy[:, 1, :]
+
+        in_b = (x > 2.0) & (y > 2.0) & (x < (w - 3.0)) & (y < (h - 3.0))
+        rx = torch.round(x).long().clamp(0, w - 1)
+        ry = torch.round(y).long().clamp(0, h - 1)
+        fx = torch.floor(x).long().clamp(0, w - 2)
+        fy = torch.floor(y).long().clamp(0, h - 2)
+        valid = in_b & (~halos_t[f_idx, ry, rx]) & stable_t[f_idx, fy, fx]
+
+        gx = 2.0 * x / float(w - 1) - 1.0
+        gy = 2.0 * y / float(h - 1) - 1.0
+        grid = torch.stack([gx, gy], dim=-1).unsqueeze(1)  # (N, 1, M, 2)
+        sampled = F.grid_sample(imgs_nchw, grid, mode="bilinear", padding_mode="border", align_corners=True)
+        colors = sampled.squeeze(2).permute(0, 2, 1)  # (N, M, 3)
+        colors = torch.where(valid.unsqueeze(-1), colors, torch.full_like(colors, 512.0))
+
+        n_seen = valid.sum(dim=0)
+        ordered = torch.sort(colors, dim=0).values
+        col_idx = torch.arange(m, device=dev)
+        upper = ordered[(n_seen // 2).clamp(max=n_f - 1), col_idx]
+        lower = ordered[((n_seen - 1) // 2).clamp(min=0, max=n_f - 1), col_idx]
+        median = 0.5 * (upper + lower)
+
+        agrees = valid & ((colors - median.unsqueeze(0)).abs().amax(dim=2) <= 15.0)
+        votes = agrees.sum(dim=0)
+        a_int = agrees.to(torch.int32)
+        first = fids_t[a_int.argmax(dim=0)]
+        last = fids_t[n_f - 1 - a_int.flip(0).argmax(dim=0)]
+
+        keep = (votes >= 3) & (votes.float() >= 0.5 * n_seen.float()) & ((last - first) >= 3)
+        mean = (colors * agrees.unsqueeze(-1).float()).sum(dim=0) / votes.clamp(min=1).unsqueeze(-1).float()
+        estimate = 0.5 * median + 0.5 * mean
+
+        kv = v_idx[keep]
+        ku = u_idx[keep]
+        color_t[kv, ku] = estimate[keep]
+        support_t[kv, ku] = 1.0
+
+    # Density filter + per-frame blending completely on GPU
+    density_t = F.avg_pool2d(
+        F.pad(support_t[None, None], (2, 2, 2, 2), mode="replicate"),
+        kernel_size=5, stride=1,
+    )[0, 0]
+    # Pack [color(3), support(1), density(1)] into (1, 5, Ah, Aw) for single grid_sample per frame
+    atlas_5ch = torch.cat(
+        [color_t.permute(2, 0, 1), support_t.unsqueeze(0), density_t.unsqueeze(0)], dim=0
+    ).unsqueeze(0)
+
+    out_sel = base_sel.clone()
+    supported = 0
+    for idx in range(n_f):
+        proj = proj_cache[idx]
+        if proj is None:
+            continue
+        yi, xi, u, v = proj
+        gu = 2.0 * u / float(max(aw - 1, 1)) - 1.0
+        gv = 2.0 * v / float(max(ah - 1, 1)) - 1.0
+        grid = torch.stack([gu, gv], dim=-1).view(1, 1, -1, 2)
+        samp = F.grid_sample(atlas_5ch, grid, mode="bilinear", padding_mode="border", align_corners=True)[0, :, 0, :]
+        donor_raw = samp[:3].transpose(0, 1)  # (K, 3)
+        mass = samp[3]                         # (K,)
+        nearby = samp[4]                       # (K,)
+
+        accept = (mass > 0.85) & (nearby > 0.6)
+        if not accept.any():
+            continue
+
+        valid_map = torch.zeros((1, 1, h, w), dtype=torch.float32, device=dev)
+        valid_map[0, 0, yi[accept], xi[accept]] = 1.0
+        if h < 8 or w < 8 or not ((-F.max_pool2d(-valid_map, kernel_size=8, stride=1)) > 0.5).any():
+            continue
+
+        supported += 1
+        # Exact chessboard distance clamped to [0, 4]: sum of 0..3 erosions (out-of-bounds = 1 like SciPy)
+        e = valid_map
+        inward = e
+        for _ in range(3):
+            e = -F.max_pool2d(-F.pad(e, (1, 1, 1, 1), value=1.0), kernel_size=3, stride=1)
+            inward = inward + e
+
+        alpha = ((nearby - 0.60) / 0.25).clamp(0.0, 1.0) * accept.float()
+        alpha = alpha * (inward[0, 0, yi, xi] * 0.25)
+        donor = donor_raw / mass.clamp(min=0.001).unsqueeze(1)
+        old = out_sel[idx, yi, xi].float()
+        rgb = torch.round(old + alpha.unsqueeze(1) * (donor - old)).clamp(0.0, 255.0).to(torch.uint8)
+        out_sel[idx, yi, xi] = rgb
+
+    if audit is not None:
+        audit["supported_targets"] = supported
+    if not _enough_support(supported, targets):
+        return baseline.copy()
+    if audit is not None:
+        audit["action"] = "registered transfer"
+    out = baseline.copy()
+    out[frame_ids] = out_sel.cpu().numpy()
+    return out
+
+
+def refine_atlas(
+    images: np.ndarray,
+    masks: np.ndarray,
+    baseline: np.ndarray,
+    *,
+    audit=None,
+    pre_registered=None,
+    device=None,
+) -> np.ndarray:
     """Refine uint8 RGB [T,H,W,3] with binary [T,H,W] masks; no clean inputs.
 
     Operates after Video-OSOR, before compression. Only the nonzero mask
@@ -266,7 +449,10 @@ def refine_atlas(images: np.ndarray, masks: np.ndarray, baseline: np.ndarray, *,
         return out
 
     try:
-        transforms, trusted = _register(images, masks)
+        if pre_registered is not None:
+            transforms, trusted = pre_registered
+        else:
+            transforms, trusted = _register(images, masks)
         paired = _paired(trusted)
         frame_ids = np.flatnonzero(paired)
         possible = int(masks[paired].any(axis=(1, 2)).sum())
@@ -275,6 +461,8 @@ def refine_atlas(images: np.ndarray, masks: np.ndarray, baseline: np.ndarray, *,
         # Shortcut: even perfect donors could not meet the support criterion.
         if len(frame_ids) < 4 or not _enough_support(possible, targets):
             return out
+        if device is not None and str(device).startswith("cuda"):
+            return _refine_atlas_torch(images, masks, transforms, frame_ids, baseline, targets, audit, device)
         atlas = _build_atlas(images, masks, transforms, frame_ids, baseline)
     except np.linalg.LinAlgError:
         return out  # Degenerate geometry: retain the diffusion prediction.

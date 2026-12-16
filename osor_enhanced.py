@@ -168,14 +168,16 @@ class EnhancedOSOR:
         seed: Optional[int] = None,
         override_alpha_latent: Optional[torch.Tensor] = None,
         decode: bool = True,
+        vae_noise: Optional[torch.Tensor] = None,
     ) -> dict:
         """
-        Single-frame OSOR Phase II pass with full access to intermediate latents & alpha.
+        Single-frame or batched OSOR Phase II pass with full access to intermediate latents & alpha.
 
         Args:
             lq: (B, 3, H, W) float in [0, 1]
             mask: (B, 1, H, W) float in [0, 1]
             noise: optional (B, 4, H/8, W/8) Gaussian noise tensor
+            vae_noise: optional (B, 4, H/8, W/8) standard normal sample for batched stochastic VAE
         Returns:
             dict with keys: x_dec, z_lq, z_pred, alpha_latent, noise
         """
@@ -184,7 +186,12 @@ class EnhancedOSOR:
 
         lq_norm = (lq.to(self.device) * 2.0 - 1.0).to(self.weight_dtype)
         dist = self.model.vae.encode(lq_norm).latent_dist
-        z_lq = dist.mode() if deterministic_vae else dist.sample()
+        if deterministic_vae:
+            z_lq = dist.mode()
+        elif vae_noise is not None:
+            z_lq = dist.mean + dist.std * vae_noise.to(device=self.device, dtype=dist.mean.dtype)
+        else:
+            z_lq = dist.sample()
         z_lq = z_lq * self.model.vae.config.scaling_factor
         bs = z_lq.shape[0]
 
@@ -213,7 +220,7 @@ class EnhancedOSOR:
             encoder_hidden_states=prompt_embeds,
         )
         alpha_latent = torch.sigmoid(mask_logits)
-        z_pred = self.model.scheduler.step(eps, timesteps, z).pred_original_sample
+        z_pred = self.model.scheduler.step(eps, int(self.model.model_t), z).pred_original_sample
 
         alpha_use = override_alpha_latent.to(self.weight_dtype) if override_alpha_latent is not None else alpha_latent
         z_out = z_pred * alpha_use + z_lq * (1.0 - alpha_use)
